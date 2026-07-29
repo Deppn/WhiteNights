@@ -1,0 +1,623 @@
+fileFormatVersion: 2
+guid: f5190970e3b649d4383f58ecf869889a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1188
+        width: 382
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb7ce2ff1c68a1944bc6dae927938d31
+      internalID: 23901332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_1
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1178
+        width: 382
+        height: 374
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 538a96baf42204041b2c9c93d2ca4c80
+      internalID: -1913307578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_2
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1188
+        width: 382
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee91841b4f68ec241abe3b72e085d72a
+      internalID: 1607298193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_3
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 1186
+        width: 384
+        height: 366
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fdd8a0723d7bee41bec8469a1be6914
+      internalID: 2083006773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_4
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 1192
+        width: 386
+        height: 360
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03c3446bf72dae84996ce4363ccdc786
+      internalID: -1683314735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_5
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 816
+        width: 388
+        height: 358
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4383573185e77944e8365b13250e591c
+      internalID: 1272455432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_6
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 810
+        width: 392
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 920051b18660b6145a47b8819befa716
+      internalID: 806630773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_7
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 812
+        width: 392
+        height: 362
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bf885119e3e3dd46a68719ab31030a0
+      internalID: 461214358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_8
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 810
+        width: 456
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f00f13b51c8e5d4c9ce618daa2f7062
+      internalID: -622683306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_9
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 430
+        width: 456
+        height: 376
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4af335b408c6f7a44a3d4bee94a80a9a
+      internalID: 1215345833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_10
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 432
+        width: 496
+        height: 374
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a17e4c737e13e04e8ca751fccd1c5af
+      internalID: -1481338908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_11
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 430
+        width: 578
+        height: 376
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2d083cc03e4e6c4ebfd09b9bd8f3a57
+      internalID: 2108947041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 48
+        width: 584
+        height: 378
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50e1dc33379139349a3f26d8fb56e334
+      internalID: -335507848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_13
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 50
+        width: 480
+        height: 376
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e1914dd061b1c649aeeeed796273a5b
+      internalID: 574377577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_14
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 218
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91b0b631598dd9448910d8b286b126fe
+      internalID: -1434903168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_15
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 104
+        width: 730
+        height: 322
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55647230746e4df4387beb7c90584a56
+      internalID: 1849566704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_16
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 100
+        width: 70
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ada07b5f5bfc3d2449da6debbd1fcf55
+      internalID: -1609139720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_17
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 164
+        width: 36
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07569ce32cc0ab64798d4a9b312e0c39
+      internalID: 236312618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_18
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 118
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b95743913bed21446b9c8127830ddf80
+      internalID: 145070074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_19
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 124
+        width: 6
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6edc97a90c92e3409c9b59b3bb97133
+      internalID: -2125727559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful
+        Moon B_20
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 112
+        width: 12
+        height: 4
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41aaf08d74a836141a9517d64d111393
+      internalID: -1833296294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a5a50f2aad2d8d14c90dd5a2d555bff8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_0: 23901332
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_1: -1913307578
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_10: -1481338908
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_11: 2108947041
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_12: -335507848
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_13: 574377577
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_14: -1434903168
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_15: 1849566704
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_16: -1609139720
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_17: 236312618
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_18: 145070074
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_19: -2125727559
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_2: 1607298193
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_20: -1833296294
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_3: 2083006773
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_4: -1683314735
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_5: 1272455432
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_6: 806630773
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_7: 461214358
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_8: -622683306
+      Nintendo Switch - Octopath Traveler II - Bosses - Lajackal of the Sorrowful Moon B_9: 1215345833
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,2292 @@
+fileFormatVersion: 2
+guid: 6a4aec1873b83a542b4ed16b531e05bc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 146
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41d080d479f71474594e8acb531ba39c
+      internalID: 2054056143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 146
+        width: 21
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59909c430daf962428190b48370d96f7
+      internalID: -1409025680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_2
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 146
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7428b9960180afc438b748f1ee4f5d9f
+      internalID: -1914056718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_3
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 146
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c509417aa12d2dd45ab9e02eab0c7e9e
+      internalID: -1775535643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_4
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 146
+        width: 21
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6566fc728ff8d0a4b8c7dbcce53d4479
+      internalID: -1813023873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_5
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 149
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8084c516266268c41add192c88c99af7
+      internalID: 1474893519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_6
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 154
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f693711023af40429207de6532a01d4
+      internalID: -193953929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_7
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 154
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe964240b50c9bb4f92f624c418dfa81
+      internalID: -955562033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_8
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 154
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37b5e3d37e87c43448862b03429f5800
+      internalID: -1406802496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_9
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 146
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f44af4bebfd892043b936d635b7e9098
+      internalID: 47392410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_10
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 146
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d91dd9656d05ac4fa9544e413ad3bc6
+      internalID: -684500686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_11
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 146
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1621f1ddbed2fd8408fcf4e31b3efe4e
+      internalID: -84410297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_12
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 146
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b566e029d976c6043acca7f7f6282a43
+      internalID: 1994473226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_13
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 146
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 125bc2e421de88e4ab895a41b38d1bef
+      internalID: 1600347086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_14
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 146
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3a5a5aeb2ed3c149ade33792ee812a7
+      internalID: -1006445205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_15
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 155
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d5faf491a8cacf4bbdb8b47a50f0ab5
+      internalID: -1462247684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_16
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 155
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdfcc7a0c3d63a94a8c75f8528927f01
+      internalID: -1596743913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_17
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 155
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d420d60f8a41eb4eac09978b1f90e9d
+      internalID: 952715898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_18
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 155
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c725f34fe51a44996e3930d76fe52e
+      internalID: -969872311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_19
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 146
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8feb14ae0cae0c42a3bc1e830c03398
+      internalID: -1762543028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_20
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 147
+        width: 26
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad5a5fc61e6481a459cae88cec49cd45
+      internalID: 1867903892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_21
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 148
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3025310af60b34419c7cdaf79975632
+      internalID: 2071153460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 113
+        width: 33
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 648e761fefb4b2146b258ff1a758439f
+      internalID: 134010420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_23
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 112
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a3d752aa4d3b4347a930b92e87be6eb
+      internalID: 1123885475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_24
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 111
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd615699f8785ea42911c6b2e86159d5
+      internalID: -1150429784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_25
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 112
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b237bec7456e12042a6c99b8f86af01c
+      internalID: -1418379274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_26
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 107
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91ca3cb37046bbd479ce1817b7e9bcf8
+      internalID: -606991598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_27
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 115
+        width: 42
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46076d04d7eb4bf4985e6bfa2cf55d1d
+      internalID: -18558098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_28
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 116
+        width: 42
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c3d79eed582634ea456bfb6429524a
+      internalID: -1328437614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_29
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 116
+        width: 38
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71ef074ea60bfac4a84619d9a87500ed
+      internalID: -388673775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_30
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 116
+        width: 36
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bed132f366f3df14cb87d307736b1674
+      internalID: 1849498114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_31
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 115
+        width: 38
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a61ed41dc4c6d7c4aaeccfb398831f4c
+      internalID: 1922704453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_32
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 113
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36813bc2eb2fb1b4b826d3b9d1fd9e08
+      internalID: 181146891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_33
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 114
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b199914ab7e93fd45aaf1286b7f9f4a1
+      internalID: 1822336710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_34
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 111
+        width: 26
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33e9cb8eacdb3754ea015b3d1ab65295
+      internalID: -1773751798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_35
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 111
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12ab151938d8f69468f9878c777d42f5
+      internalID: 1134012775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_36
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 111
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebbc631309c07d1418ab2ce104cc41bb
+      internalID: -865339405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 72
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c0c9fdb5245ad4089ab6a9fb796acf
+      internalID: 1961470192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_38
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 72
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6000c8d630e6b844a3c422bd27b6551
+      internalID: -1206144484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_39
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 72
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2721dd65b04e0fa4c83ae8dc0a066bea
+      internalID: 1019991533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_40
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 72
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a50d6d434f43a74886468f878b280e6
+      internalID: -1246214517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_41
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 72
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d9b25a45af1dfe4f98441304e2bca61
+      internalID: 382022724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_42
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 72
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98169cb517dc9f440a07145e228bb898
+      internalID: 633649062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_43
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 72
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d511195169ce7478c58d6078088182
+      internalID: 306974854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_44
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 72
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa7b313983f6ac046924c632c89b04c5
+      internalID: -120874503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_45
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 72
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2264b2c25fe589c44b47a1b0e906c696
+      internalID: -1515233323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_46
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 72
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b42f40ffaa2dbc4eb158f686753e750
+      internalID: -181302901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_47
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 73
+        width: 24
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aacacb7a1c869834293c36280c586d42
+      internalID: 1474013777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_48
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 72
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de0b605e26595094d8cbaeeac814ccc7
+      internalID: -841610762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_49
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 94
+        width: 31
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fca08be90bde77c428c1a9ba485f27df
+      internalID: 964124181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_50
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 73
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 563b8f6307729fb4182ece43b9316733
+      internalID: -1992982409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_51
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 74
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 826774369f292934790117af8881baa2
+      internalID: -233277270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_52
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 74
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e3baa527638fa8439767d44f30bcebb
+      internalID: -726716934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_53
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 74
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd2df7048053a504093d489674e4ad74
+      internalID: 1889944883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_54
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 72
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08c8e664414c17b4fab2bd348419435b
+      internalID: -1645851673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_55
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 72
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e32043ed08d5c443b3e70b43d87e517
+      internalID: 1071504183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_56
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 72
+        width: 24
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f255bba2ac5e3324ea4c375dae9b35c4
+      internalID: -198776939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 37
+        width: 22
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99d637fde5db5604a9aae5fdbb4b49a0
+      internalID: 1392615866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_58
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 37
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdb5f59398611ed4c9cd6c7a598ab5fd
+      internalID: 1868270156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_59
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 37
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be9b2ebd8f340804ca12d8db727a471e
+      internalID: 1509385596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_60
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 37
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f126e70154572824dac345007d66bd2a
+      internalID: 858352128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_61
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 37
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77c47d84a3528484683ab86f5930c5fc
+      internalID: 340837034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_62
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 37
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e04ce3e6263250488629c51d203bfa5
+      internalID: -2001088258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_63
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 37
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 344a5d8010671c041899aa4b2daccc6e
+      internalID: -1110391247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_64
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 37
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5a3f9e4916ba18409cd39eb683a78a7
+      internalID: 1169267958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_65
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 37
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 081ab4761896a914b9af102c7f2c2ba7
+      internalID: 1518269929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_66
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 37
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c30c5ccd2bc86db4290b0f373b7e58c9
+      internalID: -1981743081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_67
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 37
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc04fef4337d9d647a74141d7788bf03
+      internalID: 747534364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_68
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 38
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d88eb32c9a402342b69a40356f72094
+      internalID: -536606169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_69
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 38
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39ae26748691c9749b34ba548a6f8f2e
+      internalID: -1260496758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_70
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 37
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 828c294e469d35d4182b9d742a09de35
+      internalID: 612188411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_71
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 38
+        width: 18
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01f42499b4750e24d9c10669c8dd0c4f
+      internalID: -867507882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_72
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 37
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3079207df96ef4942acb34e96c4bbc1d
+      internalID: 1541094644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_73
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 37
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf34c4ccaf7ca049a4f0a240be06817
+      internalID: 1509830181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_74
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 54
+        width: 33
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4606ce4abf47a5489abb6f74c6841d8
+      internalID: -724828240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_75
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 39
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ecde956a0606fb44389c81cae33a138d
+      internalID: -581838521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_76
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 37
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d58a449094a16a44a440cd5c9ef5073
+      internalID: -1476162122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_77
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 36
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eead5831aeb70ce469b2e520f8c04543
+      internalID: 1969139741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_78
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 39
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d77d338904abea548bb5b9b8eb909827
+      internalID: 1744966119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_79
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 37
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fa3558bfd902fb4184915071fb7b81c
+      internalID: 330349131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_80
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 36
+        width: 18
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 183af8d0811b03945a5a2a8ef0424e00
+      internalID: -401706069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_81
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3
+        width: 18
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f80e369e7831be140af18e3cb65057b5
+      internalID: -949916241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_82
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 2
+        width: 16
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60481ac3db2295e429183c72c3e6fc26
+      internalID: -2076572867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_83
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 1
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1694224a4b9cef94ab4503eeed23da1c
+      internalID: -257116819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_84
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 3
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d002dbb4eabc269439ef292bbb7e7175
+      internalID: 1673121683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_85
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 2
+        width: 16
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a027d85afd019e542ad5d8393076d3a8
+      internalID: -566603940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_86
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1
+        width: 18
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f0e72db34d53eb48b7c728ec324ac41
+      internalID: -626553350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_87
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 1
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fcb6fa355940a143b0c5b0f757fbd4f
+      internalID: -2042465733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_88
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 1
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 221775b1426ab44408a6f64d7f3594a1
+      internalID: -1358101959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_89
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 0
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7a54bef964b47240938b710d3eb4384
+      internalID: -1679686947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_90
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 2
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5cc0733f5e62284b905534dd64490e1
+      internalID: 1429548530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_91
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 2
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 861b38f2b69795e4bb3492dc5afa1d71
+      internalID: -846643351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_92
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 1
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 306e187aa99d17e4096903270825726a
+      internalID: 1071054453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_93
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 1
+        width: 23
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 697d8164766cdd24187564bd71125967
+      internalID: -1503079613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_94
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 1
+        width: 20
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f897ac6f0df34c48afd1e164cbd929b
+      internalID: -1330207034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_95
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 0
+        width: 19
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4966a8770bc0ea42bd350d627b7afac
+      internalID: -1729264539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_96
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 2
+        width: 22
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fb46a7d5d05dd94cab57ad1cc4b996f
+      internalID: 777048191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_97
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 2
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a28589806940f7546915dfd957be3111
+      internalID: -478647681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_98
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 1
+        width: 19
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a36595085e12bc14db79867993c1bf67
+      internalID: -389702617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 9fe86adc18b019b409ff3db515bfb84e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_0: 2054056143
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_1: -1409025680
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_10: -684500686
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_11: -84410297
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_12: 1994473226
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_13: 1600347086
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_14: -1006445205
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_15: -1462247684
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_16: -1596743913
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_17: 952715898
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_18: -969872311
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_19: -1762543028
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_2: -1914056718
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_20: 1867903892
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_21: 2071153460
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_22: 134010420
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_23: 1123885475
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_24: -1150429784
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_25: -1418379274
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_26: -606991598
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_27: -18558098
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_28: -1328437614
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_29: -388673775
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_3: -1775535643
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_30: 1849498114
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_31: 1922704453
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_32: 181146891
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_33: 1822336710
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_34: -1773751798
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_35: 1134012775
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_36: -865339405
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_37: 1961470192
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_38: -1206144484
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_39: 1019991533
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_4: -1813023873
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_40: -1246214517
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_41: 382022724
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_42: 633649062
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_43: 306974854
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_44: -120874503
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_45: -1515233323
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_46: -181302901
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_47: 1474013777
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_48: -841610762
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_49: 964124181
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_5: 1474893519
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_50: -1992982409
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_51: -233277270
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_52: -726716934
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_53: 1889944883
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_54: -1645851673
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_55: 1071504183
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_56: -198776939
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_57: 1392615866
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_58: 1868270156
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_59: 1509385596
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_6: -193953929
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_60: 858352128
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_61: 340837034
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_62: -2001088258
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_63: -1110391247
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_64: 1169267958
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_65: 1518269929
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_66: -1981743081
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_67: 747534364
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_68: -536606169
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_69: -1260496758
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_7: -955562033
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_70: 612188411
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_71: -867507882
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_72: 1541094644
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_73: 1509830181
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_74: -724828240
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_75: -581838521
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_76: -1476162122
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_77: 1969139741
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_78: 1744966119
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_79: 330349131
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_8: -1406802496
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_80: -401706069
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_81: -949916241
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_82: -2076572867
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_83: -257116819
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_84: 1673121683
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_85: -566603940
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_86: -626553350
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_87: -2042465733
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_88: -1358101959
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_89: -1679686947
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_9: 47392410
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_90: 1429548530
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_91: -846643351
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_92: 1071054453
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_93: -1503079613
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_94: -1330207034
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_95: -1729264539
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_96: 777048191
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_97: -478647681
+      Nintendo Switch - Octopath Traveler - Primrose - Primrose (Scholar)_98: -389702617
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
