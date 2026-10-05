@@ -199,7 +199,7 @@ public class TaikoRhythmMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[E] Mainkan drum tavern";
+        "[F] Mainkan drum tavern";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -509,7 +509,7 @@ public class TaikoRhythmMinigame :
 
         if (requiredStartItem == null)
         {
-            return "Tekan E untuk memainkan rhythm game.";
+            return "Tekan F untuk memainkan rhythm game.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -1352,7 +1352,7 @@ public class TaikoRhythmMinigame :
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -1360,7 +1360,7 @@ public class TaikoRhythmMinigame :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }

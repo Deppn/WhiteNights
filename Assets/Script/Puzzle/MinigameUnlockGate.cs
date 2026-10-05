@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,7 +10,37 @@ public enum MinigameUnlockMode
     PickupCollected = 2,
     InventoryItemObtained = 3,
     ManualEvent = 4,
-    MinigameCompleted = 5
+    MinigameCompleted = 5,
+    StoryStageReached = 6,
+    BattleTriggerCleared = 7,
+    AllOfMultiple = 8
+}
+
+[System.Serializable]
+public class RequiredProgressEntry
+{
+    [Tooltip(
+        "Mode syarat untuk entry ini. UseStartItemOnly, ManualEvent, " +
+        "dan AllOfMultiple tidak berlaku di sini."
+    )]
+    public MinigameUnlockMode mode = MinigameUnlockMode.PuzzleCompleted;
+
+    [Tooltip(
+        "Dipakai untuk PuzzleCompleted/MinigameCompleted/PickupCollected/" +
+        "BattleTriggerCleared. Isi tanpa awalan (SolvedPuzzle_, dst) " +
+        "kecuali BattleTriggerCleared yang memang butuh TriggerID persis."
+    )]
+    public string progressId;
+
+    [Tooltip("Dipakai untuk InventoryItemObtained.")]
+    public InventoryItemData inventoryItem;
+
+    [Min(1)]
+    public int inventoryAmount = 1;
+
+    [Tooltip("Dipakai untuk StoryStageReached.")]
+    [Min(0)]
+    public int storyStage;
 }
 
 [DefaultExecutionOrder(-200)]
@@ -33,7 +65,12 @@ public class MinigameUnlockGate : MonoBehaviour
         "Contoh: Puzzle_Scene1_DreamlockAltar. " +
         "Untuk MinigameCompleted, isi Minigame ID tanpa awalan " +
         "CompletedMinigame_. Untuk PickupCollected, isi Pickup ID " +
-        "tanpa awalan CollectedPickup_."
+        "tanpa awalan CollectedPickup_. Untuk BattleTriggerCleared, isi " +
+        "dengan Trigger ID milik BattleTrigger/StoryBattleTrigger yang " +
+        "bersangkutan (lihat properti TriggerID komponen tersebut saat " +
+        "Play Mode, atau susun manual: NamaScene_PosisiTransform untuk " +
+        "BattleTrigger, atau NamaScene_NamaObjek_StageX untuk " +
+        "StoryBattleTrigger)."
     )]
     [SerializeField]
     private string requiredProgressId;
@@ -48,6 +85,25 @@ public class MinigameUnlockGate : MonoBehaviour
     [Min(1)]
     [SerializeField]
     private int requiredInventoryAmount = 1;
+
+    [Tooltip(
+        "Digunakan hanya pada mode StoryStageReached. Gate terbuka " +
+        "permanen begitu Story Stage saat ini sudah mencapai angka ini " +
+        "(lihat StoryProgressManager)."
+    )]
+    [Min(0)]
+    [SerializeField]
+    private int requiredStoryStage = 0;
+
+    [Tooltip(
+        "Digunakan hanya pada mode AllOfMultiple. Gate terbuka HANYA " +
+        "kalau SEMUA entry di bawah ini terpenuhi (AND, bukan OR). " +
+        "Cocok untuk pintu yang butuh beberapa puzzle sekaligus selesai, " +
+        "mis. pintu Room 5 yang butuh 3 puzzle berbeda."
+    )]
+    [SerializeField]
+    private List<RequiredProgressEntry> requiredEntries =
+        new List<RequiredProgressEntry>();
 
     [Header("Target Interaksi")]
     [Tooltip(
@@ -184,7 +240,85 @@ public class MinigameUnlockGate : MonoBehaviour
                         Mathf.Max(1, requiredInventoryAmount)
                     );
 
+            case MinigameUnlockMode.StoryStageReached:
+                return StoryProgressManager.HasReachedStage(
+                    requiredStoryStage
+                );
+
+            case MinigameUnlockMode.BattleTriggerCleared:
+                return BattleState.IsTriggerCleared(requiredProgressId);
+
+            case MinigameUnlockMode.AllOfMultiple:
+                return EvaluateAllEntries();
+
             case MinigameUnlockMode.ManualEvent:
+            default:
+                return false;
+        }
+    }
+
+    private bool EvaluateAllEntries()
+    {
+        if (requiredEntries == null || requiredEntries.Count == 0)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < requiredEntries.Count; i++)
+        {
+            if (!EvaluateEntry(requiredEntries[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool EvaluateEntry(RequiredProgressEntry entry)
+    {
+        if (entry == null)
+        {
+            return false;
+        }
+
+        switch (entry.mode)
+        {
+            case MinigameUnlockMode.PuzzleCompleted:
+                return HasProgressFlag(
+                    "SolvedPuzzle_",
+                    entry.progressId
+                );
+
+            case MinigameUnlockMode.MinigameCompleted:
+                return HasProgressFlag(
+                    "CompletedMinigame_",
+                    entry.progressId
+                );
+
+            case MinigameUnlockMode.PickupCollected:
+                return HasProgressFlag(
+                    "CollectedPickup_",
+                    entry.progressId
+                );
+
+            case MinigameUnlockMode.BattleTriggerCleared:
+                return BattleState.IsTriggerCleared(entry.progressId);
+
+            case MinigameUnlockMode.StoryStageReached:
+                return StoryProgressManager.HasReachedStage(
+                    entry.storyStage
+                );
+
+            case MinigameUnlockMode.InventoryItemObtained:
+                return
+                    entry.inventoryItem != null &&
+                    InventoryManager.Instance != null &&
+                    InventoryManager.Instance.HasItem(
+                        entry.inventoryItem,
+                        Mathf.Max(1, entry.inventoryAmount)
+                    );
+
             default:
                 return false;
         }
@@ -317,6 +451,47 @@ public class MinigameUnlockGate : MonoBehaviour
     [ContextMenu("Debug Syarat Gate")]
     public void DebugRequiredProgress()
     {
+        if (unlockMode == MinigameUnlockMode.StoryStageReached)
+        {
+            Debug.Log(
+                $"[MinigameUnlockGate] Mode={unlockMode}, " +
+                $"RequiredStoryStage={requiredStoryStage}, " +
+                $"CurrentStoryStage={StoryProgressManager.CurrentStage}, " +
+                $"IsUnlocked={isUnlocked}, " +
+                $"TriggerEnabled=" +
+                $"{(interactionTrigger != null && interactionTrigger.enabled)}",
+                this
+            );
+            return;
+        }
+
+        if (unlockMode == MinigameUnlockMode.AllOfMultiple)
+        {
+            StringBuilder builder = new StringBuilder();
+
+            builder.AppendLine(
+                $"[MinigameUnlockGate] Mode=AllOfMultiple, " +
+                $"IsUnlocked={isUnlocked}"
+            );
+
+            if (requiredEntries != null)
+            {
+                for (int i = 0; i < requiredEntries.Count; i++)
+                {
+                    RequiredProgressEntry entry = requiredEntries[i];
+                    bool done = EvaluateEntry(entry);
+
+                    builder.AppendLine(
+                        $"  [{i}] Mode={entry?.mode}, " +
+                        $"Id='{entry?.progressId}', Done={done}"
+                    );
+                }
+            }
+
+            Debug.Log(builder.ToString(), this);
+            return;
+        }
+
         string cleanId = string.IsNullOrWhiteSpace(requiredProgressId)
             ? ""
             : requiredProgressId.Trim();

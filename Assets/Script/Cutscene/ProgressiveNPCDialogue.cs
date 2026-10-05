@@ -87,13 +87,24 @@ public sealed class ProgressiveNPCDialogue :
     private bool useTriggerInput = true;
 
     [SerializeField]
-    private string interactionPrompt = "[E] Bicara";
+    private string interactionPrompt = "[F] Bicara";
+
+    [SerializeField, Min(0.5f)] private float talkRadius = 3f;
+    [SerializeField, Min(0f)] private float talkHeightTolerance = 1.6f;
 
     [SerializeField]
     private string playerTag = "Player";
 
     [SerializeField]
     private bool facePlayerWhenTalking = true;
+
+    [Tooltip(
+        "ON: pemain bisa tekan Escape untuk langsung mengakhiri " +
+        "percakapan ini. Efek penyelesaian normal (tandai selesai, " +
+        "naikkan Story Stage, event) tetap diterapkan seperti biasa."
+    )]
+    [SerializeField]
+    private bool allowSkip = true;
 
     [Header("UI Persistent")]
     [Tooltip(
@@ -219,6 +230,12 @@ public sealed class ProgressiveNPCDialogue :
     {
         if (conversationRunning && ActiveConversation == this)
         {
+            if (allowSkip && SkipPressedThisFrame())
+            {
+                SkipConversation();
+                return;
+            }
+
             if (
                 Time.unscaledTime >= allowAdvanceAfter &&
                 AdvancePressedThisFrame()
@@ -238,7 +255,7 @@ public sealed class ProgressiveNPCDialogue :
         if (!CanStartConversation())
         {
             if (
-                playerColliders.Count > 0 &&
+                IsPlayerInTalkRange() &&
                 GameHUD.Instance != null
             )
             {
@@ -248,7 +265,7 @@ public sealed class ProgressiveNPCDialogue :
             return;
         }
 
-        if (playerColliders.Count == 0)
+        if (!IsPlayerInTalkRange())
         {
             return;
         }
@@ -385,13 +402,19 @@ public sealed class ProgressiveNPCDialogue :
     {
         if (
             conversationRunning ||
+            TownNPC.ActiveConversation != null || NPCDialogueInteractable.ActiveConversation != null || PartyDepartureInteraction.Active != null ||
             ActiveConversation != null ||
             StoryCutsceneDirector.IsAnyCutscenePlaying ||
             (
                 ItemPickupPopup.Instance != null &&
                 ItemPickupPopup.Instance.IsOpen
             ) ||
-            Time.unscaledTime < blockNewConversationUntil
+            Time.unscaledTime < blockNewConversationUntil ||
+            (
+                InteractionModeController.Instance != null &&
+                InteractionModeController.Instance.CurrentMode ==
+                    InteractionMode.Inspect
+            )
         )
         {
             return false;
@@ -507,6 +530,19 @@ public sealed class ProgressiveNPCDialogue :
         return
             "CompletedProgressiveDialogue_" +
             finalNpcId + "_" + finalStageId;
+    }
+
+    // Langsung akhiri percakapan seolah pemain membaca sampai baris
+    // terakhir -- EndConversation(true) tetap menjalankan semua efek
+    // penyelesaian normal (tandai selesai, naikkan Story Stage, event).
+    public void SkipConversation()
+    {
+        if (!conversationRunning)
+        {
+            return;
+        }
+
+        EndConversation(true);
     }
 
     private void HandleAdvanceInput()
@@ -802,7 +838,7 @@ public sealed class ProgressiveNPCDialogue :
         playerColliders.Remove(other);
 
         if (
-            playerColliders.Count == 0 &&
+            !IsPlayerInTalkRange() &&
             !conversationRunning &&
             GameHUD.Instance != null
         )
@@ -811,12 +847,17 @@ public sealed class ProgressiveNPCDialogue :
         }
     }
 
+    private bool IsPlayerInTalkRange()
+    {
+        return NPCTalkProximity.IsNear(transform, talkRadius, talkHeightTolerance);
+    }
+
     private bool InteractPressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -824,7 +865,7 @@ public sealed class ProgressiveNPCDialogue :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }
@@ -839,7 +880,7 @@ public sealed class ProgressiveNPCDialogue :
         if (Keyboard.current != null)
         {
             return
-                Keyboard.current.eKey.wasPressedThisFrame ||
+                Keyboard.current.fKey.wasPressedThisFrame ||
                 Keyboard.current.spaceKey.wasPressedThisFrame ||
                 Keyboard.current.enterKey.wasPressedThisFrame;
         }
@@ -847,12 +888,34 @@ public sealed class ProgressiveNPCDialogue :
 
 #if ENABLE_LEGACY_INPUT_MANAGER
         return
-            Input.GetKeyDown(KeyCode.E) ||
+            Input.GetKeyDown(KeyCode.F) ||
             Input.GetKeyDown(KeyCode.Space) ||
             Input.GetKeyDown(KeyCode.Return);
 #else
         return false;
 #endif
+    }
+
+    private bool SkipPressedThisFrame()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (
+            Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame
+        )
+        {
+            return true;
+        }
+#endif
+
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            return true;
+        }
+#endif
+
+        return false;
     }
 
     private void OnDisable()

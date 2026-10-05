@@ -23,6 +23,22 @@ public class CameraObstacleConeFade : MonoBehaviour
     public Vector3 endSphereScale = Vector3.one;
     public float endSphereSoftness = 0.35f;
 
+    [Header("Ujung Cone")]
+    [Tooltip(
+        "ON: ujung lubang di karakter rata seperti piring. Objek yang " +
+        "berada di belakang karakter tidak ikut hilang walaupun masuk " +
+        "radius cone atau end sphere. OFF: ujung membulat seperti dulu."
+    )]
+    public bool flatEnd = true;
+
+    [Tooltip(
+        "Menggeser bidang ujung ke arah kamera, dalam meter. 0 berarti " +
+        "bidang melewati titik target (target + Target Offset). Nilai " +
+        "positif membuat objek yang menempel tepat di belakang karakter " +
+        "tetap utuh. Nilai negatif mendorong bidang ke belakang karakter."
+    )]
+    public float endPlaneOffset = 0.1f;
+
     [Header("Detection Settings")]
     public float detectionExtraRadius = 0.5f;
 
@@ -36,6 +52,32 @@ public class CameraObstacleConeFade : MonoBehaviour
     private readonly HashSet<Renderer> currentRenderers = new HashSet<Renderer>();
     private readonly HashSet<Collider> detectedColliders = new HashSet<Collider>();
     private readonly List<Renderer> cleanupList = new List<Renderer>();
+
+    /*
+     * Renderer PCShaders (aset Windhaven) tidak dilubangi lewat
+     * MaterialPropertyBlock. Objek Windhaven di-static-batch dan memakai
+     * lightmap, dan MaterialPropertyBlock pada renderer seperti itu membuat
+     * lightmap terbaca salah sehingga objek tampak kena bayangan permanen.
+     * Renderer tersebut cukup ditandai lewat SetShaderUserValue, sedangkan
+     * bentuk lubangnya dikirim sebagai variabel global.
+     */
+    public const uint PCSLitHoleUserBit = 1u << 16;
+
+    private readonly HashSet<Renderer> activePcsRenderers = new HashSet<Renderer>();
+    private readonly HashSet<Renderer> currentPcsRenderers = new HashSet<Renderer>();
+    private readonly List<Renderer> pcsCleanupList = new List<Renderer>();
+
+    private static readonly int PcsMarkerID = Shader.PropertyToID("_PCSLitHole");
+
+    private static readonly int GlobalConeStartID = Shader.PropertyToID("_LitHoleConeStart");
+    private static readonly int GlobalConeEndID = Shader.PropertyToID("_LitHoleConeEnd");
+    private static readonly int GlobalConeStartRadiusID = Shader.PropertyToID("_LitHoleConeStartRadius");
+    private static readonly int GlobalConeEndRadiusID = Shader.PropertyToID("_LitHoleConeEndRadius");
+    private static readonly int GlobalConeSoftnessID = Shader.PropertyToID("_LitHoleConeSoftness");
+    private static readonly int GlobalSphereCenterID = Shader.PropertyToID("_LitHoleSphereCenter");
+    private static readonly int GlobalSphereRadiusID = Shader.PropertyToID("_LitHoleSphereRadius");
+    private static readonly int GlobalSphereScaleID = Shader.PropertyToID("_LitHoleSphereScale");
+    private static readonly int GlobalSphereSoftnessID = Shader.PropertyToID("_LitHoleSphereSoftness");
 
     private MaterialPropertyBlock block;
 
@@ -70,6 +112,7 @@ public class CameraObstacleConeFade : MonoBehaviour
         if (target == null || block == null) return;
 
         currentRenderers.Clear();
+        currentPcsRenderers.Clear();
         detectedColliders.Clear();
 
         Vector3 coneStart = transform.position;
@@ -80,6 +123,8 @@ public class CameraObstacleConeFade : MonoBehaviour
 
         float safeSphereRadius = useEndSphere ? Mathf.Max(0f, endSphereRadius) : 0f;
         float safeSphereSoftness = Mathf.Max(0f, endSphereSoftness);
+
+        SetGlobalHole(ShaderConeStart(coneStart), ShaderConeEnd(coneEnd), sphereCenter, safeSphereRadius, safeSphereScale, safeSphereSoftness);
 
         float coneDetectionRadius =
             Mathf.Max(coneStartRadius, coneEndRadius) +
@@ -129,7 +174,7 @@ public class CameraObstacleConeFade : MonoBehaviour
 
         foreach (Collider obstacle in detectedColliders)
         {
-            ApplyToObstacle(obstacle, coneStart, coneEnd, sphereCenter, safeSphereRadius, safeSphereScale, safeSphereSoftness);
+            ApplyToObstacle(obstacle, ShaderConeStart(coneStart), ShaderConeEnd(coneEnd), sphereCenter, safeSphereRadius, safeSphereScale, safeSphereSoftness);
         }
 
         CleanupUnusedRenderers();
@@ -137,8 +182,8 @@ public class CameraObstacleConeFade : MonoBehaviour
 
     private void ApplyToObstacle(
         Collider obstacle,
-        Vector3 coneStart,
-        Vector3 coneEnd,
+        Vector4 coneStart,
+        Vector4 coneEnd,
         Vector3 sphereCenter,
         float safeSphereRadius,
         Vector3 safeSphereScale,
@@ -185,8 +230,8 @@ public class CameraObstacleConeFade : MonoBehaviour
 
     private void ApplyConeHole(
         Renderer renderer,
-        Vector3 coneStart,
-        Vector3 coneEnd,
+        Vector4 coneStart,
+        Vector4 coneEnd,
         Vector3 sphereCenter,
         float safeSphereRadius,
         Vector3 safeSphereScale,
@@ -194,6 +239,23 @@ public class CameraObstacleConeFade : MonoBehaviour
     )
     {
         if (renderer == null) return;
+
+        if (RendererUsesPcsLitHole(renderer))
+        {
+            if (!SupportsUserValue(renderer)) return;
+
+            currentPcsRenderers.Add(renderer);
+
+            if (activePcsRenderers.Add(renderer))
+            {
+                SetUserValue(
+                    renderer,
+                    GetUserValue(renderer) | PCSLitHoleUserBit
+                );
+            }
+
+            return;
+        }
 
         if (onlyAffectConeShader && !RendererHasConeProperty(renderer))
         {
@@ -242,26 +304,125 @@ public class CameraObstacleConeFade : MonoBehaviour
         {
             activeRenderers.Remove(cleanupList[i]);
         }
+
+        pcsCleanupList.Clear();
+
+        foreach (Renderer renderer in activePcsRenderers)
+        {
+            if (renderer == null)
+            {
+                pcsCleanupList.Add(renderer);
+                continue;
+            }
+
+            if (!currentPcsRenderers.Contains(renderer))
+            {
+                ClearPcsMark(renderer);
+                pcsCleanupList.Add(renderer);
+            }
+        }
+
+        for (int i = 0; i < pcsCleanupList.Count; i++)
+        {
+            activePcsRenderers.Remove(pcsCleanupList[i]);
+        }
+    }
+
+    // Shader membaca w pada posisi awal cone sebagai tanda ujung rata,
+    // dan w pada posisi ujung sebagai pergeseran bidang ujungnya.
+    private Vector4 ShaderConeStart(Vector3 coneStart)
+    {
+        return new Vector4(coneStart.x, coneStart.y, coneStart.z, flatEnd ? 1f : 0f);
+    }
+
+    private Vector4 ShaderConeEnd(Vector3 coneEnd)
+    {
+        return new Vector4(coneEnd.x, coneEnd.y, coneEnd.z, flatEnd ? endPlaneOffset : 0f);
+    }
+
+    private static void ClearPcsMark(Renderer renderer)
+    {
+        if (renderer == null) return;
+
+        SetUserValue(
+            renderer,
+            GetUserValue(renderer) & ~PCSLitHoleUserBit
+        );
+    }
+
+    // Shader user value hanya tersedia di MeshRenderer dan SkinnedMeshRenderer.
+    private static bool SupportsUserValue(Renderer renderer)
+    {
+        return renderer is MeshRenderer || renderer is SkinnedMeshRenderer;
+    }
+
+    private static uint GetUserValue(Renderer renderer)
+    {
+        if (renderer is MeshRenderer meshRenderer) return meshRenderer.GetShaderUserValue();
+        if (renderer is SkinnedMeshRenderer skinnedRenderer) return skinnedRenderer.GetShaderUserValue();
+        return 0u;
+    }
+
+    private static void SetUserValue(Renderer renderer, uint value)
+    {
+        if (renderer is MeshRenderer meshRenderer) meshRenderer.SetShaderUserValue(value);
+        else if (renderer is SkinnedMeshRenderer skinnedRenderer) skinnedRenderer.SetShaderUserValue(value);
+    }
+
+    private static bool RendererUsesPcsLitHole(Renderer renderer)
+    {
+        Material[] materials = renderer.sharedMaterials;
+
+        for (int i = 0; i < materials.Length; i++)
+        {
+            if (materials[i] != null && materials[i].HasProperty(PcsMarkerID))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void SetGlobalHole(
+        Vector4 coneStart,
+        Vector4 coneEnd,
+        Vector3 sphereCenter,
+        float sphereRadius,
+        Vector3 sphereScale,
+        float sphereSoftness
+    )
+    {
+        Shader.SetGlobalVector(GlobalConeStartID, coneStart);
+        Shader.SetGlobalVector(GlobalConeEndID, coneEnd);
+        Shader.SetGlobalFloat(GlobalConeStartRadiusID, coneStartRadius);
+        Shader.SetGlobalFloat(GlobalConeEndRadiusID, coneEndRadius);
+        Shader.SetGlobalFloat(GlobalConeSoftnessID, coneSoftness);
+
+        Shader.SetGlobalVector(GlobalSphereCenterID, sphereCenter);
+        Shader.SetGlobalFloat(GlobalSphereRadiusID, sphereRadius);
+        Shader.SetGlobalVector(GlobalSphereScaleID, sphereScale);
+        Shader.SetGlobalFloat(GlobalSphereSoftnessID, sphereSoftness);
+    }
+
+    private static void ClearGlobalHole()
+    {
+        Shader.SetGlobalFloat(GlobalConeStartRadiusID, 0f);
+        Shader.SetGlobalFloat(GlobalConeEndRadiusID, 0f);
+        Shader.SetGlobalFloat(GlobalSphereRadiusID, 0f);
     }
 
     private void ResetRenderer(Renderer renderer)
     {
-        if (renderer == null || block == null) return;
+        if (renderer == null) return;
 
-        renderer.GetPropertyBlock(block);
-
-        block.SetVector(ConeStartID, Vector4.zero);
-        block.SetVector(ConeEndID, Vector4.zero);
-        block.SetFloat(ConeStartRadiusID, 0f);
-        block.SetFloat(ConeEndRadiusID, 0f);
-        block.SetFloat(ConeSoftnessID, 0f);
-
-        block.SetVector(EndSphereCenterID, Vector4.zero);
-        block.SetFloat(EndSphereRadiusID, 0f);
-        block.SetVector(EndSphereScaleID, Vector4.one);
-        block.SetFloat(EndSphereSoftnessID, 0f);
-
-        renderer.SetPropertyBlock(block);
+        /*
+         * Blok properti dilepas sepenuhnya, bukan sekadar diisi 0. Renderer
+         * yang masih menyimpan MaterialPropertyBlock tetap keluar dari jalur
+         * render normalnya, dan pada objek static yang di-lightmap efeknya
+         * terlihat seperti bayangan yang menempel permanen.
+         */
+        renderer.SetPropertyBlock(null);
     }
 
     private bool RendererHasConeProperty(Renderer renderer)
@@ -316,6 +477,17 @@ public class CameraObstacleConeFade : MonoBehaviour
         currentRenderers.Clear();
         detectedColliders.Clear();
         cleanupList.Clear();
+
+        foreach (Renderer renderer in activePcsRenderers)
+        {
+            ClearPcsMark(renderer);
+        }
+
+        activePcsRenderers.Clear();
+        currentPcsRenderers.Clear();
+        pcsCleanupList.Clear();
+
+        ClearGlobalHole();
     }
 
     private void OnDrawGizmosSelected()
@@ -346,6 +518,23 @@ public class CameraObstacleConeFade : MonoBehaviour
             Gizmos.DrawWireSphere(Vector3.zero, endSphereRadius);
             Gizmos.matrix = oldMatrix;
         }
+
+#if UNITY_EDITOR
+        // Piring ujung: semua yang berada di belakang bidang ini tetap utuh.
+        Vector3 axis = coneEnd - coneStart;
+
+        if (flatEnd && axis.sqrMagnitude > 0.0001f)
+        {
+            Vector3 normal = axis.normalized;
+            Vector3 plateCenter = coneEnd - normal * endPlaneOffset;
+            float plateRadius = Mathf.Max(coneEndRadius, useEndSphere ? endSphereRadius : 0f);
+
+            UnityEditor.Handles.color = new Color(0.3f, 1f, 0.6f, 0.9f);
+            UnityEditor.Handles.DrawWireDisc(plateCenter, normal, plateRadius);
+            UnityEditor.Handles.color = new Color(0.3f, 1f, 0.6f, 0.12f);
+            UnityEditor.Handles.DrawSolidDisc(plateCenter, normal, plateRadius);
+        }
+#endif
     }
 
     private void DrawConeDebug(Vector3 start, Vector3 end, float startRadius, float endRadius)

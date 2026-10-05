@@ -637,7 +637,7 @@ public class DoorHingeFixed :
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -645,7 +645,7 @@ public class DoorHingeFixed :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }
@@ -665,7 +665,7 @@ public class DoorHingeFixed :
         {
             if (canCloseAgain)
             {
-                return "[E] Tutup pintu";
+                return "[F] Tutup pintu";
             }
 
             return string.Empty;
@@ -673,7 +673,7 @@ public class DoorHingeFixed :
 
         if (isUnlocked || requiredItem == null)
         {
-            return "[E] Buka pintu";
+            return "[F] Buka pintu";
         }
 
         InventoryManager inventory =

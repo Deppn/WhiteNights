@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -69,6 +70,12 @@ public class PersistentPlayerRig : MonoBehaviour
     private Coroutine teleportCoroutine;
     private bool firstGameplaySceneHandled;
 
+    private readonly Dictionary<MonoBehaviour, bool> frozenBattleStates =
+        new Dictionary<MonoBehaviour, bool>();
+
+    private bool isFrozenForBattle;
+    public bool IsFrozenForBattle => isFrozenForBattle;
+
     public GameObject PlayerObject
     {
         get
@@ -108,6 +115,20 @@ public class PersistentPlayerRig : MonoBehaviour
 
         FindReferencesAutomatically();
         ValidateReferences();
+
+        /*
+         * RemoveDuplicatePlayerAndCamera biasanya hanya jalan lewat event
+         * SceneManager.sceneLoaded, yang TIDAK terpanggil untuk scene yang
+         * sedang aktif saat rig ini pertama kali Awake (mis. saat Play
+         * ditekan langsung di scene Room, tanpa lewat Main Menu). Akibatnya
+         * Main Camera bawaan scene itu tidak pernah dimatikan, dan
+         * AudioListener miliknya tetap aktif berdampingan dengan
+         * AudioListener milik rig ini -> "2 audio listener" di Console.
+         * Panggil manual di sini supaya scene pertama juga dibersihkan.
+         */
+        RemoveDuplicatePlayerAndCamera(SceneManager.GetActiveScene());
+        firstGameplaySceneHandled = true;
+
         RefreshCameraBindings();
 
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -310,6 +331,65 @@ public class PersistentPlayerRig : MonoBehaviour
         }
     }
 
+    // Dipanggil BattleSetup begitu scene battle mulai. Battle scene tidak
+    // punya lantai di posisi rig ini (rig-nya cuma numpang lewat lewat
+    // DontDestroyOnLoad), jadi PlayerWalk yang masih aktif akan terus
+    // menerapkan gravitasi dan bikin karakter jatuh terus ke void selama
+    // battle berlangsung. Bekukan dulu di sini, pulihkan otomatis begitu
+    // scene manapun berikutnya dimuat (lihat OnSceneLoaded).
+    public void FreezeMovementForBattle()
+    {
+        if (isFrozenForBattle)
+        {
+            return;
+        }
+
+        isFrozenForBattle = true;
+        frozenBattleStates.Clear();
+
+        PlayerWalk[] movements =
+            UnityEngine.Object.FindObjectsByType<PlayerWalk>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None
+            );
+
+        for (int i = 0; i < movements.Length; i++)
+        {
+            PlayerWalk movement = movements[i];
+
+            if (movement == null)
+            {
+                continue;
+            }
+
+            frozenBattleStates[movement] = movement.enabled;
+            movement.enabled = false;
+        }
+    }
+
+    public void UnfreezeMovementAfterBattle()
+    {
+        if (!isFrozenForBattle)
+        {
+            return;
+        }
+
+        isFrozenForBattle = false;
+
+        foreach (
+            KeyValuePair<MonoBehaviour, bool> pair
+            in frozenBattleStates
+        )
+        {
+            if (pair.Key != null)
+            {
+                pair.Key.enabled = pair.Value;
+            }
+        }
+
+        frozenBattleStates.Clear();
+    }
+
     public void ResetRuntimeStateForNewGame()
     {
         pendingSpawnId = string.Empty;
@@ -421,9 +501,40 @@ public class PersistentPlayerRig : MonoBehaviour
         LoadSceneMode loadMode
     )
     {
+        // Scene tujuan sudah aktif; portal manapun yang tadi dipakai
+        // boleh menerima sentuhan lagi (lihat ScenePortal.anyPortalLoading).
+        ScenePortal.ClearGlobalLoadingFlag();
+
+        // Kalau sebelumnya dibekukan untuk battle (lihat FreezeMovementForBattle,
+        // dipanggil BattleSetup), pulihkan begitu scene manapun berikutnya
+        // aktif. No-op kalau memang tidak sedang dibekukan.
+        UnfreezeMovementAfterBattle();
+
         RemoveDuplicatePlayerAndCamera(loadedScene);
         firstGameplaySceneHandled = true;
         RefreshCameraBindings();
+
+        // Baru saja kembali dari battle -- pulihkan posisi/rotasi persis
+        // sebelum battle dimulai (dicatat oleh BattleTrigger/StoryBattleTrigger
+        // lewat BattleState.BeginBattle). Tanpa ini, rig persistent tetap
+        // berada di posisi mentah dari scene battle begitu scene overworld
+        // dimuat ulang, sehingga terlihat "keluar map".
+        if (
+            BattleState.hasPendingReturnPosition &&
+            string.Equals(
+                loadedScene.name,
+                BattleState.returnScene,
+                StringComparison.Ordinal
+            )
+        )
+        {
+            BattleState.hasPendingReturnPosition = false;
+
+            RestoreSavedPose(
+                BattleState.playerPosition,
+                BattleState.playerRotation
+            );
+        }
 
         if (string.IsNullOrWhiteSpace(pendingSpawnId))
         {
@@ -631,10 +742,13 @@ public class PersistentPlayerRig : MonoBehaviour
             yield break;
         }
 
-        if (playerRoot == null)
-        {
-            FindReferencesAutomatically();
-        }
+        /*
+         * Selalu dipanggil, bukan hanya saat Player Root kosong.
+         * CharacterController bisa dibuat PlayerWalk setelah rig ini Awake,
+         * dan controller yang aktif akan membatalkan teleport bila tidak
+         * dimatikan lebih dulu.
+         */
+        FindReferencesAutomatically();
 
         if (playerRoot == null)
         {

@@ -692,7 +692,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[E] Interaksi'
+  m_text: '[F] Interaksi'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2561,6 +2561,9 @@ MonoBehaviour:
   itemDescriptionText: {fileID: 1802265536723492107}
   itemAmountText: {fileID: 1801287916516694881}
   continueText: {fileID: 1735561090283785809}
+  forceWhiteIconTint: 1
+  useDefaultIconMaterial: 1
+  preserveIconAspect: 1
   continueButton: {fileID: 0}
   disableWhilePopupOpen: []
   inputDelay: 0.2
@@ -2766,7 +2769,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '[E] Lanjut'
+  m_text: '[F] Lanjut'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2886,12 +2889,37 @@ MonoBehaviour:
   persistBetweenScenes: 1
   items: []
   itemDatabase:
+  - {fileID: 11400000, guid: 2256c78a45f6406418a86ad79c665fd9, type: 2}
+  - {fileID: 11400000, guid: bc381912efa6be749b884f43e02c8569, type: 2}
+  - {fileID: 11400000, guid: 20801bb82de0b794e86002fb48203b0c, type: 2}
+  - {fileID: 11400000, guid: 43c889470c23aba449c0990e47365015, type: 2}
+  - {fileID: 11400000, guid: 29d41f40dd0787f4f999c5a3642f5a2e, type: 2}
+  - {fileID: 11400000, guid: 1763490db544335419c1e0bb6212d091, type: 2}
+  - {fileID: 11400000, guid: c8af734d286134547ad0e3004571ce22, type: 2}
+  - {fileID: 11400000, guid: c1cd156cb8dd570489b5c379ef0794bb, type: 2}
+  - {fileID: 11400000, guid: 19a05a932a560ac4dac660aab83b25c8, type: 2}
+  - {fileID: 11400000, guid: fb25318c36fb0d748ba48e7610e42142, type: 2}
+  - {fileID: 11400000, guid: da07ad450b6fb5c40b91c2635b8553a8, type: 2}
+  - {fileID: 11400000, guid: 72f8d267187fddd46b95718773c05bf5, type: 2}
+  - {fileID: 11400000, guid: f948a5921090bdd469ed727264cce74c, type: 2}
+  - {fileID: 11400000, guid: b0926c7ec3f5b864fb4371a92268865b, type: 2}
+  - {fileID: 11400000, guid: 0b54925957d170f4ab7920c1a651173f, type: 2}
+  - {fileID: 11400000, guid: d1b9f0c043984744b8f641c2dfbe0d3d, type: 2}
+  - {fileID: 11400000, guid: e36e7c13e5577bd4a8e99fbeeaed31a5, type: 2}
+  - {fileID: 11400000, guid: 3a717cbe351bd06429e9fa781cc53083, type: 2}
+  - {fileID: 11400000, guid: 32c1be369ac2ab846ac1ba74d41d34a0, type: 2}
+  - {fileID: 11400000, guid: e03439d89dbbce247a4d02adbf10b8e3, type: 2}
+  - {fileID: 11400000, guid: 1a3bda21d2b6a964f9663b7125d90de2, type: 2}
+  - {fileID: 11400000, guid: 597a03e147473e14d966603f99d05949, type: 2}
   - {fileID: 11400000, guid: d17a6bd8803c3394c81dfd1a74726465, type: 2}
   - {fileID: 11400000, guid: a888f2480c9051a4386e06a9a1dd017e, type: 2}
   - {fileID: 11400000, guid: 37eb566e7cb044944a7bf653923e53a0, type: 2}
   - {fileID: 11400000, guid: 9fa8a43109b340641b884c7f7fd1879c, type: 2}
   - {fileID: 11400000, guid: 4655b2033aac47e4d87bf8e460bd98c0, type: 2}
   - {fileID: 11400000, guid: 212a575c4a3d02a469426a2a4297a2ee, type: 2}
+  - {fileID: 11400000, guid: 375d4e6f6cd409243b634775b82d7203, type: 2}
+  - {fileID: 11400000, guid: 3c27a22566f1adb489fd20b717bc8a96, type: 2}
+  - {fileID: 11400000, guid: ddb2a7cd0eac8814eac623c3f0bb76df, type: 2}
 --- !u!114 &5490283248168494931
 MonoBehaviour:
   m_ObjectHideFlags: 0

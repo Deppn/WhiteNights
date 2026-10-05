@@ -220,7 +220,7 @@ public class WorldItemPickup : MonoBehaviour
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -228,7 +228,7 @@ public class WorldItemPickup : MonoBehaviour
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }
@@ -340,17 +340,17 @@ public class WorldItemPickup : MonoBehaviour
 
         if (configuredItems.Count == 0)
         {
-            return "[E] Ambil item";
+            return "[F] Ambil item";
         }
 
         if (configuredItems.Count == 1)
         {
             return
-                $"[E] Ambil {configuredItems[0].item.itemName}";
+                $"[F] Ambil {configuredItems[0].item.itemName}";
         }
 
         return
-            $"[E] Ambil {configuredItems.Count} jenis item";
+            $"[F] Ambil {configuredItems.Count} jenis item";
     }
 
     private List<PickupItemEntry> GetConfiguredPickupItems()

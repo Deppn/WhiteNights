@@ -733,7 +733,7 @@ public class PuzzleItemSocket :
     private void ShowInteractionPrompt()
     {
         const string message =
-            "[E] Periksa tempat penggunaan item";
+            "[F] Periksa tempat penggunaan item";
 
         if (worldPromptText != null)
         {
@@ -766,7 +766,7 @@ public class PuzzleItemSocket :
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -774,7 +774,7 @@ public class PuzzleItemSocket :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }

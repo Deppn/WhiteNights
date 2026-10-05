@@ -222,7 +222,7 @@ public class GameHUD : MonoBehaviour
         }
 
         promptText.gameObject.SetActive(true);
-        promptText.text = message;
+        promptText.text = message.Replace("[E]", "[F]");
         lastPromptRefreshTime = Time.unscaledTime;
         promptIsVisible = true;
     }

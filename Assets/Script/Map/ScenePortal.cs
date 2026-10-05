@@ -19,6 +19,10 @@ public class ScenePortal : MonoBehaviour
     [SerializeField] private string targetSpawnId =
         "Spawn_FromRoom1";
 
+    [Header("Konfirmasi Party")]
+    [Tooltip("ON: portal hanya bisa dipakai setelah konfirmasi berangkat bersama Wren dan Corin.")]
+    [SerializeField] private bool requireTravelParty;
+
     [Header("Player")]
     [SerializeField] private string playerTag =
         "Player";
@@ -53,6 +57,22 @@ public class ScenePortal : MonoBehaviour
     private Rigidbody portalRigidbody;
 
     private bool isLoading;
+
+    /*
+     * Flag statis (bukan per-instance) supaya kalau pemain sempat menyentuh
+     * DUA portal berbeda hampir bersamaan (mis. berdiri di area overlap 2
+     * collider), portal kedua tidak ikut memulai LoadSceneAsync-nya sendiri.
+     * Dua scene load yang tumpang tindih bisa membuat PersistentPlayerRig
+     * mencari Spawn ID di scene yang salah ("spawn point tidak ditemukan")
+     * dan membuat GameProgressManager menulis save dari state yang belum
+     * final (item bisa terlihat "hilang" karena tertimpa write berikutnya).
+     */
+    private static bool anyPortalLoading;
+
+    public static void ClearGlobalLoadingFlag()
+    {
+        anyPortalLoading = false;
+    }
 
     private void Reset()
     {
@@ -98,9 +118,17 @@ public class ScenePortal : MonoBehaviour
         TryUsePortal(other);
     }
 
+    // Connect this to PartyDepartureInteraction.OnConfirmed or a cutscene finish event.
+    public void EnterFromEvent()
+    {
+        if (requireTravelParty && (PartyTravelController.Instance == null || !PartyTravelController.Instance.IsTravelling)) return;
+        if (!isLoading && !anyPortalLoading) StartCoroutine(LoadTargetScene());
+    }
+
     private void TryUsePortal(Collider other)
     {
-        if (isLoading)
+        if (isLoading || anyPortalLoading || PartyDepartureInteraction.Active != null || StoryCutsceneDirector.IsAnyCutscenePlaying ||
+            (requireTravelParty && (PartyTravelController.Instance == null || !PartyTravelController.Instance.IsTravelling)))
         {
             return;
         }
@@ -194,6 +222,7 @@ public class ScenePortal : MonoBehaviour
         }
 
         isLoading = true;
+        anyPortalLoading = true;
 
         if (portalCollider != null)
         {
@@ -283,6 +312,7 @@ public class ScenePortal : MonoBehaviour
     private void ResetPortal()
     {
         isLoading = false;
+        anyPortalLoading = false;
 
         if (portalCollider != null)
         {

@@ -160,7 +160,7 @@ public class QTESequenceMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[E] Mainkan tantangan irama";
+        "[F] Mainkan tantangan irama";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -383,7 +383,7 @@ public class QTESequenceMinigame :
 
         if (requiredStartItem == null)
         {
-            return "Tekan E untuk memulai QTE.";
+            return "Tekan F untuk memulai QTE.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -1241,7 +1241,7 @@ public class QTESequenceMinigame :
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -1249,7 +1249,7 @@ public class QTESequenceMinigame :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }

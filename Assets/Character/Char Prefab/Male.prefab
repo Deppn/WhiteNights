@@ -216,7 +216,7 @@ MonoBehaviour:
   actorController: {fileID: 2208319465012526487}
   dialogueStages: []
   useTriggerInput: 1
-  interactionPrompt: '[E] Bicara'
+  interactionPrompt: '[F] Bicara'
   playerTag: Player
   facePlayerWhenTalking: 1
   dialoguePresenter: {fileID: 0}

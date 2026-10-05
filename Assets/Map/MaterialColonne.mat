@@ -103,12 +103,17 @@ Material:
     - _BumpScale: 0.8
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
+    - _ConeEndRadius: 0
+    - _ConeSoftness: 0
+    - _ConeStartRadius: 0
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
+    - _EndSphereRadius: 0
+    - _EndSphereSoftness: 0
     - _EnvironmentReflections: 1
     - _GlossMapScale: 1
     - _Glossiness: 0.5
@@ -134,7 +139,11 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _ConeEnd: {r: 0, g: 0, b: 0, a: 0}
+    - _ConeStart: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _EndSphereCenter: {r: 0, g: 0, b: 0, a: 0}
+    - _EndSphereScale: {r: 1, g: 1, b: 1, a: 0}
     - _HolePosition: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

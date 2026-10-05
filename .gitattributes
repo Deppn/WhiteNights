@@ -169,3 +169,6 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Large imported terrain data
+Assets/Polyart/PolyartStudio/DreamscapeTower/Scenes/DemoTerrainData.asset lfs

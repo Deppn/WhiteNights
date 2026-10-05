@@ -166,7 +166,7 @@ public class ChantTypingMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[E] Baca Litani Gerbang Mimpi";
+        "[F] Baca Litani Gerbang Mimpi";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -499,7 +499,7 @@ public class ChantTypingMinigame :
 
         if (requiredStartItem == null)
         {
-            return "Tekan E untuk memulai Litani Gerbang Mimpi.";
+            return "Tekan F untuk memulai Litani Gerbang Mimpi.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -624,6 +624,23 @@ public class ChantTypingMinigame :
             $"{requiredStartItem.itemName} digunakan. " +
             "Litani segera dimulai.";
         return true;
+    }
+
+    // Wire to a director's On Cutscene Finished, after it releases player control.
+    public void StartFromEvent()
+    {
+        if (!isActiveAndEnabled || completed || isPlaying || pendingStart) return;
+        if (requiredStartItem != null)
+        {
+            Debug.LogWarning("[Chant] StartFromEvent memerlukan Required Start Item = None.", this);
+            return;
+        }
+        if (!HasRequiredReferences())
+        {
+            Debug.LogWarning("[Chant] Referensi UI atau frasa belum lengkap.", this);
+            return;
+        }
+        QueueStartWithoutItem();
     }
 
     private void QueueStartWithoutItem()
@@ -1356,7 +1373,7 @@ public class ChantTypingMinigame :
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -1364,7 +1381,7 @@ public class ChantTypingMinigame :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }

@@ -1,0 +1,888 @@
+{
+  "cutscenes": [
+    {
+      "id": "N1_01_LeaveHouse",
+      "title": "Keluar rumah",
+      "night": "Malam I",
+      "scene": "Village Day",
+      "trigger": "Otomatis saat game dimulai, Ivo muncul di depan pintu rumah",
+      "triggerNotes": "KAPAN: Awal permainan, ketika Ivo berada di pintu luar rumah.\nTRIGGER: awal lokasi/hari. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: kosong. Play Only Once Per New Game ON.\nPASANG: Auto Play ON. Setelah selesai pemain berjalan sendiri ke alun-alun. Tidak perlu memanggil N1_04 langsung. Mara boleh memakai Arrival Teleport Point pada step kedatangannya; tempat pulangnya tetap Day Spot.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Ivo keluar rumah pada malam pertama white night. Mara menyusul ke pintu membawa roti dan pertanyaan khas bibi-bibi, lalu Wren menjemputnya ke alun-alun.",
+      "steps": [
+        { "actor": "MC", "point": "Depan pintu rumah", "look": "Down", "sfx": "Pintu kayu berderit", "evt": "Aktifkan suara keramaian festival", "note": "Ivo keluar dari pintu rumah" },
+        { "actor": "MC", "look": "Up", "camera": "Langit terang di atas atap", "cameraWait": 1.0, "speaker": "Ivo", "dialogue": "Nine at night. Sun's still up. Yep. It's that week again." },
+        { "actor": "MC", "cameraBack": true, "speaker": "Ivo", "dialogue": "Five years I waited for this. Okay. Be cool, Ivo. Be normal. Normal people go outside." },
+        { "actor": "NPC", "point": "Mara_AmbangPintu", "visibility": 1, "look": "Down", "sfx": "Pintu dibuka keras", "evt": "Munculkan Mara di ambang pintu", "note": "Mara menyusul ke ambang pintu", "speaker": "Mara", "dialogue": "IVO. Have you eaten?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I had breakfast ten minutes ago, Aunt Mara." },
+        { "actor": "NPC", "speaker": "Mara", "dialogue": "Breakfast was at noon. It's nine. Nobody in this house goes hungry during a festival. Not on my watch." },
+        { "actor": "NPC", "sfx": "Kertas bungkus roti", "evt": "Beri item Sun Bread", "speaker": "Mara", "dialogue": "Here. Sun bread. Five for one coin at the stall, free for family. Don't tell the neighbors." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Thanks." },
+        { "actor": "NPC", "speaker": "Mara", "dialogue": "And talk to people today. Real people. The Hendrik boy next door already has a job, a wife, and a goat." },
+        { "actor": "NPC", "speaker": "Mara", "dialogue": "What do you have?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "...A library card?" },
+        { "actor": "NPC", "speaker": "Mara", "dialogue": "A library card. Lord, give me patience.", "wait": 0.6 },
+        { "actor": "NPC", "sfx": "Pintu ditutup", "evt": "Sembunyikan Mara", "speaker": "Mara", "dialogue": "When you come home, bring a friend. Or a wife. I'm not picky." },
+        { "actor": "MC", "look": "Right", "speaker": "Ivo", "dialogue": "...I'm going to pretend I didn't hear that." },
+        { "actor": "Female", "point": "Wren berlari dari bengkel", "look": "Left", "run": true, "sfx": "Langkah berlari", "speaker": "Wren", "dialogue": "Ivo! You're outside! In daylight! At night!" },
+        { "actor": "MC", "look": "Right", "speaker": "Ivo", "dialogue": "My aunt kicked me out. Emotionally." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Good for her. Come on, the mayor's doing the opening speech. It's forty minutes long. We can still catch the last thirty-eight." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I've seen it before." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Five years ago. You were basically a baby. A tall, sad baby." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Also I need a witness. If the mayor says one last point more than three times, Pip owes me a marble." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "He always says it more than three times." },
+        { "actor": "Female", "point": "Wren menunggu di jalan alun-alun", "look": "Down", "speaker": "Wren", "dialogue": "I know. That's why it's called investing. Come on, come on." }
+      ]
+    },
+    {
+      "id": "N1_04_Opening",
+      "requiredCutsceneIds": ["N1_01_LeaveHouse"],
+      "title": "Pembukaan festival",
+      "night": "Malam I",
+      "scene": "Village Day",
+      "trigger": "Ivo masuk area alun-alun",
+      "triggerNotes": "KAPAN: Pemain masuk alun-alun untuk menyaksikan pembukaan festival.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_01_LeaveHouse. Play Only Once Per New Game ON.\nPASANG: Pasang CutsceneAreaTrigger di jalur masuk alun-alun. Setelah pidato selesai, mulai Chant Typing. Catatan evt pada naskah belum memasang event minigame secara otomatis.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Mayor Aldric membuka festival dengan pidato yang punya terlalu banyak poin terakhir, dilanjutkan minigame Chant Typing.",
+      "steps": [
+        { "actor": "MC", "point": "Belakang kerumunan", "look": "Up", "camera": "Panggung festival", "cameraWait": 0.8, "sfx": "Kerumunan bersorak", "speaker": "Aldric", "dialogue": "Good people of Windhaven. Welcome to the white nights." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "For seven days, the sun will not go down. On the seventh night it will set, and we will light every lamp in town." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "Families from the outer valleys will come down the pass road to join us. So please. Nobody paint anything orange this year." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "And one last point." },
+        { "actor": "Female", "cameraBack": true, "speaker": "Wren", "dialogue": "One." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "The festival dues are due. As always. As they have always been due." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "And truly, one final point." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Two." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "The stage is not a parking area. Especially not for goats. You know who you are." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "Lastly, one last point." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Three." },
+        { "actor": "NPC", "speaker": "Aldric", "dialogue": "Before the final point, a small point." },
+        { "actor": "Female", "sfx": "Tepuk tangan kecil", "speaker": "Wren", "dialogue": "Four. Pip owes me a marble." },
+        { "actor": "NPC", "evt": "Mulai minigame Chant Typing", "speaker": "Aldric", "dialogue": "Now, everyone, say it with me." }
+      ]
+    },
+    {
+      "id": "N1_05_Corin",
+      "requiredCutsceneIds": ["N1_04_Opening"],
+      "title": "Penjaga yang mau pensiun",
+      "night": "Malam I",
+      "scene": "Village Day",
+      "trigger": "Setelah Chant Typing selesai",
+      "triggerNotes": "KAPAN: Chant Typing sudah berhasil dan panel minigame telah ditutup.\nTRIGGER: minigame selesai. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_04_Opening. Play Only Once Per New Game ON.\nPASANG: Hubungkan event selesai minigame ke PlayCutscene director ini. Jangan sekaligus memanggilnya dari On Cutscene Finished pembukaan, karena minigamenya belum tentu selesai.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Corin memperkenalkan diri dan menyinggung white night terakhirnya.",
+      "steps": [
+        { "actor": "Male", "point": "Corin mendekati Ivo", "look": "Left", "sfx": "Kerumunan bubar", "speaker": "Wren", "dialogue": "Corin. Last festival in the coat, right?" },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Last one. After this week, someone else can walk the streets at night." },
+        { "actor": "Male", "look": "Left", "speaker": "Corin", "dialogue": "Ivo. You chanted. I saw your mouth move." },
+        { "actor": "MC", "look": "Right", "speaker": "Ivo", "dialogue": "A little." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Get some sleep this week, lad. Nobody ever got a wish from staying awake.", "note": "Ivo tidak menjawab, Wren melirik", "wait": 0.8 }
+      ]
+    },
+    {
+      "id": "N1_06_Nesta",
+      "requiredCutsceneIds": ["N1_05_Corin"],
+      "title": "Nenek di atas batu",
+      "night": "Malam I",
+      "scene": "Village Day",
+      "trigger": "Bicara dengan Nesta di hari 1 (TownNPC nesta memutarnya, wajib untuk lanjut)",
+      "triggerNotes": "KAPAN: Pemain menekan F untuk bicara dengan Nesta pada hari 1.\nTRIGGER: interaksi NPC [F]. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_05_Corin. Play Only Once Per New Game ON.\nPASANG: TownNPC nesta, days hari 1, sudah menunjuk ID ini di katalog. Bangun director di scene yang sama. Percakapan ini wajib sebelum kejadian kuda di gerbang.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Nesta menjelaskan bahwa ia menunggu Anselm sejak lima tahun lalu.",
+      "steps": [
+        { "actor": "MC", "point": "Depan batu Nesta", "look": "Up", "speaker": "Nesta", "dialogue": "You're Mara's boy. The one who reads." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Yes. Are you all right up there?" },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "I'm fine. I'm waiting for someone." },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "His name is Anselm. Five years ago he left for work in the city. He said he would come back for the next white nights, and told me to wait at the stone." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Did he write to you?" },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "Not once.", "wait": 0.9 },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "But he promised. And this is the week. So I'm waiting." }
+      ]
+    },
+    {
+      "id": "N1_07_Horse",
+      "requiredCutsceneIds": ["N1_06_Nesta"],
+      "title": "Kuda tanpa kusir",
+      "night": "Malam I",
+      "scene": "Village Day",
+      "trigger": "Setelah N1_06, Ivo jalan ke gerbang kota",
+      "triggerNotes": "KAPAN: Pemain mendekati gerbang setelah berbicara dengan Nesta.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_06_Nesta. Play Only Once Per New Game ON.\nPASANG: Pasang CutsceneAreaTrigger di dalam gerbang. On Cutscene Finished → N1_08_Invite.PlayCutscene. Kuda/gerobak kosong dimunculkan melalui event adegan yang dipasang sendiri.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Kuda Halm pulang sendiri menarik gerobak kosong.",
+      "steps": [
+        { "actor": "MC", "point": "Gerbang kota", "look": "Up", "camera": "Kuda di mulut jalan pass", "side": "Back", "cameraWait": 1.2, "sfx": "Ringkik kuda", "evt": "Munculkan kuda dan gerobak kosong", "note": "Kamera berpindah menyorot kuda dari sisi belakang" },
+        { "actor": "Female", "point": "Wren memegang tali kuda", "look": "Up", "run": true, "speaker": "Wren", "dialogue": "Easy, easy. It's okay." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "This is Halm's horse. I shoed her three days ago." },
+        { "actor": "Male", "point": "Corin di sisi gerobak", "look": "Left", "speaker": "Corin", "dialogue": "Where's Halm?" },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "He went up the pass road to the old relay station. He said he'd be back tonight." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "There have been animals on that road for years. Sheep go missing. We always blamed wolves." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "The families come down that road on the seventh night. All of them." },
+        { "actor": "MC", "look": "Down", "speaker": "Ivo", "dialogue": "On the first night. Something big happened on the first night.", "note": "Diucapkan pelan untuk diri sendiri" }
+      ]
+    },
+    {
+      "id": "N1_08_Invite",
+      "requiredCutsceneIds": ["N1_07_Horse"],
+      "title": "Ajakan Wren",
+      "night": "Malam I",
+      "scene": "Village Day",
+      "trigger": "Lanjut langsung dari N1_07",
+      "triggerNotes": "KAPAN: Langsung setelah adegan kuda tanpa kusir selesai.\nTRIGGER: cutscene sebelumnya selesai. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_07_Horse. Play Only Once Per New Game ON.\nPASANG: Dipanggil N1_07 melalui On Cutscene Finished. Setelah ajakan selesai, aktifkan interaksi gerobak; pemain bebas mengerjakan kegiatan kota. Jangan langsung memindahkan pemain ke dungeon.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Wren mengajak Ivo dan Corin naik ke pass. Setelah ini kota terbuka.",
+      "steps": [
+        { "actor": "Female", "look": "Left", "speaker": "Wren", "dialogue": "Okay. Here's the plan." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "I have a cart and a horse that can do the pass road. Corin knows that road better than anyone." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "And we need someone to hold the lamp. Ivo, that's you." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Me?" },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "You. You don't sleep anyway. And you're good at noticing things. Nobody reads that many books without learning to notice things." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "It's three hours up and three hours back." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "So we'll be home for breakfast. Come on, Corin. You said you wanted to finish your last week properly." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "...Fine. The road is my job as far as the pass marker anyway.", "wait": 0.6 },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Ivo?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Okay. I'll hold the lamp." },
+        { "actor": "Female", "point": "Wren kembali ke gerobaknya", "look": "Down", "evt": "Aktifkan titik interaksi gerobak dan buka town hub", "speaker": "Wren", "dialogue": "Great. Get what you need in town. Meet me at the cart when you're ready." }
+      ]
+    },
+    {
+      "id": "N1_09_Greta",
+      "requiredCutsceneIds": ["N1_08_Invite"],
+      "title": "Kedai minyak",
+      "night": "Malam I",
+      "scene": "Village Day",
+      "trigger": "Bicara pertama kali dengan Greta di hari 1 (TownNPC greta memutarnya)",
+      "triggerNotes": "KAPAN: Bicara pertama kali dengan Greta pada hari 1; boleh sebelum berangkat.\nTRIGGER: interaksi NPC [F]. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_08_Invite. Play Only Once Per New Game ON.\nPASANG: TownNPC greta, days hari 1, sudah menunjuk ID ini. Opsional; jangan jadikan prasyarat keberangkatan. Buka toko setelah dialog selesai melalui event yang sesuai.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Greta menjelaskan fungsi minyak lampu.",
+      "steps": [
+        { "actor": "MC", "point": "Depan meja Greta", "look": "Up", "sfx": "Lonceng pintu kedai", "speaker": "Greta", "dialogue": "Lamp oil? During the white nights? Nobody buys lamp oil this week." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "We're going up the pass road. There's a station up there with rooms under it." },
+        { "actor": "NPC", "speaker": "Greta", "dialogue": "Under the ground the sun doesn't help you. Smart boy." },
+        { "actor": "NPC", "evt": "Buka UI toko minyak", "speaker": "Greta", "dialogue": "One bottle gets you through the main way. More bottles, more rooms. Simple." }
+      ]
+    },
+    {
+      "id": "N1_10_CartUp",
+      "requiredCutsceneIds": ["N1_08_Invite"],
+      "title": "Perjalanan naik pertama",
+      "night": "Malam I",
+      "scene": "Cart",
+      "trigger": "Interaksi gerobak lalu pilih Go up the pass",
+      "triggerNotes": "KAPAN: Pemain mengonfirmasi Go up the pass pada gerobak, bukan hanya mendekatinya.\nTRIGGER: konfirmasi berangkat → perjalanan naik. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_08_Invite. Play Only Once Per New Game ON.\nPASANG: PartyDepartureInteraction.onConfirmed memulai transisi ke Cart. Auto Play ON hanya jika Cart benar-benar dimuat untuk perjalanan ini. Setelah dialog selesai, pindah ke dungeon. Batalkan konfirmasi berarti tetap di kota.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Perjalanan gerobak pertama. Wren bertanya soal keinginan Ivo.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "sfx": "Roda gerobak dan derap kuda", "evt": "Jalankan latar bergerak", "speaker": "Wren", "dialogue": "Everybody comfortable? No? Good, that's how carts work." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Three hours of this." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Then talk to me. I'm not listening to the horse for three hours." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Ivo, what did you wish for last time? Five years ago?" },
+        { "actor": "MC", "look": "Down", "speaker": "Ivo", "dialogue": "...It's stupid." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Most wishes are. Tell me anyway." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Maybe later." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "I'm holding you to that." }
+      ]
+    },
+    {
+      "id": "N1_11_Station",
+      "requiredCutsceneIds": ["N1_10_CartUp"],
+      "title": "Stasiun relai",
+      "night": "Malam I",
+      "scene": "Dungeon",
+      "trigger": "Otomatis saat masuk scene",
+      "triggerNotes": "KAPAN: Rombongan pertama kali tiba di pintu masuk dungeon.\nTRIGGER: awal lokasi/hari. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_10_CartUp. Play Only Once Per New Game ON.\nPASANG: Auto Play ON jika spawn langsung di lokasi adegan. Jika pintu masuk harus dicapai dengan berjalan di scene yang sama, gunakan Auto Play OFF + trigger area. Setelah adegan selesai, mulai encounter tutorial.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Rombongan menemukan tangga turun dan bertemu anjing liar pertama.",
+      "steps": [
+        { "actor": "MC", "point": "Depan stasiun", "look": "Up", "sfx": "Angin pass", "speaker": "Corin", "dialogue": "This is the old relay station. All the valley's post used to be sorted here." },
+        { "actor": "Male", "point": "Belakang stasiun", "look": "Up", "speaker": "Corin", "dialogue": "There are stairs going down." },
+        { "actor": "Female", "point": "Lentera Halm", "look": "Down", "speaker": "Wren", "dialogue": "Halm's lantern is here. He went in." },
+        { "actor": "MC", "point": "Kaki tangga", "look": "Down", "sfx": "Lentera dinyalakan", "evt": "Nyalakan cahaya lentera dan kecilkan lampu global", "note": "Ivo menyalakan lentera" },
+        { "actor": "MC", "point": "Tengah ruang peti", "look": "Right", "speaker": "Ivo", "dialogue": "These are all post crates. Nobody ever opened them." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Lamp up, Ivo. Stay behind us." },
+        { "actor": "Female", "look": "Right", "sfx": "Geraman anjing", "evt": "Munculkan dua anjing liar", "speaker": "Wren", "dialogue": "Dogs. Okay. Wren and Corin, first fight of the week." }
+      ]
+    },
+    {
+      "id": "N1_12_AfterTutorial",
+      "requiredCutsceneIds": ["N1_11_Station"],
+      "title": "Sampai di sini dulu",
+      "night": "Malam I",
+      "scene": "Dungeon",
+      "trigger": "Setelah battle tutorial dimenangkan",
+      "triggerNotes": "KAPAN: Kembali ke dungeon setelah menang battle tutorial.\nTRIGGER: menang battle. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_11_Station. Play Only Once Per New Game ON.\nPASANG: Isi encounter tutorial: cutsceneAfterVictory = N1_12_AfterTutorial. Director harus ada di scene kembali. Jangan mengubah story stage pada encounter ini; perubahan hari dilakukan penutup perjalanan. Permintaan post-battle memulai director melalui BattleState, bukan melalui Auto Play biasa.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Lentera menipis, rombongan memutuskan kembali.",
+      "steps": [
+        { "actor": "Male", "look": "Right", "speaker": "Corin", "dialogue": "These are wild dogs. Probably from the dogs that lived here when the station was open." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "No Halm. And the lamp is getting low." },
+        { "actor": "MC", "sfx": "Lentera meredup", "evt": "Kecilkan radius cahaya lentera", "note": "Cahaya lentera menyusut" },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "We go back. We come again tomorrow with more oil and a real plan." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Tomorrow, then. Every night until we find him." }
+      ]
+    },
+    {
+      "id": "N1_13_CartDown",
+      "requiredCutsceneIds": ["N1_12_AfterTutorial"],
+      "title": "Perjalanan turun pertama",
+      "night": "Malam I",
+      "scene": "Cart",
+      "trigger": "Kembali ke gerobak",
+      "triggerNotes": "KAPAN: Pemain memilih pulang setelah tutorial, lalu masuk Cart untuk perjalanan turun.\nTRIGGER: pilih pulang → perjalanan turun. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 0; batas atas 1 (hari 1). Required Cutscene Ids yang disarankan: N1_12_AfterTutorial. Play Only Once Per New Game ON.\nPASANG: Set Story Stage When Finished ON, nilai 1. Setelah adegan selesai, pulang ke lokasi awal hari 2. Jika Cart juga dipakai naik, isi prasyarat ini agar adegan turun tidak berjalan saat naik.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": 1,
+      "autoPlay": true,
+      "summary": "Penutup Malam I. Story stage naik ke 1.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "sfx": "Roda gerobak menurun", "speaker": "Wren", "dialogue": "You did good back there. You didn't drop the lamp once." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "My hands were shaking." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Mine too. Don't tell Corin." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "I'm sitting right here." }
+      ]
+    },
+    {
+      "id": "N2_01_Home",
+      "title": "Mara tahu",
+      "night": "Malam II",
+      "scene": "Home",
+      "trigger": "Otomatis saat malam kedua dimulai",
+      "triggerNotes": "KAPAN: Awal hari 2 ketika Ivo menemui Mara di rumah.\nTRIGGER: awal lokasi/hari. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 1; batas atas 2 (hari 2). Required Cutscene Ids yang disarankan: N1_13_CartDown. Play Only Once Per New Game ON.\nPASANG: Auto Play ON bila scene Home dimuat. Jika semua lokasi memakai satu scene desa, Auto Play OFF dan panggil melalui alur awal hari atau trigger depan rumah. Bukan otomatis hanya karena angka hari berubah.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Mara tahu Ivo pulang pagi dan tetap memberi roti.",
+      "steps": [
+        { "actor": "MC", "point": "Ujung tangga dapur", "look": "Right", "speaker": "Mara", "dialogue": "You came home at six in the morning. With mud on your boots." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "We went up the pass road. Looking for Halm." },
+        { "actor": "NPC", "speaker": "Mara", "dialogue": "We? Who is we?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Wren and Corin." },
+        { "actor": "NPC", "evt": "Beri item Sun Bread x2", "speaker": "Mara", "dialogue": "So you did talk to real people. Take two loaves. And be careful." }
+      ]
+    },
+    {
+      "id": "N2_02_Pip",
+      "title": "Papan Kerja dibuka",
+      "night": "Malam II",
+      "scene": "Village Day",
+      "trigger": "Otomatis saat masuk scene",
+      "triggerNotes": "KAPAN: Pemain mendekati Papan Kerja setelah percakapan Mara.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 1; batas atas 2 (hari 2). Required Cutscene Ids yang disarankan: N2_01_Home. Play Only Once Per New Game ON.\nPASANG: Disarankan Auto Play OFF + CutsceneAreaTrigger dekat papan. Katalog lama memakai Auto Play ON; pilihan itu hanya cocok jika pemain langsung masuk scene di depan papan. Setelah dialog, aktifkan Papan Kerja dan kegiatan kota.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Pip memperkenalkan Papan Kerja sebagai sumber side quest.",
+      "steps": [
+        { "actor": "MC", "point": "Depan rumah Ivo", "look": "Right", "sfx": "Langkah kecil berlari", "speaker": "Pip", "dialogue": "You're the lamp guy. Everybody's talking about you." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I just held a lamp." },
+        { "actor": "NPC", "speaker": "Pip", "dialogue": "Into the monster rooms. That's so cool. Can I come tonight?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "No." },
+        { "actor": "MC", "point": "Depan Papan Kerja", "look": "Up", "evt": "Buka Papan Kerja", "speaker": "Pip", "dialogue": "Worth a try. Okay, look. This is the Job Board. People put small jobs here during the festival. I give out the jobs." },
+        { "actor": "NPC", "speaker": "Pip", "dialogue": "You do a job, you get paid. Greta pays in lamp oil. You need lamp oil, right?" }
+      ]
+    },
+    {
+      "id": "N2_03_Workshop",
+      "title": "Bengkel Wren",
+      "night": "Malam II",
+      "scene": "Village Day",
+      "trigger": "Interaksi dengan gerobak",
+      "triggerNotes": "KAPAN: Pemain mengonfirmasi keberangkatan hari 2 di gerobak/bengkel Wren.\nTRIGGER: konfirmasi keberangkatan. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 1; batas atas 2 (hari 2). Required Cutscene Ids yang disarankan: N2_02_Pip. Play Only Once Per New Game ON.\nPASANG: PartyDepartureInteraction.onConfirmed → PlayCutscene ini; On Cutscene Finished → transisi Cart. Jangan menaruh perpindahan scene sebagai listener kedua onConfirmed, karena akan memotong dialog.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Rencana menyisir Ruang Terima secara perlahan.",
+      "steps": [
+        { "actor": "MC", "point": "Depan bengkel", "look": "Up", "sfx": "Palu tempa", "speaker": "Wren", "dialogue": "There he is. Ready for round two?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Did you sleep?" },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Two hours. I feel amazing. That's probably a bad sign." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Tonight we go past the first room. Slowly. We look in every corner for Halm." },
+        { "actor": "Female", "point": "Sisi kuda", "look": "Right", "speaker": "Wren", "dialogue": "Biscuit is ready. Everybody on." }
+      ]
+    },
+    {
+      "id": "N2_04_CartUp",
+      "title": "Kenapa Wren peduli",
+      "night": "Malam II",
+      "scene": "Cart",
+      "trigger": "Otomatis saat perjalanan naik",
+      "triggerNotes": "KAPAN: Perjalanan naik hari 2 setelah rencana di bengkel.\nTRIGGER: konfirmasi berangkat → perjalanan naik. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 1; batas atas 2 (hari 2). Required Cutscene Ids yang disarankan: N2_03_Workshop. Play Only Once Per New Game ON.\nPASANG: Masuk Cart setelah N2_03 selesai. Auto Play ON jika memakai scene perjalanan terpisah; On Cutscene Finished → dungeon/Ruang Terima.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Alasan Wren dan Corin ikut dijelaskan.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "sfx": "Roda gerobak", "speaker": "Ivo", "dialogue": "Wren. Why are you doing this? You don't really know Halm." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "He bought four horseshoes from me. He paid for four and took three. He said he would get the last one on his way back." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "The last shoe is still on my table. I want to give it to him." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Also my cousins come down that road for the festival. I want the road safe for them." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Good reasons." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "What about you, Corin?" },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Thirty years I kept this town safe at night. I'd like to leave the job finished." }
+      ]
+    },
+    {
+      "id": "N2_05_Reception",
+      "title": "Ruang Terima",
+      "night": "Malam II",
+      "scene": "Dungeon",
+      "trigger": "Masuk area Ruang Terima",
+      "triggerNotes": "KAPAN: Rombongan melewati pintu Ruang Terima.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 1; batas atas 2 (hari 2). Required Cutscene Ids yang disarankan: N2_04_CartUp. Play Only Once Per New Game ON.\nPASANG: Auto Play OFF + CutsceneAreaTrigger di pintu ruangan. Auto Play ON dari katalog hanya cocok jika ruangan merupakan scene terpisah dan adegan berada di titik spawn. Setelahnya, eksplorasi dan battle area dibuka.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Pintu besi terpalang dari dalam dan jejak sepatu Halm ditemukan.",
+      "steps": [
+        { "actor": "Female", "point": "Depan pintu besi", "look": "Up", "sfx": "Pintu besi didorong", "speaker": "Wren", "dialogue": "This door is locked from the other side. Weird." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Leave it. Halm couldn't get in there either." },
+        { "actor": "MC", "point": "Jejak sepatu", "look": "Down", "evt": "Tampilkan sorotan jejak sepatu", "speaker": "Ivo", "dialogue": "There's a way down the side. Footprints. Boots, not paws." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "See? Noticing things. Told you." }
+      ]
+    },
+    {
+      "id": "N2_06_Hat",
+      "title": "Topi Halm",
+      "night": "Malam II",
+      "scene": "Dungeon",
+      "trigger": "Setelah battle terakhir Ruang Terima",
+      "triggerNotes": "KAPAN: Menang battle terakhir di Ruang Terima.\nTRIGGER: menang battle. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 1; batas atas 2 (hari 2). Required Cutscene Ids yang disarankan: N2_05_Reception. Play Only Once Per New Game ON.\nPASANG: Isi cutsceneAfterVictory encounter terakhir dengan N2_06_Hat. Jangan pasang pada semua encounter. Berikan quest item topi melalui event hadiah, lalu buka pilihan pulang. Permintaan post-battle memulai director melalui BattleState, bukan melalui Auto Play biasa.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Topi Halm ditemukan tanpa bekas darah.",
+      "steps": [
+        { "actor": "MC", "point": "Depan lorong menurun", "look": "Down", "sfx": "Kain diangkat", "evt": "Beri quest item Halm's Hat", "speaker": "Ivo", "dialogue": "This is Halm's hat." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "No blood on it. That's good. That's good, right?" },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "It's not bad. He went deeper." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "We're out of oil for tonight. Tomorrow we follow him." }
+      ]
+    },
+    {
+      "id": "N2_07_CartDown",
+      "title": "Pertanyaan yang ditunda",
+      "night": "Malam II",
+      "scene": "Cart",
+      "trigger": "Kembali ke gerobak",
+      "triggerNotes": "KAPAN: Pulang setelah menemukan topi Halm.\nTRIGGER: pilih pulang → perjalanan turun. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 1; batas atas 2 (hari 2). Required Cutscene Ids yang disarankan: N2_06_Hat. Play Only Once Per New Game ON.\nPASANG: Masuk Cart arah turun. Selesai → story stage 2, lalu lokasi awal hari 3. Jangan dipicu oleh setiap kembali ke gerbang dungeon sebelum topi ditemukan.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": 2,
+      "autoPlay": true,
+      "summary": "Penutup Malam II. Story stage naik ke 2.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "speaker": "Wren", "dialogue": "So. The wish. It's later now." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "...Not yet." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Fine. I'm patient. I'm very patient. Ask anyone." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "She's not." }
+      ]
+    },
+    {
+      "id": "N3_01_PostOffice",
+      "title": "Kantor pos",
+      "night": "Malam III",
+      "scene": "Village Day",
+      "trigger": "Diputar otomatis saat quest Q_D3_OdellSafe diterima dari TownNPC odell",
+      "triggerNotes": "KAPAN: Pemain menerima quest Q_D3_OdellSafe dari Odell pada hari 3.\nTRIGGER: quest diterima. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 2; batas atas 3 (hari 3). Required Cutscene Ids yang disarankan: N2_07_CartDown. Play Only Once Per New Game ON.\nPASANG: Quest di katalog sudah menunjuk cutscene ini. Cutscene memperkenalkan Dial Combo Lock; mulai minigame setelah dialognya selesai. Event sukses minigame → QuestObjectiveTrigger.Fire untuk quest itu. Penerimaan quest, bukan sekadar melewati kantor pos, menjadi pemicu.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Odell menyebut peti surat tak terkirim yang dikirim ke atas pass.",
+      "steps": [
+        { "actor": "MC", "point": "Depan meja Odell", "look": "Up", "sfx": "Karung surat dijatuhkan", "speaker": "Odell", "dialogue": "Pip sent you? Thank goodness. Festival cards everywhere." },
+        { "actor": "NPC", "evt": "Mulai minigame Dial Combo Lock", "speaker": "Odell", "dialogue": "First, I forgot the number for the safe. It's written somewhere on this desk. Can you find it?" },
+        { "actor": "NPC", "sfx": "Brankas terbuka", "speaker": "Odell", "dialogue": "You did it. Now help me sort. Good letters in this bag. Letters with no good address in that box." },
+        { "actor": "MC", "point": "Depan peti surat mati", "look": "Down", "speaker": "Ivo", "dialogue": "What happens to that box?" },
+        { "actor": "NPC", "speaker": "Odell", "dialogue": "It goes up the pass every spring. To the old station. It's been like that for sixty years." },
+        { "actor": "NPC", "speaker": "Odell", "dialogue": "I've never asked what happens after that.", "note": "Ivo menatap kotak itu lama", "wait": 1.2 }
+      ]
+    },
+    {
+      "id": "N3_02_CartUp",
+      "title": "Surat yang tidak sampai",
+      "night": "Malam III",
+      "scene": "Cart",
+      "trigger": "Otomatis saat perjalanan naik",
+      "triggerNotes": "KAPAN: Pemain mengonfirmasi keberangkatan hari 3.\nTRIGGER: konfirmasi berangkat → perjalanan naik. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 2; batas atas 3 (hari 3). Required Cutscene Ids yang disarankan: N2_07_CartDown. Play Only Once Per New Game ON.\nPASANG: onConfirmed → transisi Cart. Quest kantor pos tetap kegiatan kota; jangan menjadikannya syarat wajib kecuali memang ingin mengunci cerita. Selesai perjalanan → area Simpang Rak.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Ivo mulai menghubungkan gudang dengan Nesta.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "speaker": "Ivo", "dialogue": "Those crates under the station. They're full of letters. Letters nobody could deliver." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "A dead letter office. Every post has one." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "That's so sad. All those people writing, and nobody reading." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Nesta said Anselm never wrote." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Oh." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "...Ivo, you're thinking something." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Maybe." }
+      ]
+    },
+    {
+      "id": "N3_03_Shelves",
+      "title": "Rak Windhaven",
+      "night": "Malam III",
+      "scene": "Dungeon",
+      "trigger": "Masuk ruang tengah Simpang Rak",
+      "triggerNotes": "KAPAN: Pemain mencapai ruang tengah Simpang Rak dengan papan Windhaven.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 2; batas atas 3 (hari 3). Required Cutscene Ids yang disarankan: N3_02_CartUp. Play Only Once Per New Game ON.\nPASANG: Pasang trigger area tepat di ruang rak, Auto Play OFF untuk dungeon satu scene. Sorotan papan dilakukan dalam adegan. Eksplorasi dilanjutkan menuju encounter elite.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Rak diberi nama kota tujuan, dan rak Windhaven penuh.",
+      "steps": [
+        { "actor": "MC", "point": "Tengah Simpang Rak", "look": "Up", "sfx": "Gema lorong", "speaker": "Corin", "dialogue": "Every town in the valley has a shelf." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "And every shelf is full." },
+        { "actor": "MC", "point": "Depan papan nama Windhaven", "look": "Up", "camera": "Papan nama Windhaven", "cameraWait": 0.8, "evt": "Sorot papan nama Windhaven", "speaker": "Ivo", "dialogue": "This one says Windhaven." },
+        { "actor": "MC", "cameraBack": true, "speaker": "Ivo", "dialogue": "This whole shelf is our town. And we are three hours away.", "wait": 1.0 },
+        { "actor": "Female", "look": "Right", "speaker": "Wren", "dialogue": "Three paths. Which way, lamp guy?" }
+      ]
+    },
+    {
+      "id": "N3_04_FindHalm",
+      "title": "Halm masih hidup",
+      "night": "Malam III",
+      "scene": "Dungeon",
+      "trigger": "Setelah battle elite jalur wajib",
+      "triggerNotes": "KAPAN: Menang encounter elite pada jalur wajib menuju Halm.\nTRIGGER: menang battle. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 2; batas atas 3 (hari 3). Required Cutscene Ids yang disarankan: N3_03_Shelves. Play Only Once Per New Game ON.\nPASANG: Isi cutsceneAfterVictory = N3_04_FindHalm pada encounter elite tersebut. Siapkan aktor Halm di scene kembali; ia ditemukan hidup dengan kaki patah. Buka akses pulang setelah penyelamatan. Permintaan post-battle memulai director melalui BattleState, bukan melalui Auto Play biasa.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Halm ditemukan hidup dengan kaki patah.",
+      "steps": [
+        { "actor": "MC", "point": "Ruang kecil di balik rak", "look": "Right", "sfx": "Batuk pelan", "speaker": "Halm", "dialogue": "Is that a lamp? Please tell me that's a lamp." },
+        { "actor": "Female", "point": "Wren berlutut di sisi Halm", "look": "Right", "run": true, "speaker": "Wren", "dialogue": "Halm. It's Wren. From the forge." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "The shoe girl. You came all the way up here?" },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "You still owe me for one shoe." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "I came to take a crate for Odell. Something big chased my horse. I ran in here and fell. Broke my leg." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "It lives down there. At the very end. It's not a wolf. It's much bigger." },
+        { "actor": "Male", "point": "Corin memapah Halm", "look": "Left", "speaker": "Corin", "dialogue": "We'll carry you. Ivo, light the way." }
+      ]
+    },
+    {
+      "id": "N3_05_CartDown",
+      "title": "Satu amplop",
+      "night": "Malam III",
+      "scene": "Cart",
+      "trigger": "Kembali ke gerobak",
+      "triggerNotes": "KAPAN: Rombongan membawa Halm pulang setelah ia ditemukan.\nTRIGGER: pilih pulang → perjalanan turun. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 2; batas atas 3 (hari 3). Required Cutscene Ids yang disarankan: N3_04_FindHalm. Play Only Once Per New Game ON.\nPASANG: Perjalanan Cart turun; selesai → story stage 3, lalu kota hari 4. Event membuka Surat Terlambat masih perlu dihubungkan; tulisan evt pada JSON bukan implementasi quest otomatis.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": 3,
+      "autoPlay": true,
+      "summary": "Penutup Malam III. Side quest Surat Terlambat dibuka.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "sfx": "Napas Halm yang tidur", "speaker": "Wren", "dialogue": "We found him. We actually found him." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "We did. But the thing that chased him is still up there." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Then we keep going. The families still need that road." },
+        { "actor": "Female", "look": "Left", "speaker": "Wren", "dialogue": "Ivo, you took a letter." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "It's addressed to someone on Well Street. From the Windhaven shelf." },
+        { "actor": "Female", "evt": "Buka side quest Surat Terlambat", "speaker": "Wren", "dialogue": "Then let's deliver it. It's only a few years late." }
+      ]
+    },
+    {
+      "id": "N4_01_Halm",
+      "title": "Halm di rumah",
+      "night": "Malam IV",
+      "scene": "Village Day",
+      "trigger": "Otomatis saat masuk scene",
+      "triggerNotes": "KAPAN: Pemain mendekati tempat Halm beristirahat pada awal hari 4.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 3; batas atas 4 (hari 4). Required Cutscene Ids yang disarankan: N3_05_CartDown. Play Only Once Per New Game ON.\nPASANG: Untuk desa satu scene, Auto Play OFF + trigger dekat rumah/tempat istirahat Halm. Katalog memakai Auto Play ON; gunakan hanya jika masuk scene langsung pada adegan ini. Selesai → kota kembali bebas dijelajahi.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Halm berterima kasih dan memberi info soal binatang di ujung.",
+      "steps": [
+        { "actor": "MC", "point": "Depan rumah Halm", "look": "Up", "speaker": "Halm", "dialogue": "Lamp boy. Come here." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "Thank you. I mean it. I thought I was going to die in the dark." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Wren found you. I just held the light." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "In a dark room, the light is everything." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "The big one sleeps in the last room. The rooms before it are wet. Wolves come in through the roof. Watch out." }
+      ]
+    },
+    {
+      "id": "N4_02_Bram",
+      "title": "Drum festival",
+      "night": "Malam IV",
+      "scene": "Village Day",
+      "trigger": "Diputar otomatis saat quest Q_D4_BramDrums diterima dari TownNPC bram",
+      "triggerNotes": "KAPAN: Pemain menerima quest Q_D4_BramDrums dari Bram.\nTRIGGER: quest diterima. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 3; batas atas 4 (hari 4). Required Cutscene Ids yang disarankan: N3_05_CartDown. Play Only Once Per New Game ON.\nPASANG: Quest sudah menunjuk cutscene ini. Setelah pengantar, mulai Taiko Rhythm. Event sukses → QuestObjectiveTrigger.Fire untuk quest drum. Opsional; jangan paksa mulai ketika pemain hanya masuk alun-alun.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Minigame Taiko Rhythm bersama Bram.",
+      "steps": [
+        { "actor": "MC", "point": "Panggung drum", "look": "Up", "sfx": "Drum dipukul", "speaker": "Bram", "dialogue": "You. Lamp boy. Hero of the day. You're on drums." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I can't play drums." },
+        { "actor": "NPC", "evt": "Mulai minigame Taiko Rhythm", "speaker": "Bram", "dialogue": "Nobody can at first. You just hit when I hit. Ready? One, two, three." },
+        { "actor": "NPC", "speaker": "Bram", "dialogue": "Terrible. Beautiful. Come back tomorrow." }
+      ]
+    },
+    {
+      "id": "N4_03_NestaTalk",
+      "title": "Nesta duduk untuk pertama kali",
+      "night": "Malam IV",
+      "scene": "Village Day",
+      "trigger": "Bicara dengan Nesta di hari 4 (TownNPC nesta memutarnya, wajib)",
+      "triggerNotes": "KAPAN: Pemain berbicara dengan Nesta pada hari 4.\nTRIGGER: interaksi NPC [F]. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 3; batas atas 4 (hari 4). Required Cutscene Ids yang disarankan: N4_01_Halm. Play Only Once Per New Game ON.\nPASANG: TownNPC nesta, days hari 4, sudah menunjuk ID ini. Petunjuk Mill Lane wajib diketahui sebelum perjalanan N4_04. Gunakan adegan ini sebagai syarat keberangkatan hari 4; catatan jurnal perlu event sendiri.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Nesta menyebut alamat lamanya di Mill Lane.",
+      "steps": [
+        { "actor": "MC", "point": "Duduk di samping batu", "look": "Up", "anim": "Sit", "speaker": "Nesta", "dialogue": "Four nights. You visit me every night now." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I wanted to ask. Where did you live when Anselm left?" },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "On Mill Lane. By the river. Why?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Just wondering." },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "I moved to a room above the square a year later. So I could see this stone from my window." },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "Sometimes I think he forgot. Then I think, no, he promised. Then I think he forgot again. Around and around." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "You don't have to stand all day." },
+        { "actor": "NPC", "evt": "Catat petunjuk Mill Lane di jurnal", "speaker": "Nesta", "dialogue": "If he comes and I'm not here, I'll never forgive myself." }
+      ]
+    },
+    {
+      "id": "N4_04_CartUp",
+      "title": "Rencana Ivo",
+      "night": "Malam IV",
+      "scene": "Cart",
+      "trigger": "Otomatis saat perjalanan naik",
+      "triggerNotes": "KAPAN: Konfirmasi berangkat hari 4 setelah memperoleh petunjuk Mill Lane.\nTRIGGER: konfirmasi berangkat → perjalanan naik. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 3; batas atas 4 (hari 4). Required Cutscene Ids yang disarankan: N4_03_NestaTalk. Play Only Once Per New Game ON.\nPASANG: Atur requiredCutscene gerobak ke N4_03_NestaTalk pada konfigurasi hari 4. onConfirmed → Cart, lalu dungeon. Quest drum Bram tidak harus selesai untuk berangkat.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Ivo menghubungkan Mill Lane dengan rak di gudang.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "speaker": "Ivo", "dialogue": "Nesta used to live on Mill Lane. If Anselm wrote, he wrote to Mill Lane." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "And she moved. So the letters..." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Maybe they're on the shelf." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Ivo, that's amazing. We have to look." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "We look after the road is safe. One job at a time." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Two jobs at a time. I can do two." }
+      ]
+    },
+    {
+      "id": "N4_05_WetRoom",
+      "title": "Ruang Basah",
+      "night": "Malam IV",
+      "scene": "Dungeon",
+      "trigger": "Masuk area Ruang Basah",
+      "triggerNotes": "KAPAN: Pemain masuk Ruang Basah.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 3; batas atas 4 (hari 4). Required Cutscene Ids yang disarankan: N4_04_CartUp. Play Only Once Per New Game ON.\nPASANG: Gunakan trigger area pada pintu Ruang Basah, Auto Play OFF bila dungeon satu scene. Adegan memperkenalkan kondisi ruangan/serigala. Aktifkan encounter sesudah adegan sesuai rancangan level.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Surat hancur oleh air dan serigala masuk lewat lubang atap.",
+      "steps": [
+        { "actor": "MC", "point": "Tengah Ruang Basah", "look": "Up", "sfx": "Tetesan air", "speaker": "Wren", "dialogue": "These letters are ruined. You can't read anything." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Then nobody has to worry about them anymore." },
+        { "actor": "Female", "look": "Up", "sfx": "Lolongan serigala", "evt": "Munculkan serigala dari lubang atap", "speaker": "Wren", "dialogue": "Wolves. Halm was right. Ivo, lamp up." }
+      ]
+    },
+    {
+      "id": "N4_06_CartDown",
+      "title": "Keinginan Wren",
+      "night": "Malam IV",
+      "scene": "Cart",
+      "trigger": "Kembali ke gerobak",
+      "triggerNotes": "KAPAN: Pemain memilih pulang setelah menyelesaikan target area Ruang Basah.\nTRIGGER: pilih pulang → perjalanan turun. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 3; batas atas 4 (hari 4). Required Cutscene Ids yang disarankan: N4_05_WetRoom. Play Only Once Per New Game ON.\nPASANG: Prasyarat cutscene saja belum membuktikan battle/puzzle area selesai; aktifkan akses pulang lewat event penyelesaian target level. Perjalanan selesai → story stage 4 dan hari 5.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": 4,
+      "autoPlay": true,
+      "summary": "Wren menjelaskan bahwa ia tidak percaya rumor white night.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "speaker": "Ivo", "dialogue": "Wren. What did you wish for? Last white nights?" },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Oh, I didn't wish. I was too busy. Everyone needed their horses shod for the festival." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "I don't really believe it anyway. But I like that people believe it. Everyone is nicer this week." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "You don't believe it at all?" },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "I believe people do things. Wishes don't do things.", "wait": 1.0 },
+        { "actor": "Female", "look": "Left", "speaker": "Wren", "dialogue": "Hey. That wasn't about you." }
+      ]
+    },
+    {
+      "id": "N5_01_Tobin",
+      "title": "Gudang Tobin",
+      "night": "Malam V",
+      "scene": "Village Day",
+      "trigger": "Diputar otomatis saat quest Q_D5_TobinDoor diterima dari TownNPC tobin",
+      "triggerNotes": "KAPAN: Pemain menerima quest Q_D5_TobinDoor dari Tobin.\nTRIGGER: quest diterima. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 4; batas atas 5 (hari 5). Required Cutscene Ids yang disarankan: N4_06_CartDown. Play Only Once Per New Game ON.\nPASANG: Quest sudah menunjuk cutscene ini. Mulai Lock Picking setelah pengantar; event sukses → QuestObjectiveTrigger.Fire. Old Iron Key diberikan melalui penyelesaian quest. Opsional untuk bos rahasia, bukan syarat perjalanan utama.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Minigame Lock Picking, hadiahnya Old Iron Key.",
+      "steps": [
+        { "actor": "MC", "point": "Depan gudang Tobin", "look": "Up", "sfx": "Pintu ditendang", "speaker": "Tobin", "dialogue": "Stupid lock. Stupid festival. Stupid sun." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Pip said you need help." },
+        { "actor": "NPC", "evt": "Mulai minigame Lock Picking", "speaker": "Tobin", "dialogue": "I need this door open. My festival lamps are inside. If you break it, you pay for it." },
+        { "actor": "NPC", "sfx": "Gembok terbuka", "speaker": "Tobin", "dialogue": "Hm. Fine. Take this old key. It was in the lock box. I don't know what it opens. Not my problem now." }
+      ]
+    },
+    {
+      "id": "N5_02_CartUp",
+      "title": "Corin bercerita",
+      "night": "Malam V",
+      "scene": "Cart",
+      "trigger": "Otomatis saat perjalanan naik",
+      "triggerNotes": "KAPAN: Pemain mengonfirmasi keberangkatan hari 5.\nTRIGGER: konfirmasi berangkat → perjalanan naik. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 4; batas atas 5 (hari 5). Required Cutscene Ids yang disarankan: N4_06_CartDown. Play Only Once Per New Game ON.\nPASANG: onConfirmed → Cart, lalu dungeon. Tidak wajib menyelesaikan quest Tobin untuk melanjutkan cerita utama.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Corin menceritakan keinginannya tiga puluh tahun lalu.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "speaker": "Corin", "dialogue": "I've done six white nights in this coat." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Any wishes come true?" },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "My first one, I wished for a quiet life. I got thirty years of walking the same streets." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Took me a long time to see that was the quiet life. I just didn't know what it looked like." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "So it came true?" },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "No, lad. I just worked for it and stopped calling it a wish." }
+      ]
+    },
+    {
+      "id": "N5_03_Map",
+      "title": "Peta stasiun",
+      "night": "Malam V",
+      "scene": "Dungeon",
+      "trigger": "Masuk ruang terakhir Rak Windhaven",
+      "triggerNotes": "KAPAN: Pemain mencapai ruang terakhir Rak Windhaven dan memeriksa peta.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 4; batas atas 5 (hari 5). Required Cutscene Ids yang disarankan: N5_02_CartUp. Play Only Once Per New Game ON.\nPASANG: Pasang trigger area di depan peta, Auto Play OFF untuk dungeon satu scene. Mulai Picture Rearrange setelah dialog pengantar. Buka jalan Ruang Bakar hanya dari event puzzle berhasil; jangan menganggap cutscene selesai berarti puzzle sudah selesai. Bagian dialog sesudah puzzle dapat dipisahkan saat memasang adegan jika diperlukan.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Puzzle Picture Rearrange dan rak Mill Lane yang kosong.",
+      "steps": [
+        { "actor": "MC", "point": "Depan peta dinding", "look": "Up", "sfx": "Kertas tua", "speaker": "Corin", "dialogue": "A map of the rooms. Torn up." },
+        { "actor": "Female", "evt": "Mulai puzzle Picture Rearrange", "speaker": "Wren", "dialogue": "Puzzle time. Ivo, you're the book guy." },
+        { "actor": "MC", "evt": "Buka jalur menuju Ruang Bakar", "speaker": "Ivo", "dialogue": "There. The last rooms are past the furnace. That's where it sleeps." },
+        { "actor": "Female", "point": "Rak Mill Lane", "look": "Left", "speaker": "Wren", "dialogue": "Ivo, look. This small shelf says Mill Lane." },
+        { "actor": "MC", "point": "Depan rak Mill Lane", "look": "Left", "speaker": "Ivo", "dialogue": "It's empty." },
+        { "actor": "Male", "look": "Down", "evt": "Tampilkan jejak kertas menuju lorong", "speaker": "Corin", "dialogue": "Something dragged these away. Look at the floor. Paper, all the way down the hall." }
+      ]
+    },
+    {
+      "id": "N5_04_CartDown",
+      "title": "Keinginan Ivo",
+      "night": "Malam V",
+      "scene": "Cart",
+      "trigger": "Kembali ke gerobak",
+      "triggerNotes": "KAPAN: Pemain memilih pulang setelah puzzle peta selesai dan jalur lanjutan ditemukan.\nTRIGGER: pilih pulang → perjalanan turun. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 4; batas atas 5 (hari 5). Required Cutscene Ids yang disarankan: N5_03_Map. Play Only Once Per New Game ON.\nPASANG: Kunci akses pulang/kemajuan utama dengan event puzzle berhasil selain prasyarat cutscene. Selesai perjalanan turun → story stage 5 dan hari 6.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": 5,
+      "autoPlay": true,
+      "summary": "Ivo akhirnya jujur soal keinginannya lima tahun lalu.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "sfx": "Gerobak menuruni pass", "note": "Corin tertidur", "speaker": "Wren", "dialogue": "It's later. Much later. Tell me your wish." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I wished that something big would happen to me. Like in the books. A real adventure.", "wait": 1.0 },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Nothing happened. So I thought I didn't wish hard enough. I waited five years to try again." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "And this week you got monsters, a lost man, and a room full of secret letters." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Yes. So I thought it finally worked." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Ivo. The horse came back because Halm dropped the reins. Not because of you." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I know. I know that now.", "wait": 0.8 },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "But you got in the cart. That part was you." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Nobody made you come. You came. That's better than a wish, I think." },
+        { "actor": "MC", "anim": "Smile", "note": "Ivo tersenyum untuk pertama kalinya", "wait": 1.0 }
+      ]
+    },
+    {
+      "id": "N6_01_Home",
+      "title": "Malam terakhir sebelum festival",
+      "night": "Malam VI",
+      "scene": "Home",
+      "trigger": "Otomatis saat malam keenam dimulai",
+      "triggerNotes": "KAPAN: Awal hari 6, Mara memberi bekal sebelum keberangkatan terakhir.\nTRIGGER: awal lokasi/hari. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 5; batas atas 6 (hari 6). Required Cutscene Ids yang disarankan: N5_04_CartDown. Play Only Once Per New Game ON.\nPASANG: Auto Play ON di scene Home yang dimuat ulang. Dalam satu scene desa, panggil lewat alur awal hari atau trigger rumah dengan Auto Play OFF. Setelahnya pemain masih boleh menyiapkan barang di kota.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Mara meminta Ivo pulang dengan selamat.",
+      "steps": [
+        { "actor": "MC", "point": "Ujung tangga dapur", "look": "Right", "speaker": "Mara", "dialogue": "Last trip?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Last trip. The families come tomorrow." },
+        { "actor": "NPC", "evt": "Beri item Sun Bread x3", "speaker": "Mara", "dialogue": "Then take three loaves. And come home. That's the only rule." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I'll come home." }
+      ]
+    },
+    {
+      "id": "N6_02_Send",
+      "title": "Kota mengantar",
+      "night": "Malam VI",
+      "scene": "Village Day",
+      "trigger": "Interaksi dengan gerobak",
+      "triggerNotes": "KAPAN: Pemain mengonfirmasi keberangkatan terakhir pada hari 6.\nTRIGGER: konfirmasi keberangkatan. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 5; batas atas 6 (hari 6). Required Cutscene Ids yang disarankan: N6_01_Home. Play Only Once Per New Game ON.\nPASANG: onConfirmed → N6_02_Send.PlayCutscene. Setelah warga selesai mengantar, On Cutscene Finished → perjalanan/transisi dungeon. Tidak ada N6_CartUp dalam katalog; jangan memutar ulang adegan naik hari sebelumnya.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Warga kota mengantar keberangkatan terakhir.",
+      "steps": [
+        { "actor": "MC", "point": "Depan gerobak", "look": "Up", "sfx": "Kerumunan kecil", "evt": "Aktifkan NPC pengantar di sekitar gerobak", "speaker": "Greta", "dialogue": "Last of my oil. No charge. Don't tell anyone." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "Remember. The big one hates light. Keep it bright." },
+        { "actor": "NPC", "speaker": "Pip", "dialogue": "Can I come?" },
+        { "actor": "NPC", "speaker": "Wren, Corin, Ivo", "dialogue": "No." },
+        { "actor": "NPC", "speaker": "Pip", "dialogue": "Worth a try." }
+      ]
+    },
+    {
+      "id": "N6_03_Furnace",
+      "title": "Tungku yang bersih",
+      "night": "Malam VI",
+      "scene": "Dungeon",
+      "trigger": "Masuk Ruang Bakar",
+      "triggerNotes": "KAPAN: Rombongan mencapai Ruang Bakar.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 5; batas atas 6 (hari 6). Required Cutscene Ids yang disarankan: N6_02_Send. Play Only Once Per New Game ON.\nPASANG: Auto Play OFF + trigger di depan tungku dalam dungeon satu scene. Setelah pengamatan, buka akses menuju lorong akhir. Memasuki dungeon saja belum berarti mencapai tungku.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Tungku tidak pernah dipakai selama enam puluh tahun.",
+      "steps": [
+        { "actor": "MC", "point": "Depan tungku", "look": "Up", "sfx": "Pintu tungku berderit", "evt": "Buka pintu tungku", "speaker": "Ivo", "dialogue": "This is where they were supposed to burn the letters." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "It's almost clean. They never used it." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Whoever worked here couldn't burn them. So they kept them all." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "I like that person." }
+      ]
+    },
+    {
+      "id": "N6_04_Nest",
+      "title": "Sarang di Ujung",
+      "night": "Malam VI",
+      "scene": "Dungeon",
+      "trigger": "Masuk ruang Ujung, sebelum bos",
+      "triggerNotes": "KAPAN: Pemain masuk ruang Ujung dan mendekati sarang, sebelum boss.\nTRIGGER: masuk area. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 5; batas atas 6 (hari 6). Required Cutscene Ids yang disarankan: N6_03_Furnace. Play Only Once Per New Game ON.\nPASANG: Trigger area satu kali di depan arena. On Cutscene Finished → StoryBattleTrigger.TriggerNow untuk encounter boss yang dipasang. Matikan autoTriggerOnStageAlreadyReached pada trigger battle ini. Panggil pertarungan setelah cutscene selesai agar scene tidak berganti saat dialog masih berjalan.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": true,
+      "summary": "Sarang dari surat, lalu pertarungan terakhir dimulai.",
+      "steps": [
+        { "actor": "MC", "point": "Mulut ruang Ujung", "look": "Up", "sfx": "Napas berat binatang besar", "speaker": "Wren", "dialogue": "It made a nest out of letters. The Mill Lane letters are in there." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "That's what chased Halm. That's what's been taking the sheep." },
+        { "actor": "Female", "point": "Wren berdiri di depan Ivo", "look": "Up", "speaker": "Wren", "dialogue": "The families come down that road tomorrow. All of them, in the dark, carrying lamps." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Ivo. Stay behind me and keep that lamp high. Okay?" },
+        { "actor": "MC", "look": "Up", "evt": "Mulai pertarungan bos tiga fase", "speaker": "Ivo", "dialogue": "Okay." }
+      ]
+    },
+    {
+      "id": "N6_05_Letters",
+      "title": "Tidak dikenal di alamat ini",
+      "night": "Malam VI",
+      "scene": "Dungeon",
+      "trigger": "Post-battle, lewat cutsceneAfterVictory",
+      "triggerNotes": "KAPAN: Kembali setelah mengalahkan boss utama.\nTRIGGER: menang battle. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 5; batas atas 6 (hari 6). Required Cutscene Ids yang disarankan: N6_04_Nest. Play Only Once Per New Game ON.\nPASANG: Isi encounter boss: cutsceneAfterVictory = N6_05_Letters, storyStageAfterVictory tidak menaikkan hari. Director ini ada di dungeon tempat pemain kembali. Setelah penemuan surat, buka perjalanan pulang terakhir. Permintaan post-battle memulai director melalui BattleState, bukan melalui Auto Play biasa.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Ivo menemukan dua belas surat Anselm yang dikembalikan.",
+      "steps": [
+        { "actor": "MC", "point": "Lentera di lantai", "look": "Down", "sfx": "Lentera diangkat", "evt": "Kembalikan cahaya lentera ke normal", "note": "Ivo mengambil lenteranya" },
+        { "actor": "MC", "point": "Depan sarang", "look": "Up", "anim": "Kneel", "speaker": "Wren", "dialogue": "We did it. The road is safe." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Ivo? What did you find?" },
+        { "actor": "MC", "camera": "Ikatan surat di sarang", "side": "Left", "cameraWait": 1.0, "sfx": "Ikatan surat diangkat", "evt": "Beri quest item Anselm Letters", "speaker": "Ivo", "dialogue": "To Nesta. Mill Lane, Windhaven. From Anselm." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "There are twelve. One every few months." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "What does the stamp say?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Not known at this address.", "wait": 1.2 },
+        { "actor": "MC", "cameraBack": true, "speaker": "Ivo", "dialogue": "He wrote the whole time. She moved to be closer to the stone. So the letters could not find her." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Oh, no. Oh, Nesta.", "wait": 1.2 },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "...Then we bring them to her. Tomorrow. Before the sun goes down." }
+      ]
+    },
+    {
+      "id": "N6_06_CartDown",
+      "title": "Perjalanan turun terakhir",
+      "night": "Malam VI",
+      "scene": "Cart",
+      "trigger": "Kembali ke gerobak",
+      "triggerNotes": "KAPAN: Pemain memilih pulang setelah memperoleh surat Anselm.\nTRIGGER: pilih pulang → perjalanan turun. Auto Play yang disarankan: ON hanya saat lokasi adegan dimuat; OFF + event jika tetap dalam scene yang sama.\nSYARAT: Stage minimum 5; batas atas 6 (hari 6). Required Cutscene Ids yang disarankan: N6_05_Letters. Play Only Once Per New Game ON.\nPASANG: Masuk Cart turun, selesai → story stage 6. Kembali ke Village Day untuk hari 7. Surat diberikan oleh event hadiah; jangan hanya mengandalkan teks dialog.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": 6,
+      "autoPlay": true,
+      "summary": "Penutup Malam VI. Story stage naik ke 6.",
+      "steps": [
+        { "actor": "MC", "point": "Bak belakang gerobak", "look": "Left", "speaker": "Corin", "dialogue": "That was my last night on the job." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "How does it feel?" },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Finished. It feels finished. That's all I wanted.", "wait": 0.8 },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Should I read one? To know what's inside?" },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "No. They're hers. We just carry them." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Just carry them. Okay." }
+      ]
+    },
+    {
+      "id": "N7_01_Deliver",
+      "title": "Mengantar surat",
+      "night": "Malam VII",
+      "scene": "Village Day",
+      "trigger": "Bicara dengan Nesta di hari 7 (TownNPC nesta memutarnya)",
+      "triggerNotes": "KAPAN: Pemain berbicara dengan Nesta pada hari 7 setelah membawa surat.\nTRIGGER: interaksi NPC [F]. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 6; batas atas 7 (hari 7). Required Cutscene Ids yang disarankan: N6_06_CartDown. Play Only Once Per New Game ON.\nPASANG: TownNPC nesta, days hari 7, sudah menunjuk cutscene ini. On Cutscene Finished → N7_02_Sunset.PlayCutscene di scene yang sama. Jika surat harus menjadi syarat inventori, pasang pemeriksaan item pada interaksi; Required Cutscene Ids hanya memeriksa adegan selesai.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Surat diserahkan kepada Nesta dan ia turun dari batunya.",
+      "steps": [
+        { "actor": "MC", "point": "Depan batu Nesta", "look": "Up", "sfx": "Langkah pelan di alun-alun", "speaker": "Ivo", "dialogue": "Nesta. He wrote to you." },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "What?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Twelve letters. To your old house on Mill Lane. You'd moved, so they came back. They ended up at the old station.", "wait": 1.2 },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "I moved to be closer. So I could see this stone." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I know." },
+        { "actor": "NPC", "sfx": "Amplop dibuka", "evt": "Nesta turun dari batu", "speaker": "Nesta", "dialogue": "He says he got sick. He says he can't come for the white nights. He says he's sorry." },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "He says, don't wait on the stone. Go and live. I'll come when I'm well.", "wait": 1.0 },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "The address on the back is new. It's only two towns away." },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "I could write back. I could write back tonight." },
+        { "actor": "NPC", "speaker": "Nesta", "dialogue": "Thank you, Ivo. You're the only one who went and looked." }
+      ]
+    },
+    {
+      "id": "N7_02_Sunset",
+      "title": "Matahari terbenam",
+      "night": "Malam VII",
+      "scene": "Village Day",
+      "trigger": "Lanjut dari N7_01",
+      "triggerNotes": "KAPAN: Langsung setelah surat diserahkan kepada Nesta.\nTRIGGER: cutscene sebelumnya selesai. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 6; batas atas 7 (hari 7). Required Cutscene Ids yang disarankan: N7_01_Deliver. Play Only Once Per New Game ON.\nPASANG: N7_01.onCutsceneFinished → PlayCutscene ini. Selesaikan transisi cahaya/sunset sebelum N7_03. Jika memakai Village Night terpisah, muat scene itu setelah adegan selesai; jangan menyeret referensi director dari scene yang belum dimuat.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Matahari turun untuk pertama kalinya dalam seminggu.",
+      "steps": [
+        { "actor": "MC", "point": "Tengah alun-alun", "look": "Left", "camera": "Matahari di ufuk barat", "side": "Right", "cameraWait": 2.0, "sfx": "Kota mendadak hening", "evt": "Jalankan transisi matahari terbenam ke Village Night", "note": "Semua orang berhenti dan melihat ke barat", "wait": 1.5 },
+        { "actor": "NPC", "sfx": "Lampu pertama dinyalakan", "evt": "Nyalakan lampu satu per satu di seluruh kota", "speaker": "Aldric", "dialogue": "Seven days. The sun is down. Windhaven, light your lamps." }
+      ]
+    },
+    {
+      "id": "N7_03_Families",
+      "title": "Lampu dari arah pass",
+      "night": "Malam VII",
+      "scene": "Village Night",
+      "trigger": "Lanjut dari N7_02",
+      "triggerNotes": "KAPAN: Setelah sunset selesai dan suasana malam sudah aktif.\nTRIGGER: transisi ke suasana malam selesai. Auto Play yang disarankan: sesuai transisi scene (lihat pemasangan).\nSYARAT: Stage minimum 6; batas atas 7 (hari 7). Required Cutscene Ids yang disarankan: N7_02_Sunset. Play Only Once Per New Game ON.\nPASANG: Jika Village Night adalah scene terpisah: bangun di sana, Auto Play ON, Required Cutscene Ids = N7_02_Sunset. Jika hanya mengganti pencahayaan dalam satu scene: Auto Play OFF, event transisi selesai → PlayCutscene. On Cutscene Finished → N7_04_NoWish.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Rombongan keluarga turun dari jalan pass dengan lampu.",
+      "steps": [
+        { "actor": "MC", "point": "Gerbang kota malam", "look": "Up", "camera": "Barisan lampu di jalan pass", "side": "Back", "cameraWait": 1.5, "sfx": "Drum festival dari kejauhan", "evt": "Munculkan barisan cahaya turun dari pass", "speaker": "Wren", "dialogue": "Look. The families. They are coming down the road." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Safe road. Every one of them." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "My cousins are in there somewhere. I'm going to hug them so hard." },
+        { "actor": "NPC", "speaker": "Halm", "dialogue": "Good work, you three. Really good work." }
+      ]
+    },
+    {
+      "id": "N7_04_NoWish",
+      "title": "Tidak ada yang terkabul",
+      "night": "Malam VII",
+      "scene": "Village Night",
+      "trigger": "Lanjut dari N7_03",
+      "triggerNotes": "KAPAN: Setelah rombongan keluarga terlihat turun dari pass.\nTRIGGER: cutscene sebelumnya selesai. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 6; batas atas 7 (hari 7). Required Cutscene Ids yang disarankan: N7_03_Families. Play Only Once Per New Game ON.\nPASANG: N7_03.onCutsceneFinished → PlayCutscene ini. Setelah percakapan selesai, On Cutscene Finished → N7_05_Ending.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Wren menjelaskan arti sebenarnya white night.",
+      "steps": [
+        { "actor": "MC", "point": "Tangga panggung", "look": "Left", "anim": "Sit", "speaker": "Corin", "dialogue": "Seven days, and nobody's wish came true. Same as every time." },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Mine didn't." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Didn't it?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "No. Nothing magic happened. It was just a lost man, some wild animals, and old letters." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "And three people who didn't sleep for a week and did something about it." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "That's the secret of the white nights, I think. It's not magic. Nobody sleeps, so people finally do the things they kept putting off.", "wait": 0.8 },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "I think I was dreaming for five years. And this week I woke up." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "Good. Awake is better. Trust an old man." }
+      ]
+    },
+    {
+      "id": "N7_05_Ending",
+      "title": "Lihat langitnya",
+      "night": "Malam VII",
+      "scene": "Village Night",
+      "trigger": "Lanjut dari N7_04, setelah ini kredit",
+      "triggerNotes": "KAPAN: Langsung setelah percakapan penutup Wren dan Ivo.\nTRIGGER: cutscene sebelumnya selesai. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 6; batas atas 7 (hari 7). Required Cutscene Ids yang disarankan: N7_04_NoWish. Play Only Once Per New Game ON.\nPASANG: N7_04.onCutsceneFinished → PlayCutscene ini. Set Story Stage When Finished ON, nilai 7. Tampilkan kredit melalui On Cutscene Finished agar status tamat tersimpan sebelum berpindah scene.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": 7,
+      "autoPlay": false,
+      "summary": "Adegan penutup, nama Ivo diucapkan Wren.",
+      "steps": [
+        { "actor": "Male", "point": "Corin pergi mencari minuman", "look": "Right", "note": "Mara melambai dari jauh" },
+        { "actor": "Female", "point": "Wren berdiri di depan Ivo", "look": "Left", "speaker": "Wren", "dialogue": "Hey. There's still some of the seventh night left." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Come on. I want to show you the stars. You haven't seen them in a week." },
+        { "actor": "MC", "look": "Right", "speaker": "Ivo", "dialogue": "Wren." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Yeah?" },
+        { "actor": "MC", "speaker": "Ivo", "dialogue": "Thanks for asking me to come." },
+        { "actor": "Female", "speaker": "Wren", "dialogue": "Thanks for saying yes." },
+        { "actor": "MC", "point": "Bukit kecil di luar alun-alun", "look": "Up", "camera": "Langit malam di atas bukit", "side": "Front", "cameraWait": 2.0, "sfx": "Musik penutup", "evt": "Tampilkan judul dan kredit", "note": "Ivo dan Wren berjalan ke bukit, kamera naik ke langit", "wait": 2.0 }
+      ]
+    },
+    {
+      "id": "EX_01_IronDoor",
+      "title": "Pintu yang dikunci dari dalam",
+      "night": "Setelah Kredit",
+      "scene": "Dungeon",
+      "trigger": "Post-game, punya Old Iron Key, interaksi dengan pintu besi",
+      "triggerNotes": "KAPAN: Setelah tamat, pemain menekan F di pintu besi dengan Old Iron Key.\nTRIGGER: interaksi pintu + syarat item. Auto Play yang disarankan: OFF.\nSYARAT: Stage minimum 7; batas atas -1 (tanpa batas, sesudah tamat). Required Cutscene Ids yang disarankan: N7_05_Ending. Play Only Once Per New Game ON.\nPASANG: Auto Play OFF, stage minimum 7 tanpa batas atas. Interaksi pintu harus memeriksa item kunci; fitur Required Cutscene Ids tidak memeriksa inventori. Jika syarat lolos, panggil PlayCutscene; On Cutscene Finished → encounter boss rahasia. Jangan gunakan trigger masuk area tanpa pemeriksaan item.\nCATATAN: Ini panduan pemasangan; pengaturan scene dan event tidak diubah otomatis.",
+      "storyStageAfter": -1,
+      "autoPlay": false,
+      "summary": "Pintu besi Ruang Terima dibuka, membuka bos rahasia.",
+      "steps": [
+        { "actor": "MC", "point": "Depan pintu besi", "look": "Up", "sfx": "Kunci diputar", "evt": "Buka pintu besi", "speaker": "Wren", "dialogue": "Tobin's key actually works. I can't wait to tell him." },
+        { "actor": "Male", "speaker": "Corin", "dialogue": "This door was locked from the inside. Someone closed themselves in here long ago." },
+        { "actor": "MC", "sfx": "Napas berat dari balik pintu", "speaker": "Ivo", "dialogue": "Something is breathing in there. Something bigger than the last one." },
+        { "actor": "Female", "look": "Up", "evt": "Mulai pertarungan bos rahasia", "speaker": "Wren", "dialogue": "I hope you've been training. Lamp up." }
+      ]
+    }
+  ]
+}

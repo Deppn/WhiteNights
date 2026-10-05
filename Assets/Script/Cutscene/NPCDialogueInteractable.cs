@@ -56,7 +56,10 @@ public class NPCDialogueInteractable : MonoBehaviour
     private CutsceneSubtitlePresenter dialoguePresenter;
 
     [SerializeField]
-    private string interactionPrompt = "[E] Bicara";
+    private string interactionPrompt = "[F] Bicara";
+
+    [SerializeField, Min(0.5f)] private float talkRadius = 3f;
+    [SerializeField, Min(0f)] private float talkHeightTolerance = 1.6f;
 
     [Header("Player")]
     [SerializeField]
@@ -140,9 +143,10 @@ public class NPCDialogueInteractable : MonoBehaviour
         }
 
         if (
-            ActiveConversation != null ||
+            PartyDepartureInteraction.Active != null || ActiveConversation != null ||
+            TownNPC.ActiveConversation != null || ProgressiveNPCDialogue.ActiveConversation != null || StoryCutsceneDirector.IsAnyCutscenePlaying ||
             Time.unscaledTime < blockNewConversationUntil ||
-            playerColliders.Count == 0
+            !IsPlayerInTalkRange()
         )
         {
             return;
@@ -173,7 +177,8 @@ public class NPCDialogueInteractable : MonoBehaviour
     {
         if (
             conversationRunning ||
-            ActiveConversation != null ||
+            PartyDepartureInteraction.Active != null || ActiveConversation != null ||
+            TownNPC.ActiveConversation != null || ProgressiveNPCDialogue.ActiveConversation != null || StoryCutsceneDirector.IsAnyCutscenePlaying ||
             Time.unscaledTime < blockNewConversationUntil
         )
         {
@@ -489,7 +494,7 @@ public class NPCDialogueInteractable : MonoBehaviour
         playerColliders.Remove(other);
 
         if (
-            playerColliders.Count == 0 &&
+            !IsPlayerInTalkRange() &&
             !conversationRunning &&
             GameHUD.Instance != null
         )
@@ -498,12 +503,17 @@ public class NPCDialogueInteractable : MonoBehaviour
         }
     }
 
+    private bool IsPlayerInTalkRange()
+    {
+        return NPCTalkProximity.IsNear(transform, talkRadius, talkHeightTolerance);
+    }
+
     private bool InteractPressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -511,7 +521,7 @@ public class NPCDialogueInteractable : MonoBehaviour
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }
@@ -526,7 +536,7 @@ public class NPCDialogueInteractable : MonoBehaviour
         if (Keyboard.current != null)
         {
             return
-                Keyboard.current.eKey.wasPressedThisFrame ||
+                Keyboard.current.fKey.wasPressedThisFrame ||
                 Keyboard.current.spaceKey.wasPressedThisFrame ||
                 Keyboard.current.enterKey.wasPressedThisFrame;
         }
@@ -534,7 +544,7 @@ public class NPCDialogueInteractable : MonoBehaviour
 
 #if ENABLE_LEGACY_INPUT_MANAGER
         return
-            Input.GetKeyDown(KeyCode.E) ||
+            Input.GetKeyDown(KeyCode.F) ||
             Input.GetKeyDown(KeyCode.Space) ||
             Input.GetKeyDown(KeyCode.Return);
 #else

@@ -1,0 +1,1085 @@
+fileFormatVersion: 2
+guid: ab8204ba74b9dce4b9f2a458c4b614c9
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 24
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 216
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d437232930ced924fad51806f290e40f
+      internalID: -1732055610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_1
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 216
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c25b7ffeac5a1a541b500f9645799d56
+      internalID: 567721559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_2
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 216
+        width: 44
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1adc373b02c52174e9893dddc76cd439
+      internalID: -124826825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_3
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 216
+        width: 44
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d264dbc584ffb343a3b31b3736663d4
+      internalID: 1314574711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_4
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 216
+        width: 44
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a02aaafc7ff2cb49bb21abca09344de
+      internalID: -38882704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_5
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 216
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c7692e4e85f30644a589b6766cc1538
+      internalID: 1839143858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_6
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 216
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df1b9ee7bd0277f43b49a9fe3651e84e
+      internalID: 104263926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_7
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 216
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef15025575f82ab4db01125ea63ed449
+      internalID: 615421866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_8
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 216
+        width: 49
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 713cc5f658fef984b897ed58359f0357
+      internalID: 1442433770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_9
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 216
+        width: 49
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6079f503e4d121b4ab8c142c34c17d4e
+      internalID: -1261484751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 176
+        width: 47
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28156a3e29276f84991bc96f6b07c75a
+      internalID: -738700789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_11
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 176
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2fa795cb75b58c4799663537e67eb21
+      internalID: 170028685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_12
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 176
+        width: 44
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd9dc138a1cdf4c43a36c14d10abda57
+      internalID: 819598879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 176
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95f7faecb2995604d95b612d054862d8
+      internalID: 351360159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_14
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 176
+        width: 46
+        height: 38
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d9909d6138acff44b8c6dd87da3b973
+      internalID: 1303928154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_15
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 176
+        width: 47
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0d02caef2088f14ab36005b0ad4c079
+      internalID: 1329833458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_16
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 176
+        width: 47
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88ffc75154fab814e966c4972a3b1728
+      internalID: -1457813815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_17
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 176
+        width: 46
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b8c946c63eaa4d41a672df6336c6849
+      internalID: 164429227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_18
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 176
+        width: 46
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28b1b81e84ea6954ab69ed3830dbe301
+      internalID: 1025533139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_19
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 176
+        width: 46
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 723a720e21232764d93dd8a30a37d4ec
+      internalID: 571488264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_20
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 136
+        width: 46
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f61d3ab4f40828d4ea5bb7f3a4dd7be0
+      internalID: 1839908832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_21
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 136
+        width: 46
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db2810e307f9dc54597b410dd526bd8e
+      internalID: -896059875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_22
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 136
+        width: 46
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34ba811406b42fa45815fea2d70646ec
+      internalID: -779774149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_23
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 136
+        width: 49
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1437c894bc0334c4eb4d48424d027b21
+      internalID: 1897689316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_24
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 136
+        width: 49
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a096c97e35068d4dbbc375fa4916674
+      internalID: 277683765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_25
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 136
+        width: 47
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a62b112bdba2724f8b41e7f96b5b7d2
+      internalID: 798007375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_26
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 136
+        width: 45
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef685a8ba455eac468907f2af13b6970
+      internalID: 2100793837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_27
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 136
+        width: 44
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5a8604cf1fa0c24a944380f585a730b
+      internalID: 408276374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_28
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 136
+        width: 45
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5109fd4ac80fce74d8ad826767db7e8e
+      internalID: 887884946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_29
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 136
+        width: 46
+        height: 38
+      alignment: 3
+      pivot: {x: 1, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c664864bd36d704b80717009cfe9c9e
+      internalID: -888944511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 98
+        width: 50
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c98aa9c705ab7847a9d4f3901fdae7e
+      internalID: 1557609316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_31
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 97
+        width: 50
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d73ba207bdbc5d409786f618871fb3d
+      internalID: 1577220957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_32
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 97
+        width: 49
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a01809ef4c853543bb95ee5c00a5069
+      internalID: -858021357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_33
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 98
+        width: 48
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72d80bbf3eb3f14881be6f0e2ddd34a
+      internalID: -956737657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_34
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 97
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4382bfe4e9ae5741ace6617dd9178f5
+      internalID: -1886997640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_35
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 97
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2653340a4a9728e448c85f3ac285d23f
+      internalID: 573069430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_36
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 98
+        width: 50
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13cd491bfe7a1b74ba5c993a12d884a0
+      internalID: 1701410796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_37
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 97
+        width: 50
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f171161114fdc324f961138e13fbeb53
+      internalID: -1452718464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_38
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 97
+        width: 49
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f6f72d38850fa3429da3ff7297356bd
+      internalID: 544414522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_39
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 98
+        width: 48
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dd2dea3c4d734a438a56e470ab31c16
+      internalID: -918491732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 58
+        width: 47
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac8293cd99b228b4dbae25f321fe2d14
+      internalID: -114136920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PC _ Computer - Octopath Traveler - Animals - Horse_41
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 58
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867d418c848b08b4bbab87fb2268ac52
+      internalID: 1813094877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e3b26120d10bedf41911447e528dafd9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PC _ Computer - Octopath Traveler - Animals - Horse_0: -1732055610
+      PC _ Computer - Octopath Traveler - Animals - Horse_1: 567721559
+      PC _ Computer - Octopath Traveler - Animals - Horse_10: -738700789
+      PC _ Computer - Octopath Traveler - Animals - Horse_11: 170028685
+      PC _ Computer - Octopath Traveler - Animals - Horse_12: 819598879
+      PC _ Computer - Octopath Traveler - Animals - Horse_13: 351360159
+      PC _ Computer - Octopath Traveler - Animals - Horse_14: 1303928154
+      PC _ Computer - Octopath Traveler - Animals - Horse_15: 1329833458
+      PC _ Computer - Octopath Traveler - Animals - Horse_16: -1457813815
+      PC _ Computer - Octopath Traveler - Animals - Horse_17: 164429227
+      PC _ Computer - Octopath Traveler - Animals - Horse_18: 1025533139
+      PC _ Computer - Octopath Traveler - Animals - Horse_19: 571488264
+      PC _ Computer - Octopath Traveler - Animals - Horse_2: -124826825
+      PC _ Computer - Octopath Traveler - Animals - Horse_20: 1839908832
+      PC _ Computer - Octopath Traveler - Animals - Horse_21: -896059875
+      PC _ Computer - Octopath Traveler - Animals - Horse_22: -779774149
+      PC _ Computer - Octopath Traveler - Animals - Horse_23: 1897689316
+      PC _ Computer - Octopath Traveler - Animals - Horse_24: 277683765
+      PC _ Computer - Octopath Traveler - Animals - Horse_25: 798007375
+      PC _ Computer - Octopath Traveler - Animals - Horse_26: 2100793837
+      PC _ Computer - Octopath Traveler - Animals - Horse_27: 408276374
+      PC _ Computer - Octopath Traveler - Animals - Horse_28: 887884946
+      PC _ Computer - Octopath Traveler - Animals - Horse_29: -888944511
+      PC _ Computer - Octopath Traveler - Animals - Horse_3: 1314574711
+      PC _ Computer - Octopath Traveler - Animals - Horse_30: 1557609316
+      PC _ Computer - Octopath Traveler - Animals - Horse_31: 1577220957
+      PC _ Computer - Octopath Traveler - Animals - Horse_32: -858021357
+      PC _ Computer - Octopath Traveler - Animals - Horse_33: -956737657
+      PC _ Computer - Octopath Traveler - Animals - Horse_34: -1886997640
+      PC _ Computer - Octopath Traveler - Animals - Horse_35: 573069430
+      PC _ Computer - Octopath Traveler - Animals - Horse_36: 1701410796
+      PC _ Computer - Octopath Traveler - Animals - Horse_37: -1452718464
+      PC _ Computer - Octopath Traveler - Animals - Horse_38: 544414522
+      PC _ Computer - Octopath Traveler - Animals - Horse_39: -918491732
+      PC _ Computer - Octopath Traveler - Animals - Horse_4: -38882704
+      PC _ Computer - Octopath Traveler - Animals - Horse_40: -114136920
+      PC _ Computer - Octopath Traveler - Animals - Horse_41: 1813094877
+      PC _ Computer - Octopath Traveler - Animals - Horse_5: 1839143858
+      PC _ Computer - Octopath Traveler - Animals - Horse_6: 104263926
+      PC _ Computer - Octopath Traveler - Animals - Horse_7: 615421866
+      PC _ Computer - Octopath Traveler - Animals - Horse_8: 1442433770
+      PC _ Computer - Octopath Traveler - Animals - Horse_9: -1261484751
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -106,7 +106,7 @@ public class ItemPickupPopup : MonoBehaviour
             string.IsNullOrWhiteSpace(continueText.text)
         )
         {
-            continueText.text = "[E] Lanjut";
+            continueText.text = "[F] Lanjut";
         }
 
         ApplyPopupState(false);
@@ -429,7 +429,7 @@ public class ItemPickupPopup : MonoBehaviour
         if (Keyboard.current != null)
         {
             return
-                Keyboard.current.eKey.wasPressedThisFrame ||
+                Keyboard.current.fKey.wasPressedThisFrame ||
                 Keyboard.current.enterKey.wasPressedThisFrame ||
                 Keyboard.current.spaceKey.wasPressedThisFrame;
         }
@@ -437,7 +437,7 @@ public class ItemPickupPopup : MonoBehaviour
 
 #if ENABLE_LEGACY_INPUT_MANAGER
         return
-            Input.GetKeyDown(KeyCode.E) ||
+            Input.GetKeyDown(KeyCode.F) ||
             Input.GetKeyDown(KeyCode.Return) ||
             Input.GetKeyDown(KeyCode.Space);
 #else

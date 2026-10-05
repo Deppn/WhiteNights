@@ -1,0 +1,289 @@
+{
+  "legend": {
+    "markers": {
+      "B": "Pertarungan",
+      "P": "Puzzle",
+      "M": "Minigame",
+      "I": "Item atau kunci",
+      "C": "Cutscene"
+    },
+    "links": {
+      "open": "Jalan biasa",
+      "branch": "Cabang opsional, butuh minyak tambahan",
+      "gate": "Terbuka setelah puzzle selesai",
+      "locked": "Terkunci, butuh kunci",
+      "blocked": "Tertutup rak roboh, dibuka dari sisi seberang",
+      "barred": "Dipalang dari dalam",
+      "stairs": "Tangga ke area berikutnya"
+    }
+  },
+  "areas": [
+    {
+      "id": "terima",
+      "name": "Ruang Terima",
+      "nights": "Malam I dan II",
+      "summary": "Lima ruang berderet berisi peti surat yang tidak pernah dibuka. Malam I hanya sampai ruang pertama. Malam II menyisir sampai pintu besi dan menemukan topi Halm.",
+      "oil": "Malam I: 1 botol (hanya R1). Malam II: 3 botol untuk jalur wajib termasuk bolak-balik ke gerobak. Gudang Arsip +1 botol.",
+      "rooms": [
+        { "id": "R1", "name": "Tangga & Peti", "x": 0, "y": 3, "w": 3, "h": 2, "kind": "start",
+          "markers": [ { "t": "C", "text": "N1_11_Station, N1_12_AfterTutorial" }, { "t": "B", "text": "Malam I: 2 Shadow Warden (tutorial)" } ] },
+        { "id": "R2", "name": "Ruang Peti", "x": 4, "y": 3, "w": 2, "h": 2, "kind": "main",
+          "markers": [ { "t": "C", "text": "N2_05_Reception" }, { "t": "I", "text": "Rusty Key di dalam peti (bengkok)" } ] },
+        { "id": "R3", "name": "Ruang Timbang", "x": 7, "y": 3, "w": 2, "h": 2, "kind": "main",
+          "markers": [ { "t": "B", "text": "2 Shadow Warden" } ] },
+        { "id": "R4", "name": "Meja Sortir", "x": 10, "y": 3, "w": 2, "h": 2, "kind": "main",
+          "markers": [ { "t": "P", "text": "Drawer Lock: laci meja sortir, butuh Repaired Key" }, { "t": "B", "text": "2 Shadow Warden" } ] },
+        { "id": "R5", "name": "Pintu Besi", "x": 13, "y": 3, "w": 3, "h": 2, "kind": "main",
+          "markers": [ { "t": "B", "text": "2 Shadow Warden" }, { "t": "C", "text": "N2_06_Hat" }, { "t": "I", "text": "Halm's Hat" } ] },
+        { "id": "B1", "name": "Gudang Arsip", "x": 7, "y": 6, "w": 2, "h": 2, "kind": "branch",
+          "markers": [ { "t": "P", "text": "Usulan: Stempel Tanggal" }, { "t": "I", "text": "Minyak x1, satu surat utuh" } ] },
+        { "id": "EX", "name": "Balik Pintu Besi", "x": 13, "y": 0, "w": 3, "h": 2, "kind": "secret",
+          "markers": [ { "t": "C", "text": "EX_01_IronDoor" }, { "t": "B", "text": "Bos rahasia (setelah kredit)" } ] },
+        { "id": "N", "name": "ke Simpang Rak", "x": 18.5, "y": 3.5, "w": 3, "h": 1, "kind": "stairs", "markers": [] }
+      ],
+      "links": [
+        { "a": "R1", "b": "R2", "kind": "open" },
+        { "a": "R2", "b": "R3", "kind": "open" },
+        { "a": "R3", "b": "R4", "kind": "open" },
+        { "a": "R4", "b": "R5", "kind": "open" },
+        { "a": "R3", "b": "B1", "kind": "branch", "label": "+1 minyak" },
+        { "a": "R5", "b": "EX", "kind": "barred", "label": "Old Iron Key" },
+        { "a": "R5", "b": "N", "kind": "locked", "label": "Vault Key" }
+      ],
+      "flow": [
+        "Malam I: turun tangga, nyalakan lentera, pertarungan tutorial di R1, lalu kembali ke gerobak.",
+        "Malam II: ambil Rusty Key dari peti di R2. Kuncinya bengkok dan tidak masuk ke laci R4.",
+        "Kembali ke R1 dan naik ke gerobak. Wren meluruskan kunci di peti perkakasnya lewat Forge Rhythm.",
+        "Buka laci R4 dengan Repaired Key dan dapatkan Vault Key.",
+        "Di R5 topi Halm ditemukan. Pintu lorong ke Simpang Rak kini terbuka, tapi minyak habis dan rombongan pulang."
+      ],
+      "puzzles": [
+        { "name": "Drawer Lock", "where": "R4", "status": "ada", "script": "PuzzleItemSocket", "desc": "Laci meja sortir menerima Repaired Key dan mengeluarkan Vault Key." },
+        { "name": "Forge Rhythm", "where": "Gerobak di atas tangga", "status": "ada", "script": "QTESequenceMinigame", "desc": "Meluruskan Bent Rusty Key di peti perkakas Wren. Pemain naik sebentar ke gerobak, lalu turun lagi." },
+        { "name": "Stempel Tanggal", "where": "B1", "status": "baru", "script": "SequenceSwitchPuzzle", "desc": "Empat peti diberi cap pos. Tekan peti sesuai urutan tanggal pada cap, maka rak arsip bergeser dan memperlihatkan surat utuh serta minyak." }
+      ]
+    },
+    {
+      "id": "simpang",
+      "name": "Simpang Rak",
+      "nights": "Malam III (dilewati lagi Malam IV sampai VI)",
+      "summary": "Ruang tengah dengan tiga arah. Rak diberi papan nama kota tujuan. Jalur wajib memutar lewat barat, lalu jalan pintas timur dibuka dari dalam supaya malam berikutnya lebih cepat.",
+      "oil": "Malam III: 3 botol untuk putaran barat sampai Halm. Rak Selatan +1 botol (setelah kuncinya didapat di Ruang Basah). Malam berikutnya lewat jalan pintas timur, cukup 1 botol.",
+      "rooms": [
+        { "id": "E0", "name": "dari Ruang Terima", "x": 5.5, "y": 0, "w": 3, "h": 1, "kind": "stairs", "markers": [] },
+        { "id": "C", "name": "Ruang Tengah", "x": 5, "y": 2, "w": 4, "h": 3, "kind": "start",
+          "markers": [ { "t": "C", "text": "N3_03_Shelves" }, { "t": "P", "text": "Shelf Label Match: membuka rak geser ke barat" } ] },
+        { "id": "W1", "name": "Longsoran Surat", "x": 0, "y": 2.5, "w": 3, "h": 2, "kind": "main",
+          "markers": [ { "t": "M", "text": "Sorting Rush: membersihkan longsoran berkas" }, { "t": "I", "text": "Brass Lens" } ] },
+        { "id": "W2", "name": "Rak Barat", "x": 0, "y": 8, "w": 3, "h": 2, "kind": "main",
+          "markers": [ { "t": "B", "text": "2 Shadow Warden" } ] },
+        { "id": "Ec", "name": "Lorong Timur", "x": 11, "y": 2.5, "w": 3, "h": 2, "kind": "main",
+          "markers": [] },
+        { "id": "E1", "name": "Ruang Jaga", "x": 11, "y": 8, "w": 3, "h": 2, "kind": "main",
+          "markers": [ { "t": "B", "text": "Elite: 2 Shadow Warden + 1 Snowolf" } ] },
+        { "id": "E2", "name": "Balik Rak Roboh", "x": 15.5, "y": 8, "w": 3, "h": 2, "kind": "main",
+          "markers": [ { "t": "C", "text": "N3_04_FindHalm" } ] },
+        { "id": "LS", "name": "Rak Selatan", "x": 5, "y": 6, "w": 4, "h": 2, "kind": "locked",
+          "markers": [ { "t": "I", "text": "Minyak x2, surat untuk warga kota" } ] },
+        { "id": "X1", "name": "ke Ruang Basah", "x": 15.5, "y": 11, "w": 3, "h": 1, "kind": "stairs", "markers": [] }
+      ],
+      "links": [
+        { "a": "E0", "b": "C", "kind": "open" },
+        { "a": "C", "b": "W1", "kind": "gate", "label": "Shelf Label Match" },
+        { "a": "W1", "b": "W2", "kind": "open" },
+        { "a": "W2", "b": "E1", "kind": "open" },
+        { "a": "C", "b": "Ec", "kind": "blocked", "label": "didorong dari timur" },
+        { "a": "Ec", "b": "E1", "kind": "open" },
+        { "a": "E1", "b": "E2", "kind": "open" },
+        { "a": "C", "b": "LS", "kind": "locked", "label": "Kunci Rak Selatan" },
+        { "a": "E2", "b": "X1", "kind": "stairs", "label": "Malam IV" }
+      ],
+      "flow": [
+        "Masuk ke Ruang Tengah. Cutscene rak Windhaven diputar.",
+        "Pasang papan nama kuningan ke rak yang benar (Shelf Label Match). Rak geser terbuka ke barat.",
+        "Di W1 bersihkan longsoran berkas lewat Sorting Rush dan dapatkan Brass Lens.",
+        "Turun ke W2, lalu ke Ruang Jaga untuk pertarungan elite.",
+        "Temukan Halm di balik rak roboh.",
+        "Saat pulang, dorong rak roboh di Lorong Timur. Jalan pintas ke Ruang Tengah terbuka untuk malam berikutnya."
+      ],
+      "puzzles": [
+        { "name": "Shelf Label Match", "where": "C", "status": "ada", "script": "PuzzleItemSocket", "desc": "Beberapa socket, satu per rak. Tiap papan nama kuningan harus masuk ke rak kotanya. Semua benar maka rak geser terbuka." },
+        { "name": "Sorting Rush", "where": "W1", "status": "ada", "script": "RuneInvadersMinigame", "desc": "Berkas surat longsor dari rak tinggi. Tembak jatuh sebelum menutup jalan. Hadiahnya Brass Lens." },
+        { "name": "Rak Roboh", "where": "Ec", "status": "baru", "script": "InspectableObject + DoorHingeFixed", "desc": "Bukan teka-teki, tapi jalan pintas satu arah. Hanya bisa didorong dari sisi timur, jadi baru terbuka setelah putaran barat selesai." }
+      ]
+    },
+    {
+      "id": "basah",
+      "name": "Ruang Basah",
+      "nights": "Malam IV",
+      "summary": "Air merembes dari atap batu dan surat di rak bawah sudah hancur. Serigala masuk lewat lubang atap. Kolam di tengah harus dikuras dulu supaya bisa lewat.",
+      "oil": "Jalur wajib 3 botol. Ruang Banjir +1 botol, Ruang Pompa +1 botol.",
+      "rooms": [
+        { "id": "X1", "name": "dari Simpang Rak", "x": 0, "y": 0, "w": 3, "h": 1, "kind": "stairs", "markers": [] },
+        { "id": "B1", "name": "Tangga Basah", "x": 0, "y": 2.5, "w": 3, "h": 2, "kind": "start",
+          "markers": [ { "t": "C", "text": "N4_05_WetRoom" }, { "t": "B", "text": "2 Snowolf" } ] },
+        { "id": "B2", "name": "Kolam Katup", "x": 4.5, "y": 2, "w": 4, "h": 3, "kind": "main",
+          "markers": [ { "t": "P", "text": "Usulan: Katup Air (wajib)" } ] },
+        { "id": "B3", "name": "Lorong Tetes", "x": 10, "y": 2.5, "w": 3, "h": 2, "kind": "main",
+          "markers": [ { "t": "B", "text": "2 Snowolf" } ] },
+        { "id": "B4", "name": "Atap Bolong", "x": 14.5, "y": 2, "w": 3, "h": 3, "kind": "main",
+          "markers": [ { "t": "B", "text": "2 Snowolf, menjatuhkan Wind Shield" }, { "t": "I", "text": "Wind Shield" } ] },
+        { "id": "D1", "name": "Ruang Banjir", "x": 5, "y": 7, "w": 3, "h": 2, "kind": "dead",
+          "markers": [ { "t": "P", "text": "Usulan: Papan Titian" }, { "t": "I", "text": "Satu surat utuh, minyak x1" } ] },
+        { "id": "D2", "name": "Ruang Pompa", "x": 14.5, "y": 7, "w": 3, "h": 2, "kind": "branch",
+          "markers": [ { "t": "I", "text": "Kunci Rak Selatan (untuk Simpang Rak)" } ] },
+        { "id": "X2", "name": "ke Rak Windhaven", "x": 20.5, "y": 3, "w": 3, "h": 1, "kind": "stairs", "markers": [] }
+      ],
+      "links": [
+        { "a": "X1", "b": "B1", "kind": "open" },
+        { "a": "B1", "b": "B2", "kind": "open" },
+        { "a": "B2", "b": "B3", "kind": "gate", "label": "air surut" },
+        { "a": "B3", "b": "B4", "kind": "open" },
+        { "a": "B2", "b": "D1", "kind": "branch", "label": "+1 minyak" },
+        { "a": "B4", "b": "D2", "kind": "branch", "label": "+1 minyak" },
+        { "a": "B4", "b": "X2", "kind": "stairs", "label": "Malam V" }
+      ],
+      "flow": [
+        "Turun dari Simpang Rak lewat jalan pintas timur.",
+        "Cutscene Ruang Basah, lalu pertarungan serigala pertama.",
+        "Kolam di tengah terlalu dalam. Putar tiga katup dengan urutan yang benar sampai air surut.",
+        "Lewati Lorong Tetes, lalu pertarungan terakhir di ruang atap bolong menjatuhkan Wind Shield. Skill keempat Wren dan Corin terbuka.",
+        "Kalau minyak masih ada, ambil Kunci Rak Selatan di Ruang Pompa untuk ruang terkunci di Simpang Rak."
+      ],
+      "puzzles": [
+        { "name": "Katup Air", "where": "B2", "status": "baru", "script": "SequenceSwitchPuzzle", "desc": "Tiga katup bernomor pada pipa. Coretan kapur petugas lama di dinding menunjukkan urutannya, dan garis air di dinding turun tiap katup benar diputar. Salah urutan membuat air naik lagi dan urutan diulang." },
+        { "name": "Papan Titian", "where": "D1", "status": "baru", "script": "Tanpa script khusus", "desc": "Papan pijakan di atas air hanya terlihat dalam radius lentera. Brass Lens membuat radiusnya cukup besar untuk melihat dua papan sekaligus. Salah pijak berarti kembali ke pintu, tanpa kerusakan." }
+      ]
+    },
+    {
+      "id": "windhaven",
+      "name": "Rak Windhaven",
+      "nights": "Malam V",
+      "summary": "Sembilan ruang sempit dengan tiga cabang, area paling bercabang. Di sinilah rak bernama Mill Lane ditemukan kosong dan peta stasiun disusun ulang.",
+      "oil": "Jalur wajib 3 botol. Arsip Buku Besar +1, Rak Tertahan +1 (lewat Arsip), Jejak Kertas +1.",
+      "rooms": [
+        { "id": "X2", "name": "dari Ruang Basah", "x": 0, "y": 0, "w": 3, "h": 1, "kind": "stairs", "markers": [] },
+        { "id": "K1", "name": "Lorong Masuk", "x": 0.5, "y": 3, "w": 2, "h": 2, "kind": "start",
+          "markers": [ { "t": "B", "text": "2 Shadow Warden" } ] },
+        { "id": "K2", "name": "Simpang Sempit", "x": 3.5, "y": 3, "w": 2, "h": 2, "kind": "main", "markers": [] },
+        { "id": "K3", "name": "Papan Pudar", "x": 6.5, "y": 3, "w": 3, "h": 2, "kind": "main",
+          "markers": [ { "t": "P", "text": "Hidden Clue Reveal" }, { "t": "I", "text": "Reflector Plate" } ] },
+        { "id": "K4", "name": "Rak Mill Lane", "x": 10.5, "y": 3, "w": 2, "h": 2, "kind": "main",
+          "markers": [ { "t": "B", "text": "2 Shadow Warden" } ] },
+        { "id": "K5", "name": "Rak Tinggi", "x": 13.5, "y": 3, "w": 2, "h": 2, "kind": "main",
+          "markers": [ { "t": "B", "text": "Elite: 2 Shadow Warden + 1 Monarch" } ] },
+        { "id": "K6", "name": "Ruang Peta", "x": 16.5, "y": 2.5, "w": 3, "h": 3, "kind": "main",
+          "markers": [ { "t": "C", "text": "N5_03_Map" }, { "t": "P", "text": "Picture Rearrange: peta stasiun" } ] },
+        { "id": "K7", "name": "Arsip Buku Besar", "x": 3, "y": 7, "w": 3, "h": 2, "kind": "branch",
+          "markers": [ { "t": "B", "text": "2 Shadow Warden" }, { "t": "I", "text": "Ledger Page" } ] },
+        { "id": "K8", "name": "Rak Tertahan", "x": 7.5, "y": 7, "w": 3, "h": 2, "kind": "locked",
+          "markers": [ { "t": "P", "text": "Usulan: Nomor Rak" }, { "t": "I", "text": "Surat untuk Fenn, minyak x2" } ] },
+        { "id": "K9", "name": "Jejak Kertas", "x": 10, "y": 0, "w": 3, "h": 1.5, "kind": "dead",
+          "markers": [ { "t": "P", "text": "Usulan: Pantulan Cahaya" }, { "t": "I", "text": "Minyak x1, satu surat" } ] },
+        { "id": "X3", "name": "ke Ruang Bakar", "x": 22.5, "y": 3.5, "w": 3, "h": 1, "kind": "stairs", "markers": [] }
+      ],
+      "links": [
+        { "a": "X2", "b": "K1", "kind": "open" },
+        { "a": "K1", "b": "K2", "kind": "open" },
+        { "a": "K2", "b": "K3", "kind": "open" },
+        { "a": "K3", "b": "K4", "kind": "open" },
+        { "a": "K4", "b": "K5", "kind": "open" },
+        { "a": "K5", "b": "K6", "kind": "open" },
+        { "a": "K2", "b": "K7", "kind": "branch", "label": "+1 minyak" },
+        { "a": "K7", "b": "K8", "kind": "gate", "label": "Nomor Rak" },
+        { "a": "K4", "b": "K9", "kind": "branch", "label": "+1 minyak" },
+        { "a": "K6", "b": "X3", "kind": "gate", "label": "peta tersusun" }
+      ],
+      "flow": [
+        "Masuk lewat Lorong Masuk, pertarungan pertama.",
+        "Di Papan Pudar, dekatkan lentera ke papan nama yang pudar (Hidden Clue Reveal). Reflector Plate didapat dan letak rak Mill Lane terbaca.",
+        "Rak Mill Lane ternyata kosong. Jejak kertas mengarah ke dalam.",
+        "Pertarungan elite di Rak Tinggi.",
+        "Susun peta stasiun di Ruang Peta (Picture Rearrange). Tangga ke Ruang Bakar terbuka untuk Malam VI.",
+        "Perjalanan turun Malam V: Ivo akhirnya cerita soal keinginannya."
+      ],
+      "puzzles": [
+        { "name": "Hidden Clue Reveal", "where": "K3", "status": "ada", "script": "HiddenClueReveal", "desc": "Lentera didekatkan ke papan nama pudar sampai tulisannya terbaca. Membuka laci berisi Reflector Plate." },
+        { "name": "Picture Rearrange", "where": "K6", "status": "ada", "script": "PictureRearrangeMinigame", "desc": "Menyusun potongan peta stasiun yang robek. Selesai berarti tangga ke Ruang Bakar terbuka." },
+        { "name": "Nomor Rak", "where": "K8", "status": "baru", "script": "DialComboLockMinigame (dipakai ulang)", "desc": "Ledger Page mencatat 'Rak 14-C: surat tertahan'. Rak Tertahan dikunci gembok putar tiga cakram. Kombinasinya 1-4-3, karena C adalah huruf ketiga." },
+        { "name": "Pantulan Cahaya", "where": "K9", "status": "baru", "script": "LightBeamPuzzle", "desc": "Dua cermin tua di dinding bisa diputar. Arahkan cahaya lentera lewat Reflector Plate ke rak paling atas supaya label dan suratnya terlihat. Opsional, jadi aman dipotong bila waktu tidak cukup." }
+      ]
+    },
+    {
+      "id": "ujung",
+      "name": "Ruang Bakar, Lorong Sempit, dan Ujung",
+      "nights": "Malam VI",
+      "summary": "Tiga area dilalui berturut-turut dalam satu malam. Ruang Bakar untuk satu pertarungan panjang, Lorong Sempit hanya muat satu orang dan menyimpan komponen lentera terakhir, lalu Ujung sebagai sarang.",
+      "oil": "Jalur wajib 3 botol, termasuk mampir ke Ceruk Sumbu. Cabang selatan Lorong Sempit +1 botol. Greta memberi minyak gratis di awal malam.",
+      "rooms": [
+        { "id": "X3", "name": "dari Rak Windhaven", "x": 1, "y": 0, "w": 3, "h": 1, "kind": "stairs", "markers": [] },
+        { "id": "F1", "name": "Ruang Bakar", "x": 0, "y": 2, "w": 5, "h": 4, "kind": "start",
+          "markers": [ { "t": "C", "text": "N6_03_Furnace" }, { "t": "B", "text": "1 Monarch, pertarungan panjang" } ] },
+        { "id": "L1", "name": "L1", "x": 6.5, "y": 3.5, "w": 1.5, "h": 1, "kind": "main", "markers": [] },
+        { "id": "L2", "name": "L2", "x": 9, "y": 3.5, "w": 1.5, "h": 1, "kind": "main", "markers": [] },
+        { "id": "L3", "name": "Simpang Angin", "x": 11.5, "y": 3.25, "w": 3, "h": 1.5, "kind": "main",
+          "markers": [ { "t": "P", "text": "Usulan: Arah Nyala" } ] },
+        { "id": "L6", "name": "Ceruk Sumbu", "x": 11.5, "y": 0.5, "w": 3, "h": 1.5, "kind": "dead",
+          "markers": [ { "t": "I", "text": "Wick Set (wajib)" } ] },
+        { "id": "L4", "name": "L4", "x": 15.5, "y": 3.5, "w": 1.5, "h": 1, "kind": "main", "markers": [] },
+        { "id": "L7", "name": "L7", "x": 15.5, "y": 6, "w": 1.5, "h": 1, "kind": "branch", "markers": [] },
+        { "id": "L8", "name": "Ceruk Surat", "x": 14.75, "y": 8, "w": 3, "h": 1.5, "kind": "dead",
+          "markers": [ { "t": "B", "text": "1 Snowolf" }, { "t": "I", "text": "Minyak x1, surat" } ] },
+        { "id": "L5", "name": "Rakit Lentera", "x": 18, "y": 3.25, "w": 3, "h": 1.5, "kind": "main",
+          "markers": [ { "t": "I", "text": "Full Lantern dirakit" } ] },
+        { "id": "U", "name": "Ujung", "x": 22, "y": 1.5, "w": 5, "h": 5, "kind": "boss",
+          "markers": [ { "t": "C", "text": "N6_04_Nest, N6_05_Letters" }, { "t": "B", "text": "Bos: Dream Dragon, 3 fase" }, { "t": "M", "text": "Falling Shelves (fase 2)" } ] }
+      ],
+      "links": [
+        { "a": "X3", "b": "F1", "kind": "open" },
+        { "a": "F1", "b": "L1", "kind": "gate", "label": "setelah menang" },
+        { "a": "L1", "b": "L2", "kind": "open" },
+        { "a": "L2", "b": "L3", "kind": "open" },
+        { "a": "L3", "b": "L6", "kind": "open", "label": "buntu, wajib" },
+        { "a": "L3", "b": "L4", "kind": "open" },
+        { "a": "L4", "b": "L7", "kind": "branch", "label": "+1 minyak" },
+        { "a": "L7", "b": "L8", "kind": "branch" },
+        { "a": "L4", "b": "L5", "kind": "open" },
+        { "a": "L5", "b": "U", "kind": "gate", "label": "lentera lengkap" }
+      ],
+      "flow": [
+        "Cutscene tungku yang bersih, lalu pertarungan panjang melawan Monarch.",
+        "Masuk Lorong Sempit. Karakter berjalan satu per satu dan kamera merapat.",
+        "Di Simpang Angin, ikuti arah condong api lentera dan kertas yang beterbangan untuk menemukan Ceruk Sumbu.",
+        "Ambil Wick Set, kembali ke simpang, lanjut ke timur.",
+        "Keempat komponen dirakit menjadi Full Lantern. Skill terakhir semua karakter terbuka.",
+        "Masuk Ujung: cutscene sarang, pertarungan bos tiga fase, lalu surat-surat Anselm ditemukan."
+      ],
+      "puzzles": [
+        { "name": "Arah Nyala", "where": "L3", "status": "baru", "script": "Tanpa script khusus", "desc": "Tiga lorong gelap yang mirip. Api lentera condong ke arah angin, dan sobekan kertas di lantai bergerak ke arah yang sama. Angin datang dari Ceruk Sumbu. Cukup animasi partikel dan satu trigger area." },
+        { "name": "Falling Shelves", "where": "U", "status": "ada", "script": "DreamBulletHellMinigame", "desc": "Menghindari rak dan berkas yang berjatuhan selama fase kedua pertarungan bos." }
+      ]
+    }
+  ],
+  "newPuzzles": [
+    { "name": "Katup Air", "area": "Ruang Basah", "required": true, "type": "Urutan dan pola",
+      "clue": "Coretan kapur petugas lama di dinding: tiga garis, satu lingkaran, dua garis. Nomor katup tercetak di pipa.",
+      "rule": "Putar katup 3, 1, 2. Garis air di dinding turun satu tingkat tiap katup benar. Salah putar membuat air naik lagi dan urutan dimulai dari awal.",
+      "build": "Script baru SequenceSwitchPuzzle: daftar objek yang harus di-interact berurutan, UnityEvent per langkah benar, reset saat salah, dan onSolved. Dipakai juga untuk Stempel Tanggal." },
+    { "name": "Stempel Tanggal", "area": "Ruang Terima (cabang)", "required": false, "type": "Urutan dan pola",
+      "clue": "Tiap peti punya cap pos dengan tanggal yang masih terbaca kalau didekati lentera.",
+      "rule": "Tekan peti dari tanggal paling tua ke paling baru. Rak arsip bergeser dan memperlihatkan surat utuh serta minyak.",
+      "build": "SequenceSwitchPuzzle yang sama dengan Katup Air, hanya urutan dan tampilannya berbeda." },
+    { "name": "Nomor Rak", "area": "Rak Windhaven (cabang)", "required": false, "type": "Inspeksi objek, lalu urutan",
+      "clue": "Ledger Page: 'Rak 14-C: surat tertahan, jangan dibakar.'",
+      "rule": "Gembok tiga cakram di Rak Tertahan dibuka dengan 1-4-3.",
+      "build": "Pakai ulang DialComboLockMinigame. Hanya data kombinasi dan petunjuknya yang baru." },
+    { "name": "Pantulan Cahaya", "area": "Rak Windhaven (cabang buntu)", "required": false, "type": "Anomali dan rekonstruksi",
+      "clue": "Label rak paling atas terlalu gelap, sementara dua cermin tua di dinding tertutup debu.",
+      "rule": "Bersihkan dan putar dua cermin sampai sorot lentera jatuh ke label paling atas. Suratnya bisa diambil.",
+      "build": "Script baru LightBeamPuzzle: raycast dari lentera, pantulan lewat cermin yang diputar per 45 derajat, dan target yang menyala saat terkena. Opsional, aman dipotong." },
+    { "name": "Papan Titian", "area": "Ruang Basah (cabang buntu)", "required": false, "type": "Inspeksi objek",
+      "clue": "Papan pijakan di atas air hanya terlihat dalam radius lentera.",
+      "rule": "Cari papan berikutnya dengan cahaya. Salah pijak berarti kembali ke pintu tanpa kerusakan.",
+      "build": "Tanpa script baru. Papan diberi material yang hanya terang di dekat lentera, ditambah trigger yang memindahkan pemain ke pintu." },
+    { "name": "Arah Nyala", "area": "Lorong Sempit", "required": true, "type": "Inspeksi objek",
+      "clue": "Api lentera condong ke satu arah, dan sobekan kertas bergerak ke arah yang sama.",
+      "rule": "Ikuti arah angin ke Ceruk Sumbu untuk mengambil Wick Set.",
+      "build": "Tanpa script baru. Partikel kertas dan animasi api di tiap mulut lorong." }
+  ]
+}

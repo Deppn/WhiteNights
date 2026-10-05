@@ -228,12 +228,37 @@ Shader "Custom/URP/Cone Hole Point Light"
                 return alpha;
             }
 
+            // Ujung rata: bagian di belakang bidang yang melewati karakter
+            // (tegak lurus arah kamera ke karakter) tidak ikut dilubangi.
+            // _ConeStart.w = 1 menyalakan ujung rata.
+            // _ConeEnd.w = geser bidang ke arah kamera, dalam meter.
+            half GetFlatEndMask(float3 positionWS)
+            {
+                if (_ConeStart.w < 0.5)
+                {
+                    return 0.0h;
+                }
+
+                float3 axis = _ConeEnd.xyz - _ConeStart.xyz;
+                float axisLength = length(axis);
+
+                if (axisLength <= 0.0001)
+                {
+                    return 0.0h;
+                }
+
+                float distancePastEnd =
+                    dot(positionWS - _ConeEnd.xyz, axis / axisLength) + _ConeEnd.w;
+
+                return smoothstep(-0.05, 0.0, distancePastEnd);
+            }
+
             half GetFinalHoleAlpha(float3 positionWS)
             {
                 half coneAlpha = GetConeAlpha(positionWS);
                 half endSphereAlpha = GetEndSphereAlpha(positionWS);
 
-                return min(coneAlpha, endSphereAlpha);
+                return max(min(coneAlpha, endSphereAlpha), GetFlatEndMask(positionWS));
             }
 
             float DitherNoise(float2 screenPosition)

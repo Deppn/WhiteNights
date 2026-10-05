@@ -231,7 +231,7 @@ public class RuneInvadersMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[E] Mainkan Rune Invaders";
+        "[F] Mainkan Rune Invaders";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -507,7 +507,7 @@ public class RuneInvadersMinigame :
 
         if (requiredStartItem == null)
         {
-            return "Tekan E untuk memulai Rune Invaders.";
+            return "Tekan F untuk memulai Rune Invaders.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -1616,7 +1616,7 @@ public class RuneInvadersMinigame :
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -1624,7 +1624,7 @@ public class RuneInvadersMinigame :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }

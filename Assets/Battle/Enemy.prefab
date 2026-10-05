@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 9062625501490295873}
   - component: {fileID: 1028520353448807212}
   - component: {fileID: 4414149785601213826}
-  - component: {fileID: -5417820343823772510}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -128,17 +127,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01bc43f9cffdcfc418020d71a4de189f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterName: Enemy
+  weakness: '-'
   maxHP: 100
---- !u!114 &-5417820343823772510
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6857757315618250495}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9db57fad906e774da113ce93d93cc0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHP: 100
+  baseAtk: 15
+  baseDef: 5
+  role: 1
+  moves: []
+  attackApproachFraction: 0.6
+  moveForwardDuration: 0.2
+  holdAtTargetDuration: 0.15
+  moveBackDuration: 0.2

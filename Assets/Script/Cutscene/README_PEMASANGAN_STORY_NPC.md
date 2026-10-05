@@ -266,7 +266,7 @@ Speaker           : Teman Perempuan
 Dialogue          : Kita bisa bingung nanti. Sekarang bantu aku memeriksa ruangan ini.
 ```
 
-Saat cutscene berjalan, kedua NPC menjadi `busy`, prompt `[E] Bicara` hilang,
+Saat cutscene berjalan, kedua NPC menjadi `busy`, prompt `[F] Bicara` hilang,
 dan PlayerWalk MC dikunci.
 
 ## 9. Cutscene NPC berjalan keluar dan menghilang
@@ -323,7 +323,7 @@ Pilih root NPC lalu isi:
 NPC Dialogue Id     : Female_Room1_Dialogue
 Actor Controller    : StoryNPCActor pada object yang sama
 Use Trigger Input   : ON
-Interaction Prompt  : [E] Bicara
+Interaction Prompt  : [F] Bicara
 Player Tag          : Player
 Face Player When Talking: ON
 Dialogue Presenter  : None

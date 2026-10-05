@@ -61,8 +61,17 @@ public sealed class StoryNPCActor : MonoBehaviour
     [SerializeField]
     private float maximumMoveDuration = 15f;
 
-    [SerializeField]
-    private bool keepCurrentY = true;
+    [HideInInspector, SerializeField]
+    private bool keepCurrentY = true; // Retained only for old scene serialization.
+
+    [Header("Navigasi Cutscene dan Lantai")]
+    public CutsceneNavigationSettings navigation = new CutsceneNavigationSettings();
+    public bool LastMoveSucceeded { get; private set; }
+    [Tooltip("Datang ke tujuan cutscene lewat jaringan jalan desa bila tersedia. Jika OFF, gunakan Route Points/NavMesh lama.")]
+    public bool useSharedVillagePaths = true;
+
+    [Tooltip("Arah asli sprite samping. Jika ada TownNPC, gunakan pengaturan milik TownNPC.")]
+    public bool sideSpriteFacesLeft = true;
 
     [Header("Parameter Animator")]
     [SerializeField]
@@ -116,6 +125,8 @@ public sealed class StoryNPCActor : MonoBehaviour
         ResolveReferences();
         RememberColliderStates();
         ApplyVisibilityFromStoryStage();
+        var townNpc = GetComponent<TownNPC>();
+        if (townNpc != null && townNpc.enabled) townNpc.RefreshPresence();
     }
 
     private void OnEnable()
@@ -233,14 +244,31 @@ public sealed class StoryNPCActor : MonoBehaviour
         return hiddenFromStage < 0 || stage < hiddenFromStage;
     }
 
+    public void ConfigureTravelActor(string id)
+    {
+        actorId = id; useStoryStageVisibility = false; defaultVisible = true; keepCurrentY = false;
+    }
+
+    public void SetTravelAnimation(Vector3 direction, float speed)
+    {
+        if (IsBusy) return;
+        if (direction.sqrMagnitude > 0.000001f) lastDirection = direction.normalized;
+        UpdateMoveAnimation(lastDirection, speed > 0.03f ? (speed > walkSpeed + 0.3f ? runAnimatorValue : walkAnimatorValue) : 0f);
+    }
+
     public void SetCutsceneBusy(bool busy)
     {
+        if (busy && !cutsceneBusy) GetComponent<WanderingNPC>()?.ReclaimForCutscene();
+        bool released = cutsceneBusy && !busy;
         cutsceneBusy = busy;
+        if (busy && IsVisible && CutsceneNavigation.TryPosition(transform, transform.position, navigation, out var grounded))
+            CutsceneNavigation.Place(transform, characterController, grounded);
 
         if (!busy && !IsMoving)
         {
             SetIdleAnimation();
         }
+        if (released) GetComponent<WanderingNPC>()?.ReturnToWanderingArea();
     }
 
     public void ShowActor()
@@ -339,97 +367,56 @@ public sealed class StoryNPCActor : MonoBehaviour
         }
     }
 
-    public IEnumerator MoveToPoint(
-        Transform target,
-        bool run
-    )
+    public IEnumerator MoveToPoint(Transform target, bool run)
     {
-        if (target == null || !IsVisible)
-        {
-            yield break;
-        }
-
+        LastMoveSucceeded = false;
+        if (target == null || !IsVisible) yield break;
         ResolveReferences();
-
         IsMoving = true;
-
-        float elapsed = 0f;
-        float selectedSpeed = run ? runSpeed : walkSpeed;
-        float animatorSpeed = run
-            ? runAnimatorValue
-            : walkAnimatorValue;
-
-        bool arrived = false;
-
-        while (
-            elapsed < maximumMoveDuration &&
-            IsVisible &&
-            isActiveAndEnabled
-        )
+        var result = new CutsceneNavigation.Result();
+        float speed = run ? runSpeed : walkSpeed;
+        float animationSpeed = run ? runAnimatorValue : walkAnimatorValue;
+        System.Action<Vector3> animate = direction =>
         {
-            Vector3 targetPosition = target.position;
-
-            if (keepCurrentY)
-            {
-                targetPosition.y = transform.position.y;
-            }
-
-            Vector3 difference =
-                targetPosition - transform.position;
-
-            float distance = difference.magnitude;
-
-            if (distance <= stoppingDistance)
-            {
-                arrived = true;
-                break;
-            }
-
-            Vector3 direction = difference.normalized;
-            lastDirection = direction;
-
-            UpdateMoveAnimation(direction, animatorSpeed);
-
-            float stepDistance = Mathf.Min(
-                distance,
-                selectedSpeed * Time.unscaledDeltaTime
-            );
-
-            Vector3 movement = direction * stepDistance;
-
-            if (
-                characterController != null &&
-                characterController.enabled
-            )
-            {
-                characterController.Move(movement);
-            }
-            else
-            {
-                transform.position += movement;
-            }
-
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        SetIdleAnimation();
-        IsMoving = false;
-
-        if (!arrived)
+            if (direction.sqrMagnitude > 0f) lastDirection = direction;
+            UpdateMoveAnimation(lastDirection, direction.sqrMagnitude > 0f ? animationSpeed : 0f);
+        };
+        System.Func<bool> canContinue = () => target != null && IsVisible && isActiveAndEnabled && IsMoving;
+        TownPathNetwork network = null;
+        if (useSharedVillagePaths)
         {
-            Debug.LogWarning(
-                $"[StoryNPCActor] '{actorId}' tidak mencapai " +
-                $"point '{target.name}'. Periksa collider atau posisi point.",
-                this
-            );
+            var wander = GetComponent<WanderingNPC>();
+            network = wander != null ? wander.sharedPaths : null;
+            if (network == null || !network.isActiveAndEnabled || network.gameObject.scene != gameObject.scene)
+                network = TownPathNetwork.FindFor(gameObject);
         }
+        if (network != null)
+            yield return network.MoveAlongPath(transform, characterController, target.position, navigation,
+                speed, stoppingDistance, maximumMoveDuration, animate, canContinue, result);
+        else
+            yield return CutsceneNavigation.Move(transform, characterController, target, navigation,
+                speed, stoppingDistance, maximumMoveDuration, animate, canContinue, result);
+        LastMoveSucceeded = result.arrived;
+        StopMovement();
+        if (!LastMoveSucceeded) Debug.LogWarning($"[StoryNPCActor] '{actorId}' menuju '{target?.name}': {result.reason}", this);
     }
 
     public void StopMovement()
     {
         IsMoving = false;
         SetIdleAnimation();
+    }
+
+    // Dipakai saat cutscene di-skip: langsung pindahkan NPC ke titik
+    // tujuan tanpa animasi jalan, bukan MoveToPoint yang berjalan
+    // bertahap lewat coroutine.
+    public bool SnapToPoint(Transform target)
+    {
+        if (target == null || !IsVisible) return false;
+        ResolveReferences();
+        bool placed = CutsceneNavigation.Snap(transform, characterController, target.position, navigation);
+        StopMovement();
+        return placed;
     }
 
     public void FaceTowards(Vector3 worldPosition)
@@ -444,6 +431,8 @@ public sealed class StoryNPCActor : MonoBehaviour
 
         lastDirection = direction.normalized;
         SetIdleAnimation();
+
+
     }
 
     public void PlayTrigger(string triggerName)
@@ -468,24 +457,29 @@ public sealed class StoryNPCActor : MonoBehaviour
         float animatorSpeed
     )
     {
-        SetAnimatorFloat(moveXParameter, direction.x);
-        SetAnimatorFloat(moveYParameter, direction.z);
+        Vector3 view = NPCSpriteFacing.WorldToView(direction);
+
+        SetAnimatorFloat(moveXParameter, view.x);
+        SetAnimatorFloat(moveYParameter, view.z);
         SetAnimatorFloat(speedParameter, animatorSpeed);
 
-        if (
-            spriteRenderer != null &&
-            Mathf.Abs(direction.x) > 0.001f
-        )
-        {
-            spriteRenderer.flipX = direction.x > 0f;
-        }
+        ApplySpriteFlip(view);
     }
 
     private void SetIdleAnimation()
     {
-        SetAnimatorFloat(moveXParameter, lastDirection.x);
-        SetAnimatorFloat(moveYParameter, lastDirection.z);
+        Vector3 view = NPCSpriteFacing.WorldToView(lastDirection, true);
+
+        SetAnimatorFloat(moveXParameter, view.x);
+        SetAnimatorFloat(moveYParameter, view.z);
         SetAnimatorFloat(speedParameter, 0f);
+        ApplySpriteFlip(view);
+    }
+
+    private void ApplySpriteFlip(Vector3 view)
+    {
+        var town = GetComponent<TownNPC>();
+        NPCSpriteFacing.ApplyFlip(spriteRenderer, view, town != null ? town.sideSpriteFacesLeft : sideSpriteFacesLeft);
     }
 
     private void SetAnimatorFloat(

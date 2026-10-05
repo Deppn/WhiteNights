@@ -218,7 +218,7 @@ public class DreamBulletHellMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[E] Mulai Ritual Hujan Mimpi";
+        "[F] Mulai Ritual Hujan Mimpi";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -487,7 +487,7 @@ public class DreamBulletHellMinigame :
 
         if (requiredStartItem == null)
         {
-            return "Tekan E untuk memulai Ritual Hujan Mimpi.";
+            return "Tekan F untuk memulai Ritual Hujan Mimpi.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -1545,7 +1545,7 @@ public class DreamBulletHellMinigame :
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame
+            Keyboard.current.fKey.wasPressedThisFrame
         )
         {
             return true;
@@ -1553,7 +1553,7 @@ public class DreamBulletHellMinigame :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
         {
             return true;
         }
