@@ -94,6 +94,7 @@ public sealed class StoryNPCActor : MonoBehaviour
 
     private CharacterController characterController;
     private Vector3 lastDirection = Vector3.back;
+    private Vector3 lastViewCardinal;
     private bool cutsceneBusy;
     private bool hasWarnedAboutInactiveParent;
 
@@ -457,7 +458,7 @@ public sealed class StoryNPCActor : MonoBehaviour
         float animatorSpeed
     )
     {
-        Vector3 view = NPCSpriteFacing.WorldToView(direction);
+        Vector3 view = StableView(direction);
 
         SetAnimatorFloat(moveXParameter, view.x);
         SetAnimatorFloat(moveYParameter, view.z);
@@ -466,9 +467,21 @@ public sealed class StoryNPCActor : MonoBehaviour
         ApplySpriteFlip(view);
     }
 
+    // Diagonal walking (e.g. following Ivo down-left) must not alternate between
+    // the left and down clips every frame.
+    private Vector3 StableView(Vector3 worldDirection)
+    {
+        lastViewCardinal = NPCSpriteFacing.StableCardinal(
+            NPCSpriteFacing.WorldToView(worldDirection),
+            lastViewCardinal
+        );
+
+        return lastViewCardinal;
+    }
+
     private void SetIdleAnimation()
     {
-        Vector3 view = NPCSpriteFacing.WorldToView(lastDirection, true);
+        Vector3 view = StableView(lastDirection);
 
         SetAnimatorFloat(moveXParameter, view.x);
         SetAnimatorFloat(moveYParameter, view.z);

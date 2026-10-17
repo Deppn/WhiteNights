@@ -86,6 +86,14 @@ public sealed class GameProgressManager : MonoBehaviour
             return false;
         }
 
+        // Legacy area-one saves predate the split and use the old, smaller coordinates.
+        if (CurrentData.sceneName == "Dungeon")
+        {
+            CurrentData.sceneName = "Dungeon 1.1";
+            CurrentData.spawnId = "Dungeon_FromForest";
+            CurrentData.hasPlayerTransform = false;
+        }
+
         if (!Application.CanStreamedLevelBeLoaded(CurrentData.sceneName))
         {
             Debug.LogWarning(

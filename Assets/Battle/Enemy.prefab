@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9062625501490295873}
   - component: {fileID: 1028520353448807212}
   - component: {fileID: 4414149785601213826}
+  - component: {fileID: 2359567607017017263}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -132,9 +133,18 @@ MonoBehaviour:
   maxHP: 100
   baseAtk: 15
   baseDef: 5
+  speed: 8
   role: 1
   moves: []
-  attackApproachFraction: 0.6
-  moveForwardDuration: 0.2
-  holdAtTargetDuration: 0.15
-  moveBackDuration: 0.2
+--- !u!114 &2359567607017017263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6857757315618250495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437ac31963842eb45a29b813c9b0a940, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactRelay

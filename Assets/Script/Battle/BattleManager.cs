@@ -4,12 +4,51 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-// Alur satu ronde mengikuti subbab 2.2.6 proposal:
-//   giliran dukungan karakter utama -> pemilihan aksi dua karakter aktif
-//   -> penyelesaian efek -> tindakan musuh -> pemeriksaan kondisi akhir.
+// Dua mode urutan giliran (Turn Order Mode di Inspector):
 //
-// Tidak ada atribut Speed di mana pun: urutan giliran ditentukan peran,
-// bukan kecepatan, dan tetap sama di setiap ronde.
+// Speed (gaya Octopath): tiap ronde semua yang masih hidup -- MC, kedua
+//   teman, dan musuh -- diurutkan menurut SPD (ditambah sedikit acak).
+//   Urutan ronde berikutnya sudah diketahui sejak awal ronde (Next Turn).
+//   Defend membuat karakter itu jalan paling awal di ronde berikutnya.
+//
+// Role Phases (subbab 2.2.6 proposal): giliran dukungan karakter utama ->
+//   dua karakter aktif -> tindakan musuh; urutan ditentukan peran, bukan
+//   kecepatan, dan tetap sama di setiap ronde.
+//
+// Kedua mode memakai BattleState.activeAdvantage di ronde 1: PlayerFirst
+// (MC menebas simbol di field) membuat party jalan lebih dulu, EnemyFirst
+// (disergap) membuat musuh jalan lebih dulu.
+//
+// Glow dan Lanternworks (proposal subbab 3.1.2.2.2-3.1.2.2.3): party berbagi
+// satu persediaan Glow (BattleLantern). Pada gilirannya seorang karakter
+// boleh beraksi berkali-kali selama Glow cukup, lalu menekan End Turn;
+// giliran juga berakhir sendiri kalau Glow tidak cukup untuk aksi apa pun.
+public enum TurnOrderMode
+{
+    Speed = 0,
+    RolePhases = 1
+}
+
+// Satu giliran di urutan ronde: anggota party ATAU musuh.
+public sealed class BattleTurn
+{
+    public PlayerBattle member;
+    public EnemyBattle enemy;
+    public float roll;
+
+    public bool IsEnemy => enemy != null;
+
+    public string Name =>
+        member != null ? member.characterName :
+        enemy != null ? enemy.characterName : string.Empty;
+
+    public int Speed => member != null ? member.speed : enemy != null ? enemy.speed : 0;
+
+    public bool CanAct =>
+        member != null ? !member.HasOwnHp || !member.IsDead :
+        enemy != null && !enemy.IsDead;
+}
+
 public class BattleManager : MonoBehaviour
 {
     public static BattleManager instance;
@@ -21,6 +60,20 @@ public class BattleManager : MonoBehaviour
         Done
     }
 
+    [Header("Urutan Giliran")]
+    [Tooltip(
+        "Speed: gaya Octopath, semua (party dan musuh) diurutkan menurut " +
+        "SPD tiap ronde. Role Phases: sesuai proposal, MC -> teman -> musuh."
+    )]
+    public TurnOrderMode turnOrderMode = TurnOrderMode.Speed;
+
+    [Tooltip(
+        "Acakan SPD tiap ronde (0,1 = +/-10%), supaya yang SPD-nya mirip " +
+        "kadang bertukar urutan seperti di Octopath."
+    )]
+    [Range(0f, 0.3f)]
+    public float speedVariance = 0.1f;
+
     [Header("Party dan Musuh (diisi otomatis oleh BattleSetup)")]
     public List<PlayerBattle> party = new List<PlayerBattle>();
     public List<EnemyBattle> enemies = new List<EnemyBattle>();
@@ -31,8 +84,22 @@ public class BattleManager : MonoBehaviour
     public EnemyBattle enemy => enemies.Count > 0 ? enemies[0] : null;
 
     [Header("Settings")]
-    public float playerAttackDelay = 0.8f;
-    public float postAttackDelay = 1f;
+    [Tooltip(
+        "Jeda setelah aksi selesai (animasi habis dan karakter kembali ke " +
+        "tempat) sebelum giliran berikutnya. Damage sendiri masuk tepat di " +
+        "frame benturan animasi (AnimationEvent OnBattleImpact)."
+    )]
+    [Min(0f)]
+    public float afterActionDelay = 0.35f;
+
+    [Tooltip("Jeda sebelum musuh mulai menyerang di gilirannya (banner giliran tampil dulu).")]
+    [Min(0f)]
+    public float enemyTurnLeadIn = 0.45f;
+
+    [Tooltip("Lama aksi bersiap musuh (intent Charging) sebelum giliran berikutnya.")]
+    [Min(0f)]
+    public float enemyChargeDuration = 0.9f;
+
     public int baseAttackDamage = 10;
 
     [Tooltip("Jeda sebelum scene kembali ke room setelah menang.")]
@@ -88,7 +155,22 @@ public class BattleManager : MonoBehaviour
     )]
     public UnityEvent<int> onRoundStarted;
 
+    [Tooltip("Mode Speed: dipanggil saat giliran berpindah ke seorang musuh.")]
+    public UnityEvent<EnemyBattle> onEnemyTurnStarted;
+
+    [Tooltip(
+        "Dipanggil saat karakter yang sama boleh beraksi lagi di giliran " +
+        "yang sama (Glow masih cukup). UI memunculkan panel perintah lagi."
+    )]
+    public UnityEvent<PlayerBattle> onActorActionReady = new UnityEvent<PlayerBattle>();
+
     private ActorTurnState turnState = ActorTurnState.Done;
+
+    // Mode Speed: urutan ronde ini dan ronde berikutnya.
+    private readonly List<BattleTurn> timeline = new List<BattleTurn>();
+    private readonly List<BattleTurn> nextTimeline = new List<BattleTurn>();
+    private bool endTurnRequested;
+    private int currentTurnIndex = -1;
     private int currentActorIndex = -1;
     private bool battleEnded;
     private bool battleStarted;
@@ -130,10 +212,27 @@ public class BattleManager : MonoBehaviour
 
     public bool IsBattleEnded => battleEnded;
 
+    // Mode Speed: seluruh urutan ronde ini (party + musuh) dan ronde berikutnya.
+    public IReadOnlyList<BattleTurn> Timeline => timeline;
+    public IReadOnlyList<BattleTurn> NextTimeline => nextTimeline;
+
+    public BattleTurn CurrentTurn =>
+        currentTurnIndex >= 0 && currentTurnIndex < timeline.Count
+            ? timeline[currentTurnIndex]
+            : null;
+
+    public BattleAdvantage Advantage => BattleState.activeAdvantage;
+
+    // Persediaan Glow, Warmth, dan charm Lanternworks untuk battle ini.
+    public BattleLantern Lantern { get; private set; }
+
     void Awake()
     {
         if (instance == null) instance = this;
         else if (instance != this) Destroy(gameObject);
+
+        Lantern = GetComponent<BattleLantern>();
+        if (Lantern == null) Lantern = gameObject.AddComponent<BattleLantern>();
     }
 
     // -------------------
@@ -182,6 +281,11 @@ public class BattleManager : MonoBehaviour
             party[i]?.ResetForNewBattle();
         }
 
+        // Statistik level Ivo/Wren/Corin (PartyProgress).
+        PartyProgress.PrepareBattle(party);
+
+        Lantern.BeginBattle(this);
+
         // Tanpa satu pun anggota ber-HP, syarat kalah tidak akan pernah
         // terpenuhi dan ronde akan berputar terus tanpa akhir. Ini selalu
         // salah setting scene, jadi lebih baik keras-keras di console.
@@ -196,7 +300,21 @@ public class BattleManager : MonoBehaviour
             );
         }
 
-        StartCoroutine(RoundRoutine());
+        AnnounceAdvantage();
+        StartCoroutine(turnOrderMode == TurnOrderMode.Speed ? SpeedRoundRoutine() : RoundRoutine());
+    }
+
+    private void AnnounceAdvantage()
+    {
+        string text =
+            Advantage == BattleAdvantage.PlayerFirst ? "First Strike! The party moves first." :
+            Advantage == BattleAdvantage.EnemyFirst ? "Ambushed! The enemies move first." :
+            null;
+
+        if (text != null && GameHUD.Instance != null)
+        {
+            GameHUD.Instance.ShowNotification(text);
+        }
     }
 
     // -------------------
@@ -221,8 +339,12 @@ public class BattleManager : MonoBehaviour
     {
         if (!CanAct()) return;
 
+        SkillData basic = BasicAttackFor(CurrentActor);
+        if (!Lantern.CanAfford(Lantern.CostOf(basic))) return;
+
+        Lantern.PaySkill(basic);
         turnState = ActorTurnState.Resolving;
-        StartCoroutine(ActorAttackRoutine());
+        StartCoroutine(ActorAttackRoutine(basic));
     }
 
     // Skill lama berbasis QTE generik (tanpa SkillData spesifik).
@@ -240,11 +362,13 @@ public class BattleManager : MonoBehaviour
     {
         if (!CanAct() || skill == null) return;
 
-        // Cooldown, batas once-per-battle, dan syarat unlock diperiksa di
-        // sini juga, bukan cuma di UI -- supaya tombol yang telanjur
-        // ter-klik dua kali tidak menembus batas pemakaian.
-        if (!CurrentActor.IsSkillAvailable(skill)) return;
+        // Syarat unlock, batas once-per-battle, Warmth, dan harga Glow
+        // diperiksa di sini juga, bukan cuma di UI -- supaya tombol yang
+        // telanjur ter-klik dua kali tidak menembus batas pemakaian.
+        if (!Lantern.IsSkillUsable(CurrentActor, skill)) return;
+        if (!Lantern.CanAfford(Lantern.CostOf(skill))) return;
 
+        Lantern.PaySkill(skill);
         turnState = ActorTurnState.Resolving;
         StartCoroutine(SpecificSkillRoutine(skill));
     }
@@ -252,9 +376,78 @@ public class BattleManager : MonoBehaviour
     public void Defend()
     {
         if (!CanAct()) return;
+        if (!Lantern.CanAfford(Lantern.DefendCost)) return;
 
+        Lantern.PayDefend();
         turnState = ActorTurnState.Resolving;
         StartCoroutine(DefendRoutine());
+    }
+
+    // Menutup giliran karakter yang sedang aktif (sisa Glow disimpan).
+    public void EndTurn()
+    {
+        if (!battleEnded && turnState == ActorTurnState.WaitingForInput && CurrentActor != null)
+        {
+            endTurnRequested = true;
+        }
+    }
+
+    // -------------------
+    // Lanternworks: hanya Ivo (karakter utama, pembawa lentera)
+    // -------------------
+    public bool CanUseLanternworks =>
+        CanAct() && CurrentActor.role == PartyRole.MC;
+
+    public void Brighten(LanternFrame frame)
+    {
+        if (!CanUseLanternworks || !Lantern.CanBrighten(frame)) return;
+        if (!Lantern.CanAfford(Lantern.BrightenCost)) return;
+
+        Lantern.Spend(Lantern.BrightenCost);
+        turnState = ActorTurnState.Resolving;
+        StartCoroutine(BrightenRoutine(frame));
+    }
+
+    public void InstallCharm(LanternCharm charm)
+    {
+        if (!CanUseLanternworks || !Lantern.CanInstall(charm)) return;
+        if (!Lantern.CanAfford(Lantern.InstallCost(charm))) return;
+
+        Lantern.Spend(Lantern.InstallCost(charm));
+        turnState = ActorTurnState.Resolving;
+        StartCoroutine(InstallRoutine(charm));
+    }
+
+    private IEnumerator BrightenRoutine(LanternFrame frame)
+    {
+        yield return Lantern.BrightenRoutine(frame);
+        yield return new WaitForSeconds(afterActionDelay);
+
+        turnState = ActorTurnState.Done;
+        CheckEnemiesDefeated();
+    }
+
+    private IEnumerator InstallRoutine(LanternCharm charm)
+    {
+        Lantern.Install(charm);
+        yield return new WaitForSeconds(afterActionDelay + 0.4f);
+
+        turnState = ActorTurnState.Done;
+    }
+
+    // Rekindle: karakter yang bangun ikut lagi di urutan ronde berikutnya
+    // (urutan itu sudah disusun di awal ronde, saat ia masih pingsan).
+    public void NotifyAllyRevived(PlayerBattle member)
+    {
+        if (turnOrderMode == TurnOrderMode.Speed && roundNumber > 0)
+        {
+            BuildTimeline(nextTimeline, BattleAdvantage.Normal, true);
+        }
+    }
+
+    public void NotifyAllyFell(PlayerBattle member)
+    {
+        Lantern.OnAllyFell();
     }
 
     private bool CanAct()
@@ -283,6 +476,7 @@ public class BattleManager : MonoBehaviour
     // Dipanggil EnemyBattle begitu HP-nya habis.
     public void NotifyEnemyDefeated()
     {
+        Lantern.OnEnemyDefeated();
         CheckEnemiesDefeated();
     }
 
@@ -339,6 +533,14 @@ public class BattleManager : MonoBehaviour
             int swapIndex = Random.Range(i, targetable.Count);
             (targetable[i], targetable[swapIndex]) =
                 (targetable[swapIndex], targetable[i]);
+        }
+
+        // Night Watch: serangan satu sasaran diarahkan ke Corin.
+        PlayerBattle watcher = targetable.Find(p => p.IsNightWatching);
+        if (watcher != null)
+        {
+            targetable.Remove(watcher);
+            targetable.Insert(0, watcher);
         }
 
         return targetable;
@@ -401,32 +603,161 @@ public class BattleManager : MonoBehaviour
         {
             roundNumber++;
             RebuildTurnOrder();
+            Lantern.BeginRound(roundNumber, roundNumber == 1 ? Advantage : BattleAdvantage.Normal);
             onRoundStarted?.Invoke(roundNumber);
+
+            // Disergap: di ronde pertama musuh bertindak sebelum party.
+            bool enemiesFirst = roundNumber == 1 && Advantage == BattleAdvantage.EnemyFirst;
+
+            if (enemiesFirst)
+            {
+                onEnemyPhaseStarted?.Invoke();
+                yield return EnemyPhaseRoutine();
+                if (battleEnded) yield break;
+            }
 
             yield return PlayerPhaseRoutine();
 
             if (battleEnded) yield break;
             if (CheckEnemiesDefeated()) yield break;
 
-            onEnemyPhaseStarted?.Invoke();
-
-            yield return EnemyPhaseRoutine();
-
-            if (battleEnded) yield break;
-
-            // Durasi buff/debuff dan cooldown berkurang satu di akhir
-            // ronde, bukan di tengah -- supaya "1 giliran" pada Tactical
-            // Order berarti satu ronde penuh.
-            for (int i = 0; i < party.Count; i++)
+            if (!enemiesFirst)
             {
-                party[i]?.TickStatusTurn();
+                onEnemyPhaseStarted?.Invoke();
+                yield return EnemyPhaseRoutine();
+                if (battleEnded) yield break;
             }
 
-            for (int i = 0; i < enemies.Count; i++)
-            {
-                enemies[i]?.TickStatusTurn();
-            }
+            TickStatuses();
         }
+    }
+
+    // Durasi buff/debuff dan cooldown berkurang satu di akhir ronde, bukan
+    // di tengah -- supaya "1 giliran" pada Tactical Order berarti satu ronde.
+    private void TickStatuses()
+    {
+        for (int i = 0; i < party.Count; i++)
+        {
+            party[i]?.TickStatusTurn();
+        }
+
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            enemies[i]?.TickStatusTurn();
+        }
+    }
+
+    // -------------------
+    // Mode Speed (gaya Octopath)
+    // -------------------
+    private IEnumerator SpeedRoundRoutine()
+    {
+        BuildTimeline(nextTimeline, Advantage, false);
+
+        while (!battleEnded)
+        {
+            roundNumber++;
+
+            timeline.Clear();
+            timeline.AddRange(nextTimeline);
+            timeline.RemoveAll(turn => !turn.CanAct);
+            BuildTimeline(nextTimeline, BattleAdvantage.Normal, false);
+            RebuildPartyOrderFromTimeline();
+            Lantern.BeginRound(roundNumber, roundNumber == 1 ? Advantage : BattleAdvantage.Normal);
+            onRoundStarted?.Invoke(roundNumber);
+
+            for (currentTurnIndex = 0; currentTurnIndex < timeline.Count; currentTurnIndex++)
+            {
+                if (battleEnded) yield break;
+
+                BattleTurn turn = timeline[currentTurnIndex];
+                if (!turn.CanAct) continue;
+
+                if (turn.member != null)
+                {
+                    yield return PartyTurnRoutine(turn.member);
+                    if (battleEnded || CheckEnemiesDefeated()) yield break;
+                }
+                else
+                {
+                    onEnemyPhaseStarted?.Invoke();
+                    onEnemyTurnStarted?.Invoke(turn.enemy);
+                    yield return EnemyTurnRoutine(turn.enemy);
+                    if (battleEnded || CheckPartyDefeated()) yield break;
+                }
+
+                nextTimeline.RemoveAll(next => !next.CanAct);
+            }
+
+            currentTurnIndex = -1;
+            TickStatuses();
+        }
+    }
+
+    // Urutan: pihak yang mendapat keuntungan (ronde 1), lalu SPD tertinggi.
+    // keepRolls = urutkan ulang tanpa mengocok SPD lagi.
+    private void BuildTimeline(List<BattleTurn> into, BattleAdvantage advantage, bool keepRolls)
+    {
+        var previous = new Dictionary<Object, float>();
+        if (keepRolls)
+        {
+            foreach (BattleTurn turn in into)
+                previous[turn.member != null ? (Object)turn.member : turn.enemy] = turn.roll;
+        }
+
+        into.Clear();
+        RebuildOrderedParty();
+
+        foreach (PlayerBattle member in orderedParty)
+        {
+            if (member != null && (!member.HasOwnHp || !member.IsDead))
+                into.Add(new BattleTurn { member = member, roll = Roll(previous, member) });
+        }
+
+        foreach (EnemyBattle enemy in enemies)
+        {
+            if (enemy != null && !enemy.IsDead)
+                into.Add(new BattleTurn { enemy = enemy, roll = Roll(previous, enemy) });
+        }
+
+        into.Sort((a, b) =>
+        {
+            int group = Group(a, advantage).CompareTo(Group(b, advantage));
+            if (group != 0) return group;
+            int speed = (b.Speed * b.roll).CompareTo(a.Speed * a.roll);
+            if (speed != 0) return speed;
+            if (a.IsEnemy != b.IsEnemy) return a.IsEnemy ? 1 : -1;
+            return a.member != null ? a.member.TurnPriority.CompareTo(b.member.TurnPriority) : 0;
+        });
+    }
+
+    private float Roll(Dictionary<Object, float> previous, Object combatant)
+    {
+        if (previous.TryGetValue(combatant, out float roll)) return roll;
+        return 1f + Random.Range(-speedVariance, speedVariance);
+    }
+
+    private int Group(BattleTurn turn, BattleAdvantage advantage)
+    {
+        if (advantage == BattleAdvantage.PlayerFirst) return turn.IsEnemy ? 2 : 1;
+        if (advantage == BattleAdvantage.EnemyFirst) return turn.IsEnemy ? 1 : 2;
+        return 1;
+    }
+
+    // turnOrder (dipakai CurrentActor dan UI lama) = anggota party menurut
+    // urutan SPD ronde ini.
+    private void RebuildPartyOrderFromTimeline()
+    {
+        turnOrder.Clear();
+        foreach (BattleTurn turn in timeline)
+        {
+            if (turn.member != null) turnOrder.Add(turn.member);
+        }
+    }
+
+    private IEnumerator PartyTurnRoutine(PlayerBattle member)
+    {
+        yield return ActorTurnLoop(member);
     }
 
     private IEnumerator PlayerPhaseRoutine()
@@ -436,115 +767,129 @@ public class BattleManager : MonoBehaviour
             if (battleEnded) yield break;
             if (turnOrder[i] == null || turnOrder[i].IsDead) continue;
 
-            currentActorIndex = i;
-            selectedEnemyTarget = null;
-            selectedAllyTarget = null;
-            turnState = ActorTurnState.WaitingForInput;
-
-            onActorTurnStarted?.Invoke(turnOrder[i]);
-
-            while (
-                turnState != ActorTurnState.Done &&
-                !battleEnded
-            )
-            {
-                yield return null;
-            }
+            yield return ActorTurnLoop(turnOrder[i]);
         }
 
         currentActorIndex = -1;
     }
 
-    private IEnumerator ActorAttackRoutine()
+    // Satu giliran karakter: beraksi berkali-kali selama Glow cukup, sampai
+    // End Turn ditekan atau Glow tidak cukup untuk aksi apa pun.
+    private IEnumerator ActorTurnLoop(PlayerBattle member)
+    {
+        currentActorIndex = turnOrder.IndexOf(member);
+        selectedEnemyTarget = null;
+        selectedAllyTarget = null;
+        endTurnRequested = false;
+
+        member.OnTurnStart();
+        bool first = true;
+
+        while (!battleEnded && !member.IsDead)
+        {
+            if (!Lantern.CanAffordAnything(member))
+            {
+                BattleHitReaction.For(member).Label("Out of Glow", new Color(0.75f, 0.72f, 0.66f));
+                yield return new WaitForSeconds(first ? 0.9f : 0.5f);
+                break;
+            }
+
+            turnState = ActorTurnState.WaitingForInput;
+
+            if (first)
+            {
+                onActorTurnStarted?.Invoke(member);
+            }
+            else
+            {
+                onActorActionReady?.Invoke(member);
+            }
+
+            BattleCamera.Command(member);
+            first = false;
+
+            while (turnState == ActorTurnState.WaitingForInput && !battleEnded && !endTurnRequested)
+            {
+                yield return null;
+            }
+
+            if (endTurnRequested || battleEnded)
+            {
+                break;
+            }
+
+            while (turnState == ActorTurnState.Resolving && !battleEnded)
+            {
+                yield return null;
+            }
+        }
+
+        turnState = ActorTurnState.Done;
+        endTurnRequested = false;
+        currentActorIndex = -1;
+    }
+
+    private IEnumerator ActorAttackRoutine(SkillData basicSkill)
     {
         PlayerBattle actor = CurrentActor;
 
         List<EnemyBattle> enemyTargets = BuildEnemyTargetList();
         List<PlayerBattle> allyTargets = BuildAllyTargetList();
 
-        // Pakai skill pertama yang SUDAH TERBUKA (bukan skills[0] mentah)
-        // supaya basic attack tidak pernah memakai skill yang masih
-        // terkunci -- dan tidak pernah memakai skill ber-QTE, karena
-        // Attack harus selalu jadi aksi yang pasti.
-        SkillData basicSkill = FindBasicAttackSkill(actor);
+        actor.UseSkill(basicSkill, allyTargets, enemyTargets);
 
-        if (basicSkill != null)
-        {
-            actor.UseSkill(basicSkill, allyTargets, enemyTargets);
-        }
-        else
-        {
-            actor.Attack();
-
-            if (enemyTargets.Count > 0)
-            {
-                enemyTargets[0].TakeDamage(baseAttackDamage);
-            }
-        }
-
-        yield return new WaitForSeconds(playerAttackDelay);
-        yield return new WaitForSeconds(postAttackDelay);
+        yield return WaitForAction(() => actor.IsActing);
 
         turnState = ActorTurnState.Done;
         CheckEnemiesDefeated();
     }
 
-    // Skill pertama yang terbuka, tanpa QTE, tanpa cooldown, dan bukan
-    // skill dukungan -- itulah yang diwakili tombol Attack.
-    private SkillData FindBasicAttackSkill(PlayerBattle actor)
+    // Menunggu aksi (maju, animasi sampai benturan terakhir, kembali)
+    // selesai, lalu jeda singkat. Batas 8 dtk hanya pengaman Animator macet.
+    private IEnumerator WaitForAction(System.Func<bool> acting)
     {
-        if (actor == null) return null;
-
-        List<SkillData> unlocked = actor.GetUnlockedSkills();
-
-        for (int i = 0; i < unlocked.Count; i++)
+        for (float waited = 0f; acting() && waited < 8f; waited += Time.deltaTime)
         {
-            SkillData skill = unlocked[i];
+            yield return null;
+        }
 
-            if (
-                skill.effectType == SkillEffectType.Damage &&
-                !skill.UsesQte &&
-                skill.cooldownTurns <= 0 &&
-                actor.IsSkillAvailable(skill)
-            )
+        yield return new WaitForSeconds(afterActionDelay);
+    }
+
+    // Skill yang diwakili tombol Attack: skill bertanda Basic Attack milik
+    // karakter itu (Firebolt, Slash), atau Attack umum untuk Ivo.
+    public SkillData BasicAttackFor(PlayerBattle actor)
+    {
+        if (actor != null)
+        {
+            List<SkillData> unlocked = actor.GetUnlockedSkills();
+
+            for (int i = 0; i < unlocked.Count; i++)
             {
-                return skill;
+                if (unlocked[i].isBasicAttack && unlocked[i].effectType == SkillEffectType.Damage)
+                {
+                    return unlocked[i];
+                }
             }
         }
 
-        return null;
+        return SkillDatabase.GetBasicAttack();
     }
 
     private IEnumerator SpecificSkillRoutine(SkillData skill)
     {
         PlayerBattle actor = CurrentActor;
 
-        // Giliran tetap terpakai walau QTE-nya nanti gagal, jadi cooldown
-        // dicatat di sini -- bukan setelah efeknya berhasil.
+        // Batas once-per-battle dicatat begitu skill dipakai. Skill tidak
+        // memakai QTE lagi; QTE hanya untuk bertahan dari serangan musuh.
         actor.NotifySkillUsed(skill);
 
-        if (skill.UsesQte && qteManager != null)
+        // Double Wick menyalakan dua frame Lanternworks, bukan aksi animasi.
+        if (skill.effectType == SkillEffectType.DoubleWick)
         {
-            pendingQteSkill = skill;
-            pendingQteActor = actor;
-
-            // Animasi skill sengaja belum diputar di sini: karakter baru
-            // benar-benar melancarkan skill-nya kalau QTE berhasil, jadi
-            // UseSkill() di ResolveQteSkillRoutine yang memicu animator.
-            qteManager.StartQTE(skill.qteLength);
-
-            // Sisa giliran diselesaikan di ResolveQteSkillRoutine begitu
-            // QTEManager mengirim hasilnya lewat OnQTEResult.
+            yield return Lantern.DoubleWickRoutine();
+            turnState = ActorTurnState.Done;
             yield break;
-        }
-
-        if (skill.UsesQte && qteManager == null)
-        {
-            Debug.LogWarning(
-                "[BattleManager] Skill " + skill.skillName + " butuh QTE " +
-                "tapi QTE Manager belum diisi di Inspector. Skill " +
-                "dijalankan tanpa QTE."
-            );
         }
 
         actor.UseSkill(
@@ -553,8 +898,7 @@ public class BattleManager : MonoBehaviour
             BuildEnemyTargetList()
         );
 
-        yield return new WaitForSeconds(playerAttackDelay);
-        yield return new WaitForSeconds(postAttackDelay);
+        yield return WaitForAction(() => actor.IsActing);
 
         turnState = ActorTurnState.Done;
         CheckEnemiesDefeated();
@@ -576,18 +920,21 @@ public class BattleManager : MonoBehaviour
                 BuildEnemyTargetList()
             );
 
-            yield return new WaitForSeconds(playerAttackDelay);
+            yield return WaitForAction(() => actor.IsActing);
         }
-        else if (GameHUD.Instance != null)
+        else
         {
             // Gagal: skill tidak menghasilkan efek sama sekali dan
             // giliran itu terbuang.
-            GameHUD.Instance.ShowNotification(
-                (skill != null ? skill.skillName : "Skill") + " gagal!"
-            );
-        }
+            if (GameHUD.Instance != null)
+            {
+                GameHUD.Instance.ShowNotification(
+                    (skill != null ? skill.skillName : "Skill") + " gagal!"
+                );
+            }
 
-        yield return new WaitForSeconds(postAttackDelay);
+            yield return new WaitForSeconds(afterActionDelay + 0.4f);
+        }
 
         turnState = ActorTurnState.Done;
         CheckEnemiesDefeated();
@@ -595,9 +942,10 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator DefendRoutine()
     {
+        // Defend: damage masuk -30% sampai giliran karakter ini berikutnya.
         CurrentActor.Defend();
 
-        yield return new WaitForSeconds(postAttackDelay);
+        yield return new WaitForSeconds(afterActionDelay + 0.4f);
 
         turnState = ActorTurnState.Done;
     }
@@ -633,21 +981,17 @@ public class BattleManager : MonoBehaviour
             yield break;
         }
 
-        actor.Attack();
-
-        yield return new WaitForSeconds(playerAttackDelay);
-
         // contoh rumus damage: setiap sukses +5, bonus if success (perfect) +10
         int damage = successCount * 5 + (success ? 10 : 0);
 
         List<EnemyBattle> enemyTargets = BuildEnemyTargetList();
 
-        if (enemyTargets.Count > 0)
-        {
-            enemyTargets[0].TakeDamage(damage);
-        }
+        actor.AttackTarget(
+            enemyTargets.Count > 0 ? enemyTargets[0] : null,
+            damage
+        );
 
-        yield return new WaitForSeconds(postAttackDelay);
+        yield return WaitForAction(() => actor.IsActing);
 
         turnState = ActorTurnState.Done;
         CheckEnemiesDefeated();
@@ -663,33 +1007,123 @@ public class BattleManager : MonoBehaviour
             if (battleEnded) yield break;
             if (enemies[i] == null || enemies[i].IsDead) continue;
 
-            yield return new WaitForSeconds(0.5f);
-
-            SkillData move = enemies[i].ChooseMove();
-            List<PlayerBattle> victims = BuildEnemyVictimList();
-
-            if (victims.Count == 0)
-            {
-                break;
-            }
-
-            if (move != null)
-            {
-                enemies[i].UseMove(move, victims);
-            }
-            else
-            {
-                enemies[i].Attack();
-
-                int damage = Random.Range(5, 12);
-                victims[0].TakeDamage(damage);
-            }
-
-            yield return new WaitForSeconds(playerAttackDelay);
-            yield return new WaitForSeconds(postAttackDelay);
+            yield return EnemyTurnRoutine(enemies[i]);
 
             if (CheckPartyDefeated()) yield break;
         }
+    }
+
+    private IEnumerator EnemyTurnRoutine(EnemyBattle actor)
+    {
+        yield return new WaitForSeconds(enemyTurnLeadIn);
+
+        List<PlayerBattle> victims = BuildEnemyVictimList();
+
+        if (victims.Count == 0)
+        {
+            yield break;
+        }
+
+        // Aksi yang tampil sebagai intent: jurus berikutnya di pola, atau
+        // aksi bersiap sebelum jurus wind-up.
+        EnemyAction action = actor.TakeNextAction();
+
+        if (action.IsPhaseShift)
+        {
+            yield return PhaseShiftRoutine(actor, action);
+            yield break;
+        }
+
+        if (!action.HasMove)
+        {
+            actor.AttackTarget(victims[0], Random.Range(5, 12));
+            yield return WaitForAction(() => actor.IsActing);
+            yield break;
+        }
+
+        // Quench: aksi ini batal, giliran musuh habis.
+        if (action.cancelled)
+        {
+            BattleHitReaction.For(actor).Label("Quenched", EnemyAction.ColorOf(IntentKind.Cancelled));
+            yield return new WaitForSeconds(enemyChargeDuration * 0.7f);
+            yield break;
+        }
+
+        if (action.charge)
+        {
+            actor.Charge(action.move);
+            yield return new WaitForSeconds(enemyChargeDuration);
+            BattleCamera.Home();
+            yield break;
+        }
+
+        // QTE bertahan sebelum serangan mengenai sasaran; satu hasil berlaku
+        // untuk semua hit dan sasaran serangan ini.
+        float damageTaken = 1f;
+        if (action.HasQte && DefensiveQteUI.Active != null)
+        {
+            bool guarded = false;
+            yield return DefensiveQteUI.Active.Run(action.move, actor, success => guarded = success);
+            if (guarded) damageTaken = PlayerBattle.QteGuardMultiplier;
+        }
+
+        actor.UseMove(action.move, victims, damageTaken);
+
+        yield return WaitForAction(() => actor.IsActing);
+
+        // Watchman's Counter: Corin membalas sekali penyerangnya.
+        foreach (PlayerBattle member in party)
+        {
+            EnemyBattle counterTarget = member != null ? member.TakeCounterTarget() : null;
+            if (counterTarget == null) continue;
+
+            member.Counter(counterTarget);
+            yield return WaitForAction(() => member.IsActing);
+
+            if (CheckEnemiesDefeated()) yield break;
+        }
+    }
+
+    // Falling Shelves (proposal subbab 3.1.2.5.1): tiap benturan dalam
+    // minigame mengurangi HP semua yang berdiri 10% HP maksimum (dibulatkan
+    // ke atas); HP boleh mencapai 0.
+    public const float FallingShelfPercent = 10f;
+
+    // Dream Dragon berganti fase (FSM Gambar 3.18): giliran ini dipakai untuk
+    // raungan, dan saat pertama masuk fase 2 rak di sekitar arena runtuh.
+    private IEnumerator PhaseShiftRoutine(EnemyBattle actor, EnemyAction action)
+    {
+        actor.ShiftPhase(action);
+        yield return new WaitForSeconds(enemyChargeDuration);
+
+        if (action.fallingShelves)
+        {
+            yield return FallingShelvesRoutine();
+        }
+
+        BattleCamera.Home();
+    }
+
+    private IEnumerator FallingShelvesRoutine()
+    {
+        if (FallingShelvesUI.Active != null)
+        {
+            yield return FallingShelvesUI.Active.Play(ApplyFallingShelfHit, null);
+        }
+    }
+
+    // Satu benturan rak/berkas. False = seluruh tim sudah ber-HP 0.
+    public bool ApplyFallingShelfHit()
+    {
+        foreach (PlayerBattle member in party)
+        {
+            if (member != null && member.HasOwnHp && !member.IsDead)
+            {
+                member.LoseHp(Mathf.CeilToInt(member.maxHP * FallingShelfPercent / 100f));
+            }
+        }
+
+        return party.Exists(p => p != null && p.HasOwnHp && !p.IsDead);
     }
 
     // -------------------
@@ -704,6 +1138,9 @@ public class BattleManager : MonoBehaviour
         if (allDead)
         {
             battleEnded = true;
+            Lantern.CommitVictory();
+            LastExpResult = AwardVictoryExp();
+            LastCharmFound = Lanternworks.GrantBattleCharm(BattleState.activeEncounter?.rewardCharmId);
             onEnemiesDefeated?.Invoke();
             StartCoroutine(HandleVictoryRoutine());
         }
@@ -735,9 +1172,54 @@ public class BattleManager : MonoBehaviour
         return allDead;
     }
 
+    // EXP kemenangan terakhir (pool musuh dibagi dengan Glow Share).
+    public BattleExpResult LastExpResult { get; private set; }
+
+    // Charm Vault yang baru ditemukan di kemenangan terakhir (null = tidak ada).
+    public LanternCharm LastCharmFound { get; private set; }
+
+    private BattleExpResult AwardVictoryExp()
+    {
+        int pool = 0;
+        foreach (EnemyBattle enemy in enemies)
+        {
+            if (enemy != null) pool += enemy.ExpValue;
+        }
+
+        var inputs = new List<ExpShareInput>();
+        foreach (PlayerBattle member in party)
+        {
+            if (member == null || !PartyProgress.TryGetMember(member.role, out PartyMemberId memberId)) continue;
+
+            inputs.Add(new ExpShareInput
+            {
+                member = memberId,
+                standing = !member.IsDead,
+                glowSpentHalves = Lantern.SpentBy(member)
+            });
+        }
+
+        // HP disimpan persis seperti akhir battle (subbab 3.1.2.2.4), lalu
+        // EXP. Naik level hanya menaikkan HP maksimum; HP saat ini tetap.
+        PartyProgress.SaveHp(party);
+        BattleExpResult result = PartyProgress.AwardBattle(
+            pool, inputs, PartyProgress.RecommendedLevel(BattleState.activeEncounter));
+
+        foreach (PlayerBattle member in party)
+        {
+            PartyProgress.ApplyTo(member);
+        }
+
+        return result;
+    }
+
     private IEnumerator HandleVictoryRoutine()
     {
         Debug.Log("Semua musuh kalah.");
+
+        // Biarkan benturan terakhir terlihat, lalu kamera berputar mengelilingi party.
+        yield return new WaitForSeconds(0.8f);
+        BattleCamera.Victory(PartyCenter());
 
         BattleState.MarkTriggerCleared(BattleState.currentTriggerID);
 
@@ -765,14 +1247,41 @@ public class BattleManager : MonoBehaviour
                 encounter.cutsceneAfterVictory.Trim();
         }
 
-        yield return new WaitForSeconds(victoryReturnDelay);
+        // Panel EXP menunggu pemain menekan Continue; tanpa panel, jeda biasa.
+        BattleResultsUI results = BattleResultsUI.Active;
+        if (results != null && results.IsShowing)
+        {
+            while (results != null && results.Holding)
+            {
+                yield return null;
+            }
+        }
+        else
+        {
+            yield return new WaitForSeconds(victoryReturnDelay);
+        }
 
         yield return PlayVictoryCutsceneRoutine(encounter);
 
         BattleState.battleStarting = false;
         BattleState.activeEncounter = null;
+        BattleState.activeAdvantage = BattleAdvantage.Normal;
 
         SceneManager.LoadScene(BattleState.returnScene);
+    }
+
+    private Vector3 PartyCenter()
+    {
+        Vector3 sum = Vector3.zero;
+        int count = 0;
+        foreach (PlayerBattle member in party)
+        {
+            if (member == null) continue;
+            sum += member.transform.position;
+            count++;
+        }
+
+        return count > 0 ? sum / count : transform.position;
     }
 
     // Cutscene yang berjalan di scene battle sendiri, dipakai untuk
@@ -835,6 +1344,7 @@ public class BattleManager : MonoBehaviour
         Time.timeScale = 1f;
         BattleState.battleStarting = false;
         BattleState.activeEncounter = null;
+        BattleState.activeAdvantage = BattleAdvantage.Normal;
         BattleState.pendingCutsceneId = null;
 
         SceneManager.LoadScene("Mainmenu");

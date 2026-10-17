@@ -35,7 +35,7 @@
           "offer": ["Before you run off. Take this lunch box to Corin at the watch post.", "That man eats instant noodles three times a day. I can see it in his skin.", "And bring the box back. That is the good container. If the container doesn't come home, don't come home either."],
           "progress": ["The box, Ivo. Corin. Watch post. Go."],
           "targetLines": ["Corin: Is that Mara's cooking? Bless her.", "Ivo: She wants the container back.", "Corin: Of course she does. Tell her I'll wash it. Twice. And tell her my cholesterol is fine.", "Ivo: What's the number?", "Corin: It's a number. Numbers are fine."],
-          "reward": { "exp": 10, "itemId": "SunBread", "itemAmount": 1, "note": "Sun Bread x1, 10 EXP" } }
+          "reward": { "exp": 30, "expTo": "Corin", "itemId": "SunBread", "itemAmount": 1, "note": "Sun Bread x1, Corin +30 EXP" } }
       ]
     },
     {
@@ -73,7 +73,7 @@
           "offer": ["One more thing. The lanterns. Four poles around the square are still empty.", "The committee would do it, but the committee is me, and I am giving a speech."],
           "progress": ["Four poles, Ivo. Four. The committee believes in you. The committee has no choice."],
           "complete": ["All four! Magnificent. When the sun goes down, this square will glow like a wedding.", "Not that I am hinting at anything. Your aunt asked me to say that."],
-          "reward": { "exp": 20, "note": "20 EXP" } }
+          "reward": { "exp": 20, "expTo": "All", "note": "+20 EXP untuk semua" } }
       ]
     },
     {
@@ -112,14 +112,14 @@
           "offer": ["First job on the board! The wind knocked five festival flags all over town.", "Find them, bring them back, get paid in lamp oil. Greta's paying. She doesn't know yet."],
           "progress": ["How many flags? Count with me. Zero, one, two... You can do this, I believe in you. A little."],
           "complete": ["Five flags! You're hired. Permanently. No, I can't pay you permanently.", "* Pip hands you a bottle of lamp oil with great ceremony."],
-          "reward": { "oil": 1, "exp": 15, "note": "Lamp Oil x1, 15 EXP" } },
+          "reward": { "oil": 1, "exp": 45, "expTo": "Ivo", "note": "Lamp Oil x1, Ivo +45 EXP" } },
         { "id": "Q_D6_PipLantern", "title": "Pip's Paper Lantern", "day": 6, "type": "collect", "count": 1, "returnToGiver": true,
           "objective": "Ambil lampion kertas Pip yang tersangkut di atap",
           "setup": "Pasang 1 QuestObjectiveTrigger mode Interact pada lampion kertas di atap rendah atau pohon, questId Q_D6_PipLantern, objectiveId PipLantern.",
           "offer": ["Okay, if I can't come, you have to do me a favor. My paper lantern is stuck on a roof.", "I made it for the seventh night. It has my name on it. It also has a drawing of you fighting a dragon. Don't look at it."],
           "progress": ["The lantern! On the roof! Near the well! I'd get it myself, but I'm compressed."],
           "complete": ["You got it! You didn't look at the drawing, right?", "Ivo: You drew me with a sword.", "You looked. Okay. It's accurate, though. Artistically."],
-          "reward": { "exp": 10, "note": "10 EXP" } }
+          "reward": { "exp": 30, "expTo": "Ivo", "note": "Ivo +30 EXP" } }
       ]
     },
     {
@@ -158,7 +158,7 @@
           "progress": ["The mayor. The stage. The crate. I'm not paying you to admire my shop."],
           "targetLines": ["Aldric: The oil! Finally! ANNOUNCEMENT: THE OIL HAS ARRIVED.", "* Somewhere across the square, a goat panics.", "Aldric: Tell Greta the committee thanks her. Payment will follow after the festival. After a festival."],
           "complete": ["He said after the festival, didn't he.", "Ivo: He said after a festival.", "Of course. Here, two bottles. At least one of us gets paid this week."],
-          "reward": { "oil": 2, "exp": 15, "note": "Lamp Oil x2, 15 EXP" } }
+          "reward": { "oil": 2, "exp": 45, "expTo": "Ivo", "note": "Lamp Oil x2, Ivo +45 EXP" } }
       ]
     },
     {
@@ -197,14 +197,14 @@
           "offer": ["I locked the festival money in the safe and forgot the number.", "The number is written somewhere on this desk. Probably. Help an old man?"],
           "progress": ["The number, Ivo. It's somewhere. Everything is somewhere."],
           "complete": ["You did it. And you sorted the whole pile. You'd make a good postman. Terrible pay, great arms.", "Take this. Oil is the only currency the committee hasn't borrowed yet."],
-          "reward": { "oil": 1, "exp": 20, "note": "Lamp Oil x1, 20 EXP" } },
+          "reward": { "oil": 1, "exp": 60, "expTo": "Ivo", "note": "Lamp Oil x1, Ivo +60 EXP" } },
         { "id": "Q_D6_FennLetter", "title": "Four Years Late", "day": 6, "type": "talk", "target": "fenn", "returnToGiver": false,
           "objective": "Antar surat dari gudang untuk Fenn",
           "setup": "Tidak perlu objek tambahan. Selesai saat bicara dengan Fenn.",
           "offer": ["This one's for Fenn. From his son. Postmarked four years ago.", "Take it to him, please. I'll write in the book: delivered, extremely late, by a hero."],
           "progress": ["Fenn. The bench by the watch post. He's always there. I think the bench is part of him now."],
           "targetLines": ["Fenn: A letter? For me? ...That's Tomas's handwriting.", "* Fenn holds the letter far from his face, then close, then far again.", "Fenn: Read it to me, lad. My glasses are somewhere.", "Ivo: They're on your head.", "Fenn: I know where they are. My eyes are tired. Read it.", "Ivo: He says the city is loud and the rice is expensive. He's sorry he didn't write more. He says he'll come home for the next white nights.", "Fenn: ...Five years. Fine. I can wait five years. I'm very good at sitting."],
-          "reward": { "exp": 25, "note": "25 EXP" } }
+          "reward": { "exp": 75, "expTo": "Corin", "note": "Corin +75 EXP" } }
       ]
     },
     {
@@ -243,7 +243,7 @@
           "offer": ["You. Drums. Now. Don't argue. Arguing is off-beat."],
           "progress": ["The drums are waiting. The drums have feelings."],
           "complete": ["Terrible. Beautiful. Here, wear this.", "Now you're part of the band. Officially. Unpaid. That's how you know it's real art."],
-          "reward": { "exp": 20, "itemId": "BramWristband", "itemAmount": 1, "note": "Bram's Wristband, 20 EXP" } }
+          "reward": { "exp": 60, "expTo": "Corin", "itemId": "BramWristband", "itemAmount": 1, "note": "Bram's Wristband, Corin +60 EXP" } }
       ]
     },
     {
@@ -281,7 +281,7 @@
           "offer": ["You. Pip says you're good with your hands. Pip also says he's management, so I don't trust Pip.", "My festival lamps are inside. The door won't open. Break it and you pay for it."],
           "progress": ["Door. Lock. You. Go. I'll supervise. Supervising is my cardio."],
           "complete": ["Hm. It opened. Don't expect a thank you.", "* Silence.", "...Thank you. Take this old key. It was in the lock box. I don't know what it opens.", "Things in this valley that are locked are usually locked for a reason. Just so you know."],
-          "reward": { "exp": 20, "itemId": "OldIronKey", "itemAmount": 1, "note": "Old Iron Key, 20 EXP" } }
+          "reward": { "exp": 60, "expTo": "Wren", "itemId": "OldIronKey", "itemAmount": 1, "note": "Old Iron Key, Wren +60 EXP" } }
       ]
     },
     {
@@ -342,7 +342,7 @@
           "offer": ["Do me a favor. Take this money to Wren. For the fourth shoe.", "A man pays his debts. Even with one working leg. Especially with one working leg, people remember."],
           "progress": ["Wren. The forge. The money. My leg can't take me there, and my pride can't take a courier."],
           "targetLines": ["Wren: He paid? With a broken leg?", "Wren: ...Tell him the shoe's on the house.", "Wren: No, wait. Give me the money. I'm touched, not stupid."],
-          "reward": { "exp": 15, "note": "15 EXP" } }
+          "reward": { "exp": 45, "expTo": "Wren", "note": "Wren +45 EXP" } }
       ]
     },
     {
@@ -381,7 +381,7 @@
           "offer": ["Let's deliver it. Properly. Knock on the door and everything.", "Actually, you knock. If it's the aunties, I'm hiding behind you."],
           "progress": ["Well Street. Hilde, I think. Go. I'll be supportive from a safe distance."],
           "targetLines": ["Hilde: A letter? For me? From the station? ...This is my sister's handwriting.", "* Hilde reads it twice. Then she laughs. Then she doesn't.", "Hilde: She says she's sorry she borrowed my good cooking pot and never gave it back.", "Hilde: That was eleven years ago. We stopped talking because of that pot.", "Hilde: ...She says she misses me. She says she kept the pot so she'd have a reason to come back.", "Ivo: Are you okay?", "Hilde: I'm fine. I'm going to write to her tonight. And I'm asking for the pot back."],
-          "reward": { "exp": 25, "note": "25 EXP" } }
+          "reward": { "exp": 75, "expTo": "Wren", "note": "Wren +75 EXP" } }
       ]
     },
     {
@@ -451,7 +451,7 @@
           "progress": ["Well? Did you ask? The community is waiting. The community is me and Hilde."],
           "targetLines": ["Wren: Are we WHAT?", "Wren: ...Tell them yes. Tell them we're getting married on the seventh night and they're not invited.", "Ivo: I'm not telling them that.", "Wren: Coward. Fine. Tell them we're just friends. They won't believe it anyway."],
           "complete": ["So? What did she say?", "Ivo: We're just friends.", "Hilde: Just friends. That's what my husband said. Thirty years ago.", "Here, take some cake from our arisan. For your trouble. And for the wedding."],
-          "reward": { "exp": 5, "itemId": "SunBread", "itemAmount": 2, "note": "Kue arisan (Sun Bread x2), 5 EXP" } }
+          "reward": { "exp": 15, "expTo": "Wren", "itemId": "SunBread", "itemAmount": 2, "note": "Kue arisan (Sun Bread x2), Wren +15 EXP" } }
       ]
     },
     {
@@ -513,7 +513,7 @@
           "offer": ["My glasses. I lost them. Somewhere around the watch post.", "Go look. Young eyes are good for something, at least."],
           "progress": ["Did you find them? Look harder. In my day, we looked until we found things. Or until dinner."],
           "complete": ["Well? Did you find them?", "Ivo: Fenn. They're on your head.", "* Fenn touches his forehead. Slowly.", "...I knew that. I was testing you. Young people these days, no powers of observation. You passed. Barely."],
-          "reward": { "exp": 10, "note": "10 EXP" } }
+          "reward": { "exp": 30, "expTo": "Corin", "note": "Corin +30 EXP" } }
       ]
     },
     {
@@ -551,7 +551,7 @@
           "offer": ["Help me. Somewhere in this town, the sun must look lower. A hill. A roof. Anything.", "Go find it and tell me. I'll pay you in poetry. And coffee. Mostly poetry."],
           "progress": ["Higher. The sun is lower when you're higher. That's not how physics works, but it's how feelings work."],
           "complete": ["You found it? The spot where the sun almost dips?", "Ivo: It dips about a finger's width.", "A finger. That's enough. That's poetry.", "Coffee, a finger of sun, and the quiet ache of existing. Thank you, lamp boy."],
-          "reward": { "exp": 10, "note": "10 EXP" } }
+          "reward": { "exp": 30, "expTo": "Ivo", "note": "Ivo +30 EXP" } }
       ]
     }
   ]

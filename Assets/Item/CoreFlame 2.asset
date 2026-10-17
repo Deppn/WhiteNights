@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: CoreFlame 2
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: CoreFlame_Death
-  itemName: Death
-  description: 
+  itemName: Wind Shield
+  description: A Lantern Part. The flame no longer gutters in the drafts. Opens the
+    Shield Frame.
   icon: {fileID: 21300000, guid: b850f53700d1c28418efb98d88f3af82, type: 3}
   canStack: 0
   isQuestItem: 1

@@ -1,0 +1,809 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e6d5dac815310244a08c043f44c7148, type: 3}
+  m_Name: BattleVfxLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::BattleVfxLibrary
+  skills:
+  - skillId: Slash
+    cast: []
+    hit:
+    - prefab: {fileID: 7634317672677669267, guid: 0511b86abc695d546b4c1333f570b33c, type: 3}
+      scale: 1
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.5
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.9
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: HeavyStrike
+    cast: []
+    hit:
+    - prefab: {fileID: 6999926153921174174, guid: ec1c6fb8f15e48c4696dfda455034bb6, type: 3}
+      scale: 1
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.6
+    - prefab: {fileID: 1159970587636746, guid: e7473d9620ab29341b98bf21b400e598, type: 3}
+      scale: 0.8
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.2
+    - prefab: {fileID: 1180248314969840, guid: 101d62f0a3e4fef4eab61adb79c845df, type: 3}
+      scale: 0.8
+      height: 0.4
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hitEveryStrike: 1
+    cameraShake: 0.35
+    special: 0
+  - skillId: DoubleEdge
+    cast: []
+    hit:
+    - prefab: {fileID: 7634317672677669267, guid: 0511b86abc695d546b4c1333f570b33c, type: 3}
+      scale: 0.95
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.5
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: BreakGuard
+    cast: []
+    hit:
+    - prefab: {fileID: 6999926153921174174, guid: ec1c6fb8f15e48c4696dfda455034bb6, type: 3}
+      scale: 0.9
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.6
+    - prefab: {fileID: 1132465174880224, guid: 44a9ad63a554c5a41b6530bfc5c1faff, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    hitEveryStrike: 1
+    cameraShake: 0.3
+    special: 0
+  - skillId: FinishingBlow
+    cast: []
+    hit:
+    - prefab: {fileID: 6999926153921174174, guid: ec1c6fb8f15e48c4696dfda455034bb6, type: 3}
+      scale: 1.25
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.6
+    - prefab: {fileID: 1159970587636746, guid: e7473d9620ab29341b98bf21b400e598, type: 3}
+      scale: 1
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.4
+    - prefab: {fileID: 1180248314969840, guid: 101d62f0a3e4fef4eab61adb79c845df, type: 3}
+      scale: 1.1
+      height: 0.4
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hitEveryStrike: 1
+    cameraShake: 0.6
+    special: 1
+  - skillId: Firebolt
+    cast:
+    - prefab: {fileID: 1236643204216662, guid: 706333c6431ba8c4ea48f7fe578e3e37, type: 3}
+      scale: 0.6
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hit:
+    - prefab: {fileID: 8224829579700879399, guid: 2ce1dd5c353e35b4aa42d930d47e3fce, type: 3}
+      scale: 1
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.7
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: FrostLance
+    cast:
+    - prefab: {fileID: 1365538819899408, guid: 72a652ab7835362499c9686288610212, type: 3}
+      scale: 0.45
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hit:
+    - prefab: {fileID: 1828717585066262, guid: 15020532ea6e8b449a74e895e1097087, type: 3}
+      scale: 0.75
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.2
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.7
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0.2
+    special: 0
+  - skillId: TwinBolt
+    cast:
+    - prefab: {fileID: 1365538819899408, guid: 72a652ab7835362499c9686288610212, type: 3}
+      scale: 0.45
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hit:
+    - prefab: {fileID: 1454807473737458, guid: 6108438f5e38d0b4b8fed06af6b74254, type: 3}
+      scale: 0.7
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: ChainLightning
+    cast:
+    - prefab: {fileID: 1365538819899408, guid: 72a652ab7835362499c9686288610212, type: 3}
+      scale: 0.45
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hit:
+    - prefab: {fileID: 1454807473737458, guid: 6108438f5e38d0b4b8fed06af6b74254, type: 3}
+      scale: 0.9
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hitEveryStrike: 1
+    cameraShake: 0.3
+    special: 1
+  - skillId: Meteor
+    cast:
+    - prefab: {fileID: 1380329679129358, guid: 79f561344a9b0d54bb31290904c765bb, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    hit:
+    - prefab: {fileID: 8224829579700879399, guid: 2ce1dd5c353e35b4aa42d930d47e3fce, type: 3}
+      scale: 1.5
+      height: 0.35
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    - prefab: {fileID: 1879769179923522, guid: 65932b7368590234d8163da03c2055d8, type: 3}
+      scale: 0.45
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.5
+    - prefab: {fileID: 1159970587636746, guid: e7473d9620ab29341b98bf21b400e598, type: 3}
+      scale: 0.9
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.4
+    hitEveryStrike: 1
+    cameraShake: 0.6
+    special: 1
+  - skillId: Heal
+    cast:
+    - prefab: {fileID: 1236643204216662, guid: 706333c6431ba8c4ea48f7fe578e3e37, type: 3}
+      scale: 0.6
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hit:
+    - prefab: {fileID: 1055585006069982, guid: c7f93a0255162fd47bbe40874f339bf4, type: 3}
+      scale: 1
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.5
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: TacticalOrder
+    cast:
+    - prefab: {fileID: 1236643204216662, guid: 706333c6431ba8c4ea48f7fe578e3e37, type: 3}
+      scale: 0.6
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hit:
+    - prefab: {fileID: 1624714524768532, guid: c9eb15264aa6c4348b00d5b9b3daab2a, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.4
+    - prefab: {fileID: 1497030318103322, guid: 3313c584bfb0ca54584fe5b29871dfc2, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.2
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: GuardOrder
+    cast:
+    - prefab: {fileID: 1236643204216662, guid: 706333c6431ba8c4ea48f7fe578e3e37, type: 3}
+      scale: 0.6
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hit:
+    - prefab: {fileID: 1233254026376546, guid: b6ac78dbb6751514392e2f44f82cc21f, type: 3}
+      scale: 0.8
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.6
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: EmergencySupport
+    cast:
+    - prefab: {fileID: 1236643204216662, guid: 706333c6431ba8c4ea48f7fe578e3e37, type: 3}
+      scale: 0.6
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hit:
+    - prefab: {fileID: 1881552412633134, guid: da7875cab77480d49972b42ca872af40, type: 3}
+      scale: 1
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.5
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: CoreflameResonance
+    cast:
+    - prefab: {fileID: 1624714524768532, guid: c9eb15264aa6c4348b00d5b9b3daab2a, type: 3}
+      scale: 0.8
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.6
+    hit:
+    - prefab: {fileID: 1380329679129358, guid: 79f561344a9b0d54bb31290904c765bb, type: 3}
+      scale: 1
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.5
+    - prefab: {fileID: 1597810799027298, guid: 0058d5de97db72045a6e7a53526e4937, type: 3}
+      scale: 0.4
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.2
+    hitEveryStrike: 1
+    cameraShake: 0.5
+    special: 1
+  - skillId: cateracta_attack
+    cast: []
+    hit:
+    - prefab: {fileID: 1365538819899408, guid: 72a652ab7835362499c9686288610212, type: 3}
+      scale: 1
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    - prefab: {fileID: 1730680232597524, guid: 5a3c9da90a2a4ea4692cee3096b94082, type: 3}
+      scale: 2
+      height: 0.3
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0.15
+    special: 0
+  - skillId: heavenwing_attack
+    cast: []
+    hit:
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    - prefab: {fileID: 1384676760634654, guid: 289ba3245c9c98c42aeb93d5f45a2248, type: 3}
+      scale: 1
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.6
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: tyrannodrake_attack
+    cast: []
+    hit:
+    - prefab: {fileID: 1159970587636746, guid: e7473d9620ab29341b98bf21b400e598, type: 3}
+      scale: 0.7
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0.3
+    special: 0
+  - skillId: emeralddirewolf_attack
+    cast: []
+    hit:
+    - prefab: {fileID: 6480313743141730050, guid: 54a9be5a2b8a3db44adf8d5bce20d55f, type: 3}
+      scale: 1
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 1
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.5
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: forestmoth_attack
+    cast: []
+    hit:
+    - prefab: {fileID: 1471001059461388, guid: c1d501f0836891042af0a9b9060d3ff2, type: 3}
+      scale: 2.2
+      height: 0.3
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    - prefab: {fileID: 1132465174880224, guid: 44a9ad63a554c5a41b6530bfc5c1faff, type: 3}
+      scale: 0.35
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: grotesquemonster_attack
+    cast: []
+    hit:
+    - prefab: {fileID: 6480313743141730050, guid: 54a9be5a2b8a3db44adf8d5bce20d55f, type: 3}
+      scale: 1.2
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 1
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.5
+    - prefab: {fileID: 1180248314969840, guid: 101d62f0a3e4fef4eab61adb79c845df, type: 3}
+      scale: 0.8
+      height: 0.4
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hitEveryStrike: 1
+    cameraShake: 0.3
+    special: 0
+  - skillId: lajackalofthesorrowfulmoon_attack
+    cast: []
+    hit:
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 1
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    - prefab: {fileID: 1384676760634654, guid: 289ba3245c9c98c42aeb93d5f45a2248, type: 3}
+      scale: 1.2
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.6
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: FreezingHowl
+    cast: []
+    hit:
+    - prefab: {fileID: 1828717585066262, guid: 15020532ea6e8b449a74e895e1097087, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    hitEveryStrike: 1
+    cameraShake: 0.2
+    special: 0
+  - skillId: ShadowDecree
+    cast: []
+    hit:
+    - prefab: {fileID: 1132465174880224, guid: 44a9ad63a554c5a41b6530bfc5c1faff, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    hitEveryStrike: 1
+    cameraShake: 0.2
+    special: 0
+  - skillId: InvertedChant
+    cast: []
+    hit:
+    - prefab: {fileID: 1380329679129358, guid: 79f561344a9b0d54bb31290904c765bb, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: ResonantEcho
+    cast: []
+    hit:
+    - prefab: {fileID: 1380329679129358, guid: 79f561344a9b0d54bb31290904c765bb, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  - skillId: HeavySlam
+    cast: []
+    hit:
+    - prefab: {fileID: 1159970587636746, guid: e7473d9620ab29341b98bf21b400e598, type: 3}
+      scale: 0.7
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0.3
+    special: 0
+  - skillId: RoyalSmash
+    cast: []
+    hit:
+    - prefab: {fileID: 1159970587636746, guid: e7473d9620ab29341b98bf21b400e598, type: 3}
+      scale: 0.7
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0.3
+    special: 0
+  physicalAttack:
+    skillId: 
+    cast: []
+    hit:
+    - prefab: {fileID: 7634317672677669267, guid: 0511b86abc695d546b4c1333f570b33c, type: 3}
+      scale: 1
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.5
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.9
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  magicAttack:
+    skillId: 
+    cast:
+    - prefab: {fileID: 1365538819899408, guid: 72a652ab7835362499c9686288610212, type: 3}
+      scale: 0.45
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.8
+    hit:
+    - prefab: {fileID: 1380329679129358, guid: 79f561344a9b0d54bb31290904c765bb, type: 3}
+      scale: 0.8
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  heal:
+    skillId: 
+    cast:
+    - prefab: {fileID: 1236643204216662, guid: 706333c6431ba8c4ea48f7fe578e3e37, type: 3}
+      scale: 0.6
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hit:
+    - prefab: {fileID: 1055585006069982, guid: c7f93a0255162fd47bbe40874f339bf4, type: 3}
+      scale: 1
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.5
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  buff:
+    skillId: 
+    cast:
+    - prefab: {fileID: 1236643204216662, guid: 706333c6431ba8c4ea48f7fe578e3e37, type: 3}
+      scale: 0.6
+      height: 0.45
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.9
+    hit:
+    - prefab: {fileID: 1624714524768532, guid: c9eb15264aa6c4348b00d5b9b3daab2a, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  debuff:
+    skillId: 
+    cast: []
+    hit:
+    - prefab: {fileID: 1132465174880224, guid: 44a9ad63a554c5a41b6530bfc5c1faff, type: 3}
+      scale: 0.6
+      height: 0
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 1
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0
+  enemyAttack:
+    skillId: 
+    cast: []
+    hit:
+    - prefab: {fileID: 6480313743141730050, guid: 54a9be5a2b8a3db44adf8d5bce20d55f, type: 3}
+      scale: 1
+      height: 0.55
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 1
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.5
+    - prefab: {fileID: 2056198764138612894, guid: 421d2215725b027458d8f1022b5d6f8d, type: 3}
+      scale: 0.8
+      height: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      scaleWithTarget: 1
+      delay: 0
+      lifetime: 0.4
+    hitEveryStrike: 1
+    cameraShake: 0
+    special: 0

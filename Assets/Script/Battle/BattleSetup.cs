@@ -12,6 +12,12 @@ public class BattleSetup : MonoBehaviour
     public GameObject[] enemyPrefabs;
     public Transform[] enemySpawns;
 
+    [Tooltip(
+        "Titik acuan formasi per encounter (Tools > Battle > Formasi Musuh). " +
+        "Kosong = parent Enemy Spawns."
+    )]
+    public Transform enemyFormationAnchor;
+
     [Header("Kamera Battle")]
     [Tooltip(
         "Kamera lokal scene ini yang menghadap formasi party/musuh. " +
@@ -47,6 +53,14 @@ public class BattleSetup : MonoBehaviour
         if (battleCamera != null)
         {
             battleCamera.gameObject.SetActive(true);
+
+            // Kamera ala Octopath (diam bergoyang, maju ke penyerang, pindah ke
+            // sasaran saat benturan). Pasang komponennya di kamera scene untuk
+            // menyetel nilainya secara permanen.
+            if (battleCamera.GetComponent<BattleCameraDirector>() == null)
+            {
+                battleCamera.gameObject.AddComponent<BattleCameraDirector>();
+            }
         }
     }
 
@@ -134,35 +148,35 @@ public class BattleSetup : MonoBehaviour
         // Kekurangan spawn point dulu membuat musuh terakhir hilang
         // diam-diam. Sekarang dilaporkan, karena susunan pertarungan
         // pada proposal memakai dua sampai tiga musuh per battle.
-        int spawnCount = enemySpawns != null ? enemySpawns.Length : 0;
+        // Encounter dengan formasi sendiri boleh melebihi Enemy Spawns.
+        int spawnCount = BattleFormation.Capacity(this, encounter);
 
         if (prefabsToSpawn.Count > spawnCount)
         {
             Debug.LogError(
                 $"[BattleSetup] Ada {prefabsToSpawn.Count} prefab musuh " +
-                $"tapi hanya {spawnCount} Enemy Spawns. " +
+                $"tapi hanya {spawnCount} titik muncul. " +
                 $"{prefabsToSpawn.Count - spawnCount} musuh tidak akan " +
-                "muncul. Tambah Transform kosong sebagai titik spawn, " +
-                "lalu masukkan ke daftar Enemy Spawns.",
+                "muncul. Atur formasinya lewat Tools > Battle > Formasi " +
+                "Musuh, atau tambah Transform ke daftar Enemy Spawns.",
                 this
             );
         }
 
-        for (int i = 0; i < prefabsToSpawn.Count; i++)
+        for (int i = 0; i < prefabsToSpawn.Count && i < spawnCount; i++)
         {
             GameObject prefab = prefabsToSpawn[i];
 
             if (prefab == null) continue;
-            if (enemySpawns == null || i >= enemySpawns.Length) continue;
-
-            Transform spawn = enemySpawns[i];
-            if (spawn == null) continue;
+            if (!BattleFormation.HasFormation(encounter, i) &&
+                (enemySpawns == null || i >= enemySpawns.Length || enemySpawns[i] == null)) continue;
 
             GameObject enemyObj = Instantiate(
                 prefab,
-                spawn.position,
+                BattleFormation.SpawnPosition(this, encounter, i),
                 Quaternion.identity
             );
+            BattleFormation.ApplyScale(enemyObj, BattleFormation.Scale(encounter));
 
             EnemyBattle enemyBattle = enemyObj.GetComponent<EnemyBattle>();
 

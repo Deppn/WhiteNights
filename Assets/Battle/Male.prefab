@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4223393830322487365}
   - component: {fileID: 4034210808315323557}
   - component: {fileID: 5675310037187886735}
+  - component: {fileID: 528555649664767156}
   m_Layer: 0
   m_Name: Male
   m_TagString: Untagged
@@ -127,14 +128,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a823ca9b8302adf4e8b193e7e93d29a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBattle
-  characterName: Male Friend
+  characterName: Corin
   maxHP: 100
+  hasOwnHp: 1
   baseAtk: 20
   baseDef: 10
+  speed: 9
   role: 1
   skills: []
   animator: {fileID: 4034210808315323557}
   attackApproachFraction: 0.6
   moveForwardDuration: 0.2
-  holdAtTargetDuration: 0.15
+  maxAnimationWaitDuration: 3
   moveBackDuration: 0.2
+--- !u!114 &528555649664767156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3354109107725925170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437ac31963842eb45a29b813c9b0a940, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactRelay

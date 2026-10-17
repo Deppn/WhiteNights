@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CoreFlame 4
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: CoreFlame_World
-  itemName: World
-  description: 
+  itemName: Wick Set
+  description: The last Lantern Part. The lantern is whole again.
   icon: {fileID: 21300000, guid: 94f6c3e0e9139904fb9c59b2ff95c32e, type: 3}
   canStack: 0
   isQuestItem: 1

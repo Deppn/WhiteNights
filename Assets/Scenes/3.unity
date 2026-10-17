@@ -1086,6 +1086,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 7
   doNotPlayAtOrAfterStoryStage: 8
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 0}
@@ -1299,6 +1300,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 0
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 0
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -1363,6 +1365,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 1
   doNotPlayAtOrAfterStoryStage: 2
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 1519111170403296484}
   maleFriend: {fileID: 0}
@@ -1802,6 +1805,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 2
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -2286,6 +2290,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 2
   doNotPlayAtOrAfterStoryStage: 3
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 1519111170403296484}
   maleFriend: {fileID: 0}
@@ -2583,6 +2588,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 3
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -3251,6 +3257,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 7
   doNotPlayAtOrAfterStoryStage: 8
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 0}
@@ -3352,6 +3359,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 8
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -3638,6 +3646,11 @@ MonoBehaviour:
   targetSceneName: 2
   targetSpawnId: 3to2
   requireTravelParty: 0
+  requireExpeditionGoal: 0
+  returnHomeOnUse: 0
+  lockedMessage: Selesaikan tujuan di dungeon dulu sebelum pulang.
+  minimumStoryStage: 0
+  storyLockedMessage: Kita harus kembali dulu. Lanjutkan pencarian besok.
   playerTag: Player
   fadeToBlackDuration: 1
   fadeFromBlackDuration: 1

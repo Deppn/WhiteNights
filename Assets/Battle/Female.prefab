@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5964130190912119203}
   - component: {fileID: 1397198584398977286}
   - component: {fileID: 4877729972532526781}
+  - component: {fileID: 9028536109462765484}
   m_Layer: 0
   m_Name: Female
   m_TagString: Player
@@ -127,14 +128,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a823ca9b8302adf4e8b193e7e93d29a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterName: Female Friend
+  characterName: Wren
   maxHP: 100
+  hasOwnHp: 1
   baseAtk: 20
   baseDef: 10
+  speed: 11
   role: 2
   skills: []
   animator: {fileID: 1397198584398977286}
   attackApproachFraction: 0.6
   moveForwardDuration: 0.2
-  holdAtTargetDuration: 0.15
+  maxAnimationWaitDuration: 3
   moveBackDuration: 0.2
+--- !u!114 &9028536109462765484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8478264859164212673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437ac31963842eb45a29b813c9b0a940, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactRelay

@@ -2,8 +2,22 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 
+// Siapa yang menyerang lebih dulu di field (sistem simbol ala Persona).
+// PlayerFirst: MC menebas simbol -> party jalan duluan di ronde 1.
+// EnemyFirst: simbol menyergap/menabrak dari belakang -> musuh duluan.
+public enum BattleAdvantage
+{
+    Normal = 0,
+    PlayerFirst = 1,
+    EnemyFirst = 2
+}
+
 public static class BattleState
 {
+    // Diisi BeginBattle dan dibaca BattleManager di ronde 1. Retry memuat
+    // ulang scene battle tanpa BeginBattle, jadi keadaannya tetap sama.
+    public static BattleAdvantage activeAdvantage;
+
     public static string returnScene;
     public static Vector3 playerPosition;
     public static Quaternion playerRotation = Quaternion.identity;
@@ -76,12 +90,14 @@ public static class BattleState
         string triggerID,
         Vector3 returnPosition,
         Quaternion returnRotation,
-        BattleEncounterData encounter = null
+        BattleEncounterData encounter = null,
+        BattleAdvantage advantage = BattleAdvantage.Normal
     )
     {
         if (battleStarting) return;
 
         battleStarting = true;
+        activeAdvantage = advantage;
         returnScene = SceneManager.GetActiveScene().name;
         playerPosition = returnPosition;
         playerRotation = returnRotation;

@@ -22,6 +22,43 @@ public class BattleEncounterData : ScriptableObject
     )]
     public List<GameObject> enemyPrefabs = new List<GameObject>();
 
+    [Tooltip(
+        "Opsional: posisi tiap musuh (urutan sama dengan Enemy Prefabs), " +
+        "relatif ke Formation Anchor di BattleSetup. Diisi lewat Tools > " +
+        "Battle > Formasi Musuh. Kosong = pakai Enemy Spawns scene Battle. " +
+        "Dengan formasi, encounter boleh berisi lebih dari 3 musuh."
+    )]
+    public List<Vector3> formation = new List<Vector3>();
+
+    [Tooltip(
+        "Skala semua musuh encounter ini (kaki tetap menapak lantai). " +
+        "Monster Octopath dibuat seukuran boss; grup 2-3 musuh biasanya " +
+        "perlu dikecilkan supaya tidak saling menutupi. Diisi otomatis " +
+        "oleh Susun Otomatis di Tools > Battle > Formasi Musuh."
+    )]
+    [Range(0.3f, 1.5f)]
+    public float formationScale = 1f;
+
+    [Header("EXP")]
+    [Tooltip(
+        "Level saran area (Tabel 3.21). Karakter di atas level ini mendapat " +
+        "EXP 10% lebih sedikit per level selisih, minimal 40%. " +
+        "0 = ikut malam saat ini (Night I-VII: 1, 3, 6, 8, 11, 14, 15)."
+    )]
+    [Min(0)]
+    public int recommendedLevel = 0;
+
+    [Header("Hadiah")]
+    [Tooltip(
+        "Lantern Charm Vault yang didapat saat battle ini PERTAMA KALI " +
+        "dimenangkan. Charm-nya dimiliki permanen dan langsung masuk " +
+        "Lantern Satchel malam itu sebagai bonus di luar jatah 3. " +
+        "None = tanpa charm. Daftar dan malam yang disarankan ada di " +
+        "LanternCharmCatalog (keterangan Found In)."
+    )]
+    [LanternCharmId]
+    public string rewardCharmId = "";
+
     [Header("Setelah Menang")]
     [Tooltip(
         "Story Stage yang diterapkan begitu seluruh musuh kalah. " +

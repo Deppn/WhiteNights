@@ -61,6 +61,9 @@ public sealed class TownNPC : MonoBehaviour
 
     public string interactionPrompt = "[F] Talk";
 
+    [Tooltip("OFF: setelah pulang dari ekspedisi (desa mode terbatas) NPC ini tidak bisa diajak bicara sampai MC tidur.")]
+    public bool talkAfterExpedition;
+
     [Header("Mondar-mandir")]
     [Tooltip(
         "ON: WanderingNPC hanya aktif pada hari yang ditandai wander di " +
@@ -136,7 +139,7 @@ public sealed class TownNPC : MonoBehaviour
     public bool IsPresent => present && !IsTravelMember;
     private bool travelSuppressed;
     private TownNPCDaySpot appliedSpot;
-    private bool IsTravelMember => (npcId == "wren" || npcId == "corin") && PartyTravelController.Instance != null && PartyTravelController.Instance.IsTravelling;
+    private bool IsTravelMember => PartyTravelController.Instance != null && PartyTravelController.Instance.IsMemberId(npcId);
     private bool promptShown;
     private bool talking;
     private int lineIndex;
@@ -403,6 +406,11 @@ public sealed class TownNPC : MonoBehaviour
             PartyDepartureInteraction.Active != null || StoryCutsceneDirector.IsAnyCutscenePlaying ||
             NPCDialogueInteractable.ActiveConversation != null || ProgressiveNPCDialogue.ActiveConversation != null
         )
+        {
+            return false;
+        }
+
+        if (!talkAfterExpedition && ExpeditionFlow.IsResting)
         {
             return false;
         }

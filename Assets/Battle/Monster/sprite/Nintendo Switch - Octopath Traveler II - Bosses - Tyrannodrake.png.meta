@@ -1,0 +1,441 @@
+fileFormatVersion: 2
+guid: 2ab342c5afa5d3f4f873b1d2c7fb45e8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1398
+        width: 324
+        height: 256
+      alignment: 9
+      pivot: {x: 0.44753087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85d7c5b585da43249a9de725e5296440
+      internalID: 657769387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1398
+        width: 342
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0512643b417c1b64a8c6dbdf18b8a7ec
+      internalID: 1607130407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_2
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1396
+        width: 332
+        height: 258
+      alignment: 9
+      pivot: {x: 0.43674698, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5716dd0747b4b34db83421cb71aee0d
+      internalID: -1105579641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_3
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1134
+        width: 324
+        height: 258
+      alignment: 9
+      pivot: {x: 0.44753087, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 619423bd083b69b48907cd5559f7f083
+      internalID: 1967220115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 1134
+        width: 342
+        height: 258
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 715d938ab494f3a4a815b53dca15d84b
+      internalID: -2132272562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_5
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 1134
+        width: 342
+        height: 258
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a5123e8b940400468a41aa59cc6932e
+      internalID: -716963006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 870
+        width: 342
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 478fda0c9fb52304e833b91dbb0cd1ea
+      internalID: 1978497840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_7
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 870
+        width: 342
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 570da45ec01336a459068896a3ee6808
+      internalID: 1561663718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_8
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 606
+        width: 342
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4673ee4236cd4e444b00f615a5d21428
+      internalID: 563293929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_9
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 606
+        width: 342
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a91059d8ed28e2e47bd6e9f122392384
+      internalID: -67221619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 342
+        width: 342
+        height: 260
+      alignment: 9
+      pivot: {x: 0.4239766, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d04e12efddce40e44b7bebf2a6af3df7
+      internalID: 149339642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_11
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 334
+        width: 442
+        height: 268
+      alignment: 9
+      pivot: {x: 0.3280543, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7112ddbc73cd7b24a858b4c47fc862b7
+      internalID: 872090329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 58
+        width: 432
+        height: 272
+      alignment: 9
+      pivot: {x: 0.33564815, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0045df75787fbc84089c3c9e04dab442
+      internalID: 1394060767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_13
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 56
+        width: 390
+        height: 274
+      alignment: 9
+      pivot: {x: 0.37179488, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef786234b66dac845a178bc7a32736dd
+      internalID: 386650534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8e53d9dd8ba8d7a4eb421c16d59e4df1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":1.0},"gridSpriteSize":{"x":384.0,"y":300.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_0: 657769387
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_1: 1607130407
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_10: 149339642
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_11: 872090329
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_12: 1394060767
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_13: 386650534
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_2: -1105579641
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_3: 1967220115
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_4: -2132272562
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_5: -716963006
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_6: 1978497840
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_7: 1561663718
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_8: 563293929
+      Nintendo Switch - Octopath Traveler II - Bosses - Tyrannodrake_9: -67221619
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -108,3 +108,7 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Output alat editor (render, laporan, video referensi) dan backup lokal
+/[Aa]rtifacts/
+/[Bb]ackups/

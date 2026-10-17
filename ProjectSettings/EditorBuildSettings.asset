@@ -5,29 +5,35 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Scenes/Mainmenu.unity
     guid: f3c5b0b71c65ed349bfd02d3e50fb588
   - enabled: 1
-    path: Assets/Scenes/1.unity
-    guid: 688db06bf2fd8f645a81814b9e7ea913
-  - enabled: 1
-    path: Assets/Scenes/2.unity
-    guid: 60620d3cb71d1a440a3ed1f6881d3b2d
-  - enabled: 1
-    path: Assets/Scenes/3.unity
-    guid: 1366c3a18c45c324a82775245813fe78
-  - enabled: 1
-    path: Assets/Scenes/4.unity
-    guid: 8fb7dfb3c85a8a346a0cda664a62a7be
-  - enabled: 1
-    path: Assets/Scenes/5.unity
-    guid: 611bc57cbd7d6a34b9143546f7447f59
-  - enabled: 1
     path: Assets/Scenes/Battle.unity
     guid: 74e6d9ff7ce4ce54795779d7e86093fe
+  - enabled: 1
+    path: Assets/Scenes/Forest.unity
+    guid: e1928419cd94a9041bb6b3edeffc2ded
+  - enabled: 1
+    path: Assets/Scenes/Dungeon 1.1.unity
+    guid: c691d562d4525474ca70cd65aaaf7874
+  - enabled: 1
+    path: Assets/Scenes/Dungeon 1.2.unity
+    guid: f81bde07b280f644e8689888f784cab5
+  - enabled: 1
+    path: Assets/Scenes/Village Day.unity
+    guid: 7f87a013fc407644aa30ffd0d902c983
+  - enabled: 1
+    path: Assets/Scenes/Dungeon 2.1.unity
+    guid: 309cd4c09e1965b48833cb3aa5d26cda
+  - enabled: 1
+    path: Assets/Scenes/Dungeon 3.1.unity
+    guid: a232e1a822f5f3741a1340599d2e7602
+  - enabled: 1
+    path: Assets/Scenes/Dungeon 4.1.unity
+    guid: b255d711ea863744a9151ffffb9d56e2
+  - enabled: 1
+    path: Assets/Scenes/Dungeon 5.1.unity
+    guid: 03ffd7ae7afc22345afbd2917d95eb7d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

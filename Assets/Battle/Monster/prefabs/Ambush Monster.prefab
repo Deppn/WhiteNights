@@ -1,0 +1,488 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1810676763834820324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1063232753319249907}
+  - component: {fileID: 5773501798513336106}
+  - component: {fileID: 7374163656633569760}
+  - component: {fileID: 4162548497353195984}
+  - component: {fileID: 3838939689227342423}
+  m_Layer: 0
+  m_Name: Cutscene
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1063232753319249907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810676763834820324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2809672296337510771}
+  - {fileID: 3954150619483358241}
+  m_Father: {fileID: 1248371902903153996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5773501798513336106
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810676763834820324}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 9, y: 3, z: 9}
+  m_Center: {x: 0, y: 1.5, z: 0}
+--- !u!54 &7374163656633569760
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810676763834820324}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &4162548497353195984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810676763834820324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84f57733aca08da4ea5547f7c35e9242, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryCutsceneDirector
+  cutsceneId: Serang_MC
+  playAutomaticallyOnSceneStart: 0
+  playOnlyOncePerNewGame: 1
+  sceneReadyDelay: 0.35
+  playAtOrAfterStoryStage: 0
+  doNotPlayAtOrAfterStoryStage: -1
+  playAfterExpeditionReturn: 0
+  requiredCutsceneIds: []
+  femaleFriend: {fileID: 0}
+  maleFriend: {fileID: 0}
+  playerRoot: {fileID: 0}
+  playerAnimator: {fileID: 0}
+  playerSpriteRenderer: {fileID: 0}
+  playerWalkSpeed: 2.5
+  playerRunSpeed: 4.5
+  playerStoppingDistance: 0.08
+  playerMaximumMoveDuration: 15
+  keepPlayerCurrentY: 1
+  playerNavigation:
+    useNavigation: 0
+    agentTypeId: 0
+    areaMask: -1
+    groundLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    sampleRadius: 0.75
+    maxFloorDifference: 0.5
+    groundProbeUp: 0.4
+    groundProbeDown: 8
+    footOffset: 0
+    autoControllerFootOffset: 1
+    autoSpriteFootOffset: 1
+    groundSupportRadius: 0.12
+    obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    bodyRadius: 0.2
+    bodyHeight: 1.2
+    repathInterval: 0.5
+    stuckTimeout: 3
+  moveXParameter: MoveX
+  moveYParameter: MoveY
+  speedParameter: Speed
+  walkAnimatorValue: 0.5
+  runAnimatorValue: 1
+  dialoguePresenter: {fileID: 0}
+  actorStarts: []
+  releaseNPCsAfterLastStep: 1
+  steps:
+  - stepName: Monster melihat MC
+    actor: 4
+    visibility: 0
+    npcId: 
+    actorOverride: {fileID: 2837381525920606239}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 2809672296337510771}
+    destinationPoint: {fileID: 0}
+    run: 0
+    lookDirection: 0
+    animationTriggerOnArrival: 
+    cameraFocus: {fileID: 710157426563606257}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0.35
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6993700432553801478}
+          m_TargetAssemblyTypeName: RoamingEnemy, Assembly-CSharp
+          m_MethodName: ShowAlert
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    waitBeforeStep: 0
+    speaker: 
+    speakerActor: {fileID: 0}
+    dialogue: 
+    waitAfterStep: 0.7
+  - stepName: Monster menyerang MC
+    actor: 4
+    visibility: 0
+    npcId: 
+    actorOverride: {fileID: 2837381525920606239}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 2809672296337510771}
+    destinationPoint: {fileID: 3954150619483358241}
+    run: 1
+    lookDirection: 0
+    animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6993700432553801478}
+          m_TargetAssemblyTypeName: RoamingEnemy, Assembly-CSharp
+          m_MethodName: StrikePlayer
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: 
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    waitBeforeStep: 0
+    speaker: 
+    speakerActor: {fileID: 0}
+    dialogue: 
+    waitAfterStep: 0.6
+  restoreCameraAfterCutscene: 1
+  setStoryStageWhenFinished: 0
+  returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
+  storyStageAfterCutscene: 0
+  waitForCompletionPopup: 1
+  collidersEnabledAfterCutscene: []
+  additionalBehavioursToDisable: []
+  alwaysEnablePlayerWalkAfterCutscene: 1
+  enforceControlLockDuringCutscene: 1
+  allowSkip: 1
+  skipPromptText: {fileID: 0}
+  onCutsceneStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onCutsceneFinished:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6993700432553801478}
+        m_TargetAssemblyTypeName: RoamingEnemy, Assembly-CSharp
+        m_MethodName: StartBattleNow
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3838939689227342423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810676763834820324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2ac793dc7a4486b031c20c57613f9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneAreaTrigger
+  director: {fileID: 4162548497353195984}
+--- !u!1 &3581102232088449876
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1248371902903153996}
+  m_Layer: 0
+  m_Name: Ambush Monster
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1248371902903153996
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3581102232088449876}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 710157426563606257}
+  - {fileID: 1063232753319249907}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5866517906375924040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2809672296337510771}
+  - component: {fileID: 3992622382170730587}
+  m_Layer: 0
+  m_Name: MC Spot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2809672296337510771
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5866517906375924040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1063232753319249907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3992622382170730587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5866517906375924040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2754c9d3dc7cac24c9111a8e8bdfde21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMarker
+  approacher: {fileID: 0}
+  distance: 1.1
+--- !u!1 &5947918401272954094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3954150619483358241}
+  - component: {fileID: 6787980006600732094}
+  m_Layer: 0
+  m_Name: MC Approach
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3954150619483358241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5947918401272954094}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1063232753319249907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6787980006600732094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5947918401272954094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2754c9d3dc7cac24c9111a8e8bdfde21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMarker
+  approacher: {fileID: 710157426563606257}
+  distance: 1.1
+--- !u!1001 &613888024155042448
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1248371902903153996}
+    m_Modifications:
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2843231058935999821, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: m_Name
+      value: Monster
+      objectReference: {fileID: 0}
+    - target: {fileID: 7605008134460786070, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: roam
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7605008134460786070, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+      propertyPath: disableWhenCleared
+      value: 
+      objectReference: {fileID: 1810676763834820324}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+--- !u!4 &710157426563606257 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 98528944001471585, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+  m_PrefabInstance: {fileID: 613888024155042448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2837381525920606239 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3451042167779252879, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+  m_PrefabInstance: {fileID: 613888024155042448}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43c488130e1b5e94cb2a455c6a25cbd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryNPCActor
+--- !u!114 &6993700432553801478 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7605008134460786070, guid: 7c93c7158b20ec1469120776d3bc784d, type: 3}
+  m_PrefabInstance: {fileID: 613888024155042448}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfc6229044599e445b374160798f37a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoamingEnemy

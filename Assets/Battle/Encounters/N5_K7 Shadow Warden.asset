@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b06fde7fdddda443a3eacbd6a06868c, type: 3}
+  m_Name: N5_K7 Shadow Warden
+  m_EditorClassIdentifier: Assembly-CSharp::BattleEncounterData
+  encounterName: N5_K7 Shadow Warden
+  enemyPrefabs:
+  - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  formation:
+  - {x: -1.1411629, y: 0, z: 1.6792145}
+  - {x: 2.631651, y: 0, z: 3.683075}
+  formationScale: 0.7
+  recommendedLevel: 0
+  rewardCharmId: 
+  storyStageAfterVictory: 0
+  cutsceneAfterVictory: 

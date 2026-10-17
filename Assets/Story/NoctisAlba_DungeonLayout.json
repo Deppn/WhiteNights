@@ -20,31 +20,32 @@
   "areas": [
     {
       "id": "terima",
+      "layoutScale": 1.5,
       "name": "Ruang Terima",
       "nights": "Malam I dan II",
       "summary": "Lima ruang berderet berisi peti surat yang tidak pernah dibuka. Malam I hanya sampai ruang pertama. Malam II menyisir sampai pintu besi dan menemukan topi Halm.",
       "oil": "Malam I: 1 botol (hanya R1). Malam II: 3 botol untuk jalur wajib termasuk bolak-balik ke gerobak. Gudang Arsip +1 botol.",
       "rooms": [
-        { "id": "R1", "name": "Tangga & Peti", "x": 0, "y": 3, "w": 3, "h": 2, "kind": "start",
+        { "id": "R1", "scene": "Dungeon 1.1", "name": "Tangga & Peti", "x": 0, "y": 3, "w": 3, "h": 2, "kind": "start",
           "markers": [ { "t": "C", "text": "N1_11_Station, N1_12_AfterTutorial" }, { "t": "B", "text": "Malam I: 2 Shadow Warden (tutorial)" } ] },
-        { "id": "R2", "name": "Ruang Peti", "x": 4, "y": 3, "w": 2, "h": 2, "kind": "main",
+        { "id": "R2", "scene": "Dungeon 1.1", "name": "Ruang Peti", "x": 4, "y": 3, "w": 2, "h": 2, "kind": "main",
           "markers": [ { "t": "C", "text": "N2_05_Reception" }, { "t": "I", "text": "Rusty Key di dalam peti (bengkok)" } ] },
-        { "id": "R3", "name": "Ruang Timbang", "x": 7, "y": 3, "w": 2, "h": 2, "kind": "main",
+        { "id": "R3", "scene": "Dungeon 1.1", "name": "Ruang Timbang", "x": 7, "y": 3, "w": 2, "h": 2, "kind": "main",
           "markers": [ { "t": "B", "text": "2 Shadow Warden" } ] },
-        { "id": "R4", "name": "Meja Sortir", "x": 10, "y": 3, "w": 2, "h": 2, "kind": "main",
+        { "id": "R4", "scene": "Dungeon 1.2", "name": "Meja Sortir", "x": 10, "y": 3, "w": 2, "h": 2, "kind": "main",
           "markers": [ { "t": "P", "text": "Drawer Lock: laci meja sortir, butuh Repaired Key" }, { "t": "B", "text": "2 Shadow Warden" } ] },
-        { "id": "R5", "name": "Pintu Besi", "x": 13, "y": 3, "w": 3, "h": 2, "kind": "main",
+        { "id": "R5", "scene": "Dungeon 1.2", "name": "Pintu Besi", "x": 13, "y": 3, "w": 3, "h": 2, "kind": "main",
           "markers": [ { "t": "B", "text": "2 Shadow Warden" }, { "t": "C", "text": "N2_06_Hat" }, { "t": "I", "text": "Halm's Hat" } ] },
-        { "id": "B1", "name": "Gudang Arsip", "x": 7, "y": 6, "w": 2, "h": 2, "kind": "branch",
+        { "id": "B1", "scene": "Dungeon 1.1", "name": "Gudang Arsip", "x": 7, "y": 6, "w": 2, "h": 2, "kind": "branch",
           "markers": [ { "t": "P", "text": "Usulan: Stempel Tanggal" }, { "t": "I", "text": "Minyak x1, satu surat utuh" } ] },
-        { "id": "EX", "name": "Balik Pintu Besi", "x": 13, "y": 0, "w": 3, "h": 2, "kind": "secret",
+        { "id": "EX", "scene": "Dungeon 1.2", "name": "Balik Pintu Besi", "x": 13, "y": 0, "w": 3, "h": 2, "kind": "secret",
           "markers": [ { "t": "C", "text": "EX_01_IronDoor" }, { "t": "B", "text": "Bos rahasia (setelah kredit)" } ] },
-        { "id": "N", "name": "ke Simpang Rak", "x": 18.5, "y": 3.5, "w": 3, "h": 1, "kind": "stairs", "markers": [] }
+        { "id": "N", "scene": "Dungeon 1.2", "name": "ke Dungeon 2.1 - Simpang Rak", "x": 18.5, "y": 3.5, "w": 3, "h": 1, "kind": "stairs", "markers": [] }
       ],
       "links": [
         { "a": "R1", "b": "R2", "kind": "open" },
         { "a": "R2", "b": "R3", "kind": "open" },
-        { "a": "R3", "b": "R4", "kind": "open" },
+        { "a": "R3", "b": "R4", "kind": "stairs", "label": "Turun: Dungeon 1.1 ke Dungeon 1.2" },
         { "a": "R4", "b": "R5", "kind": "open" },
         { "a": "R3", "b": "B1", "kind": "branch", "label": "+1 minyak" },
         { "a": "R5", "b": "EX", "kind": "barred", "label": "Old Iron Key" },
@@ -65,6 +66,7 @@
     },
     {
       "id": "simpang",
+      "layoutScale": 1.5,
       "name": "Simpang Rak",
       "nights": "Malam III (dilewati lagi Malam IV sampai VI)",
       "summary": "Ruang tengah dengan tiga arah. Rak diberi papan nama kota tujuan. Jalur wajib memutar lewat barat, lalu jalan pintas timur dibuka dari dalam supaya malam berikutnya lebih cepat.",
@@ -115,6 +117,7 @@
     {
       "id": "basah",
       "name": "Ruang Basah",
+      "layoutScale": 1.5,
       "nights": "Malam IV",
       "summary": "Air merembes dari atap batu dan surat di rak bawah sudah hancur. Serigala masuk lewat lubang atap. Kolam di tengah harus dikuras dulu supaya bisa lewat.",
       "oil": "Jalur wajib 3 botol. Ruang Banjir +1 botol, Ruang Pompa +1 botol.",
@@ -158,6 +161,7 @@
     {
       "id": "windhaven",
       "name": "Rak Windhaven",
+      "layoutScale": 1.5,
       "nights": "Malam V",
       "summary": "Sembilan ruang sempit dengan tiga cabang, area paling bercabang. Di sinilah rak bernama Mill Lane ditemukan kosong dan peta stasiun disusun ulang.",
       "oil": "Jalur wajib 3 botol. Arsip Buku Besar +1, Rak Tertahan +1 (lewat Arsip), Jejak Kertas +1.",
@@ -211,6 +215,7 @@
     },
     {
       "id": "ujung",
+      "layoutScale": 1.5,
       "name": "Ruang Bakar, Lorong Sempit, dan Ujung",
       "nights": "Malam VI",
       "summary": "Tiga area dilalui berturut-turut dalam satu malam. Ruang Bakar untuk satu pertarungan panjang, Lorong Sempit hanya muat satu orang dan menyimpan komponen lentera terakhir, lalu Ujung sebagai sarang.",

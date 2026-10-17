@@ -11,7 +11,7 @@ public sealed class PartyTownActor : MonoBehaviour
     private void Awake() { actor = GetComponent<StoryNPCActor>(); }
     private void LateUpdate()
     {
-        bool shouldHide = PartyTravelController.Instance != null && PartyTravelController.Instance.IsTravelling;
+        bool shouldHide = PartyTravelController.Instance != null && PartyTravelController.Instance.IsMember(slot);
         if (hidden == shouldHide) return;
         hidden = shouldHide;
         if (hidden)

@@ -1,0 +1,646 @@
+fileFormatVersion: 2
+guid: 30c8fdb782837cc419a33f6caf7a4812
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Heavenwing_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1414
+        width: 218
+        height: 276
+      alignment: 9
+      pivot: {x: 0.73394495, y: 0.18478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 107cd0f6806c0dd4d97942bdf353b320
+      internalID: 1155945747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 1414
+        width: 218
+        height: 276
+      alignment: 9
+      pivot: {x: 0.73394495, y: 0.18478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ab58ec1fbb6b5444b1270a2344f01af
+      internalID: -1674430664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_2
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 1414
+        width: 320
+        height: 276
+      alignment: 9
+      pivot: {x: 0.671875, y: 0.18478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b82fdb3bb62ee8459d24d12906039c0
+      internalID: 2010782236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_3
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1414
+        width: 320
+        height: 276
+      alignment: 9
+      pivot: {x: 0.671875, y: 0.18478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edcc37b418ae9084f9ff8543fc7a1498
+      internalID: -1811980037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_4
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 1414
+        width: 346
+        height: 276
+      alignment: 9
+      pivot: {x: 0.7803468, y: 0.18478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5458a44bbc250e641a221b708da6f67f
+      internalID: 1376687071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_5
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 1414
+        width: 346
+        height: 276
+      alignment: 9
+      pivot: {x: 0.7803468, y: 0.18478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8adda873181a4684c82d6c68567f6523
+      internalID: -1602937408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1098
+        width: 346
+        height: 312
+      alignment: 9
+      pivot: {x: 0.7803468, y: 0.2948718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42e4cc28fa26fbe46960a0d53a3112bb
+      internalID: 1643661622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_7
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1098
+        width: 338
+        height: 312
+      alignment: 9
+      pivot: {x: 0.65088755, y: -0.009615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae6169029bddd8e4089c6c83ee4632fa
+      internalID: 561661309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_8
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 1098
+        width: 338
+        height: 312
+      alignment: 9
+      pivot: {x: 0.65088755, y: -0.009615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c324a19334c0f5a4792d3744472f5967
+      internalID: -1597326224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_9
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 1098
+        width: 338
+        height: 312
+      alignment: 9
+      pivot: {x: 0.65088755, y: -0.009615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bd2266a217a877488b25c050433d368
+      internalID: -467952395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_10
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 1098
+        width: 338
+        height: 312
+      alignment: 9
+      pivot: {x: 0.65088755, y: -0.009615385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b9dbf1890fc0464481de4ff3b52c481
+      internalID: -1713121633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_11
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 678
+        width: 338
+        height: 416
+      alignment: 9
+      pivot: {x: 0.65088755, y: 0.24278846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d69ae08671ccc34b8cfb747aab4dd9d
+      internalID: 34795872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_12
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 678
+        width: 338
+        height: 416
+      alignment: 9
+      pivot: {x: 0.65088755, y: 0.24278846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0302d7ab65734bb43a589d51ae0d72c0
+      internalID: 1899996547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_13
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 678
+        width: 338
+        height: 416
+      alignment: 9
+      pivot: {x: 0.65088755, y: 0.24278846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 519220f7fe151c249816cadf5813298a
+      internalID: -1107230426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_14
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 678
+        width: 276
+        height: 416
+      alignment: 9
+      pivot: {x: 0.7246377, y: 0.14663461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c19fcf87de33b48999ccc0c49103e4
+      internalID: 1809347546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_15
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 678
+        width: 276
+        height: 416
+      alignment: 9
+      pivot: {x: 0.7246377, y: 0.14663461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 030255f99eeb22143a147146ecb7f60f
+      internalID: 1161588576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_16
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 678
+        width: 276
+        height: 416
+      alignment: 9
+      pivot: {x: 0.7246377, y: 0.14663461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58785f09534afc14b9a61d9ef01668cc
+      internalID: 507831292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 362
+        width: 520
+        height: 312
+      alignment: 9
+      pivot: {x: 0.44230768, y: 0.2628205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8baa85379a65394bbe360b6d96bf8d8
+      internalID: 98180415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_18
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 362
+        width: 578
+        height: 312
+      alignment: 9
+      pivot: {x: 0.3979239, y: 0.2628205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4ad29080d84d514c8640c4834308164
+      internalID: 85911100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_19
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 362
+        width: 604
+        height: 312
+      alignment: 9
+      pivot: {x: 0.3807947, y: 0.2628205}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7ca2abde00b8464498ddd78e0ce6d0f
+      internalID: -1587917534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 42
+        width: 604
+        height: 316
+      alignment: 9
+      pivot: {x: 0.3807947, y: 0.2721519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccc9126537f42bf4ca1172177da192a9
+      internalID: 1422687828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_21
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 42
+        width: 608
+        height: 316
+      alignment: 9
+      pivot: {x: 0.37828946, y: 0.2721519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6540699196ed484080577530c636948
+      internalID: 651616991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heavenwing_22
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 42
+        width: 620
+        height: 316
+      alignment: 9
+      pivot: {x: 0.37096775, y: 0.2721519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 627208c766866aa4f84cdef7b47e9a01
+      internalID: -1085880848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 11e4cb3cccb56b048a22338c763c00f7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Heavenwing_0: 1155945747
+      Heavenwing_1: -1674430664
+      Heavenwing_10: -1713121633
+      Heavenwing_11: 34795872
+      Heavenwing_12: 1899996547
+      Heavenwing_13: -1107230426
+      Heavenwing_14: 1809347546
+      Heavenwing_15: 1161588576
+      Heavenwing_16: 507831292
+      Heavenwing_17: 98180415
+      Heavenwing_18: 85911100
+      Heavenwing_19: -1587917534
+      Heavenwing_2: 2010782236
+      Heavenwing_20: 1422687828
+      Heavenwing_21: 651616991
+      Heavenwing_22: -1085880848
+      Heavenwing_3: -1811980037
+      Heavenwing_4: 1376687071
+      Heavenwing_5: -1602937408
+      Heavenwing_6: 1643661622
+      Heavenwing_7: 561661309
+      Heavenwing_8: -1597326224
+      Heavenwing_9: -467952395
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

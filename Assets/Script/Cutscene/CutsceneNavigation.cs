@@ -188,6 +188,12 @@ public static class CutsceneNavigation
         return true;
     }
 
+    public static bool IsCharacter(Collider collider) =>
+        collider.GetComponentInParent<PlayerWalk>() != null ||
+        collider.GetComponentInParent<PersistentPlayerRig>() != null ||
+        collider.GetComponentInParent<StoryNPCActor>() != null ||
+        collider.GetComponentInParent<TownNPC>() != null;
+
     private static bool Blocked(Transform actor, Vector3 from, Vector3 to, CutsceneNavigationSettings settings)
     {
         Vector3 delta = to - from; delta.y = 0f;
@@ -201,6 +207,8 @@ public static class CutsceneNavigation
         {
             if (hit.collider.transform == actor || hit.collider.transform.IsChildOf(actor)) continue;
             if (hit.normal.y > 0.55f) continue;
+            // MC, pendamping, dan NPC bukan bangunan: cukup dilewati, jangan gagalkan cutscene.
+            if (IsCharacter(hit.collider)) continue;
             return true;
         }
         return false;

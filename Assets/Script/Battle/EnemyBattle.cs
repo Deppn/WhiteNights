@@ -15,7 +15,10 @@ public enum EnemyRole
     ShadowWarden = 3,
     Monarch = 4,
     Snowolf = 5,
-    DreamDragon = 6
+    DreamDragon = 6,
+    Cateracta = 7,
+    Heavenwing = 8,
+    Tyrannodrake = 9
 }
 
 public class EnemyBattle : MonoBehaviour
@@ -33,6 +36,18 @@ public class EnemyBattle : MonoBehaviour
     public int baseAtk = 15;
     public int baseDef = 5;
 
+    [Tooltip("SPD: makin tinggi makin awal giliran di tiap ronde (mode urutan Speed).")]
+    [Min(1)]
+    public int speed = 10;
+
+    [Tooltip(
+        "Nilai EXP musuh ini untuk pool encounter (Tabel 3.16), dibagi ke " +
+        "party dengan Glow Share saat menang. -1 = otomatis dari nama " +
+        "musuh proposal (Shadow Warden 90, Monarch 180, Snowolf 120, " +
+        "Dream Dragon 900, Cateracta 60, Heavenwing 135, Tyrannodrake 210)."
+    )]
+    public int expValue = -1;
+
     private int defDebuffAmount;
     private int defDebuffTurnsRemaining;
 
@@ -47,9 +62,41 @@ public class EnemyBattle : MonoBehaviour
     public List<SkillData> moves = new List<SkillData>();
 
     private Animator animator;
+    private Coroutine actionRoutine;
+
+    // Posisi di pola jurus dan apakah jurus wind-up sudah disiapkan.
+    private int patternIndex;
+    private bool charged;
+
+    // Quench: aksi berikutnya batal. Analyze: dua intent berikutnya terlihat.
+    private bool cancelNext;
+    private bool intentsRevealed;
+
+    public bool IntentsRevealed => intentsRevealed;
+
+    // Fase bos (Dream Dragon): 1 normal, 2 Enrage (HP <= 50%), 3 (HP <= 35%).
+    // Fase hanya naik; pergantiannya memakai satu giliran bos.
+    public const float EnragePercent = 50f;
+    public const float FinalPhasePercent = 35f;
+    private bool shelvesFallen;
+
+    public int Phase { get; private set; } = 1;
+
+    public bool HasPhases => PatternRole == EnemyRole.DreamDragon;
+
+    private int TargetPhase =>
+        !HasPhases ? Phase
+        : HpPercent <= FinalPhasePercent ? 3
+        : HpPercent <= EnragePercent ? Mathf.Max(Phase, 2)
+        : Phase;
+
+    private bool PhaseShiftPending => HasPhases && !isDead && TargetPhase > Phase;
 
     public int CurrentHP => currentHP;
     public bool IsDead => isDead;
+
+    // True selama animasi serangan masih berjalan (sampai clip habis).
+    public bool IsActing => actionRoutine != null;
 
     public float HpPercent =>
         maxHP > 0 ? (float)currentHP / maxHP * 100f : 0f;
@@ -60,12 +107,19 @@ public class EnemyBattle : MonoBehaviour
     void Start()
     {
         currentHP = maxHP;
-        animator = GetComponent<Animator>();
+        // Animator boleh di child (sprite yang digeser supaya menapak lantai).
+        animator = GetComponentInChildren<Animator>();
 
-        if (moves == null || moves.Count == 0)
-        {
-            moves = GetMovesForRole(role);
-        }
+        moves = HasPhases ? SkillDatabase.GetDreamDragonPhaseMoves(1) : BuildPattern(moves, PatternRole);
+        Phase = 1;
+        shelvesFallen = false;
+        patternIndex = 0;
+        charged = false;
+        cancelNext = false;
+        intentsRevealed = false;
+
+        BattleImpactRelay.Ensure(animator);
+        BattleHitReaction.For(this);
     }
 
     private static List<SkillData> GetMovesForRole(EnemyRole enemyRole)
@@ -86,8 +140,235 @@ public class EnemyBattle : MonoBehaviour
             case EnemyRole.DreamDragon:
                 return SkillDatabase.GetDreamDragonMoves();
 
+            case EnemyRole.Cateracta:
+                return SkillDatabase.GetCateractaMoves();
+
+            case EnemyRole.Heavenwing:
+                return SkillDatabase.GetHeavenwingMoves();
+
+            case EnemyRole.Tyrannodrake:
+                return SkillDatabase.GetTyrannodrakeMoves();
+
             default:
                 return new List<SkillData>();
+        }
+    }
+
+    // Role untuk pola jurus: field Role, atau nama musuh kalau Role = Custom.
+    public EnemyRole PatternRole => role != EnemyRole.Custom ? role : RoleFromName(characterName);
+
+    // Nama musuh proposal, plus monster Octopath di game yang disetarakan
+    // dengan musuh proposal yang perannya paling mirip.
+    public static EnemyRole RoleFromName(string enemyName)
+    {
+        switch (enemyName?.Trim())
+        {
+            case "Shadow Warden":
+            case "Lajackal of the Sorrowful Moon":
+            case "Forest Moth":
+                return EnemyRole.ShadowWarden;
+
+            case "Monarch":
+            case "Grotesque Monster":
+                return EnemyRole.Monarch;
+
+            case "Snowolf":
+            case "Emerald Direwolf":
+                return EnemyRole.Snowolf;
+
+            case "Dream Dragon": return EnemyRole.DreamDragon;
+            case "Cateracta": return EnemyRole.Cateracta;
+            case "Heavenwing": return EnemyRole.Heavenwing;
+            case "Tyrannodrake": return EnemyRole.Tyrannodrake;
+            default: return EnemyRole.Custom;
+        }
+    }
+
+    // Pola jurus Tabel 3.15.
+    // - List Moves kosong: pola penuh menurut Role/nama.
+    // - Satu jurus (serangan dasar monster Octopath): jurus itu menjadi
+    //   serangan dasar (animasi dan VFX miliknya), sisanya dari pola.
+    // - Dua jurus atau lebih: susunan manual di Inspector dipakai apa adanya.
+    private static List<SkillData> BuildPattern(List<SkillData> own, EnemyRole patternRole)
+    {
+        if (own != null && own.Count >= 2)
+        {
+            return own;
+        }
+
+        List<SkillData> pattern = GetMovesForRole(patternRole);
+
+        if (own == null || own.Count == 0 || own[0] == null)
+        {
+            return pattern;
+        }
+
+        var built = new List<SkillData> { own[0] };
+        for (int i = 1; i < pattern.Count; i++)
+        {
+            built.Add(pattern[i]);
+        }
+
+        return built;
+    }
+
+    // -------------------
+    // Intent
+    // -------------------
+
+    // Aksi ke-n berikutnya tanpa mengubah keadaan (0 = yang tampil sebagai intent).
+    public EnemyAction NextAction(int ahead = 0)
+    {
+        List<SkillData> list = moves;
+        int index = patternIndex;
+        bool isCharged = charged;
+        int first = 0;
+
+        // Pergantian fase bos selalu jadi aksi berikutnya, lalu pola fase baru.
+        if (PhaseShiftPending)
+        {
+            if (ahead == 0)
+            {
+                return EnemyAction.PhaseShift(TargetPhase, !shelvesFallen);
+            }
+
+            list = SkillDatabase.GetDreamDragonPhaseMoves(TargetPhase);
+            index = 0;
+            isCharged = false;
+            first = 1;
+        }
+
+        if (list == null || list.Count == 0)
+        {
+            return default;
+        }
+
+        for (int step = first; ; step++)
+        {
+            SkillData move = list[index % list.Count];
+            bool charge = move != null && move.windUp && !isCharged;
+
+            if (step >= ahead)
+            {
+                return new EnemyAction(move, charge, step == first && cancelNext);
+            }
+
+            if (charge)
+            {
+                isCharged = true;
+            }
+            else
+            {
+                isCharged = false;
+                index++;
+            }
+        }
+    }
+
+    // Dipanggil BattleManager di awal giliran musuh: aksi intent dipakai
+    // dan pola maju satu langkah.
+    public EnemyAction TakeNextAction()
+    {
+        EnemyAction action = NextAction();
+
+        // Bos berganti fase: pola baru dari awal. Quench tetap berlaku untuk
+        // aksi sesudahnya.
+        if (action.IsPhaseShift)
+        {
+            Phase = action.phase;
+            shelvesFallen |= action.fallingShelves;
+            moves = SkillDatabase.GetDreamDragonPhaseMoves(Phase);
+            patternIndex = 0;
+            charged = false;
+            return action;
+        }
+
+        // Aksi bersiap yang batal harus diulang; serangan yang batal hilang.
+        if (action.cancelled)
+        {
+            cancelNext = false;
+
+            if (!action.charge)
+            {
+                charged = false;
+                patternIndex++;
+            }
+
+            return action;
+        }
+
+        if (action.charge)
+        {
+            charged = true;
+        }
+        else
+        {
+            charged = false;
+            patternIndex++;
+        }
+
+        return action;
+    }
+
+    public void CancelNextAction()
+    {
+        if (isDead)
+        {
+            return;
+        }
+
+        cancelNext = true;
+        BattleHitReaction.For(this).Label("Next action cancelled", EnemyAction.ColorOf(IntentKind.Cancelled));
+    }
+
+    public void RevealIntents() => intentsRevealed = true;
+
+    // Raungan pergantian fase (Enrage/Frenzy): kilat, getar, kamera spesial.
+    public void ShiftPhase(EnemyAction action)
+    {
+        BattleCamera.Action(this, true);
+        BattleHitReaction reaction = BattleHitReaction.For(this);
+        reaction.Flash(0.7f, 0.45f);
+        reaction.Shake(0.22f, 0.5f);
+        reaction.Label(action.Label + "!", EnemyAction.ColorOf(IntentKind.PhaseShift));
+    }
+
+    // Aksi bersiap sebelum jurus wind-up: tidak menyerang, hanya memberi
+    // tanda supaya pemain sempat Defend atau memakai Guard Order.
+    public void Charge(SkillData move)
+    {
+        BattleCamera.Action(this, false);
+        BattleHitReaction reaction = BattleHitReaction.For(this);
+        reaction.Flash(0.45f, 0.3f);
+        reaction.Label("Charging " + (move != null ? move.skillName : string.Empty), EnemyAction.ColorOf(IntentKind.Charging));
+    }
+
+    public int ExpValue => expValue >= 0 ? expValue : DefaultExp(characterName, role);
+
+    // Tabel 3.16 menurut nama (lihat RoleFromName); kalau nama tidak dikenal,
+    // menurut Role (alias lama ShadowGuardian/ThreeFacedShadow tidak dipakai).
+    public static int DefaultExp(string enemyName, EnemyRole enemyRole)
+    {
+        if (enemyName?.Trim() == "Elite Monarch")
+        {
+            return 0;
+        }
+
+        EnemyRole byName = RoleFromName(enemyName);
+        return ExpForRole(byName != EnemyRole.Custom ? byName : enemyRole);
+    }
+
+    private static int ExpForRole(EnemyRole enemyRole)
+    {
+        switch (enemyRole)
+        {
+            case EnemyRole.Monarch: return 180;
+            case EnemyRole.Snowolf: return 120;
+            case EnemyRole.DreamDragon: return 900;
+            case EnemyRole.Cateracta: return 60;
+            case EnemyRole.Heavenwing: return 135;
+            case EnemyRole.Tyrannodrake: return 210;
+            default: return 90;
         }
     }
 
@@ -141,21 +422,12 @@ public class EnemyBattle : MonoBehaviour
         }
     }
 
-    // Pilih 1 jurus secara acak dari daftar Moves. Kembalikan null
-    // kalau daftar kosong (BattleManager lalu jatuh ke Attack() biasa).
-    public SkillData ChooseMove()
-    {
-        if (moves == null || moves.Count == 0)
-        {
-            return null;
-        }
-
-        return moves[Random.Range(0, moves.Count)];
-    }
-
+    // damageTaken: pengali damage dari QTE bertahan (0,5 kalau berhasil),
+    // berlaku untuk seluruh hit dan sasaran serangan ini.
     public void UseMove(
         SkillData move,
-        List<PlayerBattle> partyTargets
+        List<PlayerBattle> partyTargets,
+        float damageTaken = 1f
     )
     {
         if (move == null)
@@ -164,42 +436,84 @@ public class EnemyBattle : MonoBehaviour
             return;
         }
 
-        if (animator != null)
-        {
-            animator.SetTrigger("Attack");
-        }
-
+        // Sasaran dikunci di awal; damage masuk di frame benturan clip.
         List<PlayerBattle> targets = ResolvePartyTargets(
             move,
             partyTargets
         );
 
-        for (int t = 0; t < targets.Count; t++)
+        BattleVfxEntry vfx = BattleVfx.EntryFor(move, true);
+        bool special = vfx != null && vfx.special;
+        var vfxTargets = new List<Component>(targets);
+
+        StartAction(Mathf.Max(1, move.hitCount), hit =>
         {
-            PlayerBattle target = targets[t];
+            BattleVfx.PlayHits(move, vfxTargets, true, hit);
 
-            if (target == null || target.IsDead)
+            for (int t = 0; t < targets.Count; t++)
             {
-                continue;
-            }
+                PlayerBattle target = targets[t];
 
-            for (int hit = 0; hit < Mathf.Max(1, move.hitCount); hit++)
-            {
-                if (Random.Range(0, 100) >= move.accuracy)
+                if (target == null || target.IsDead)
                 {
                     continue;
                 }
 
-                int damage = CalculateDamage(move, target.CurrentDef);
-                target.TakeDamage(damage);
+                if (Random.Range(0, 100) >= move.accuracy)
+                {
+                    BattleHitReaction.For(target).Miss();
+                    continue;
+                }
+
+                target.NotifyAttackedBy(this);
+                target.TakeDamage(CalculateDamage(move, target.CurrentDef), damageTaken);
             }
-        }
+        }, () =>
+        {
+            BattleCamera.Action(this, special);
+            BattleVfx.PlayCast(move, this, true);
+        });
     }
 
+    // Serangan dengan damage tetap (musuh tanpa daftar Moves).
+    public void AttackTarget(PlayerBattle target, int damage)
+    {
+        StartAction(1, hit =>
+        {
+            if (target == null || target.IsDead) return;
+            BattleVfx.PlayHits(null, new List<Component> { target }, true, hit);
+            target.TakeDamage(damage);
+        }, () => BattleCamera.Action(this, false));
+    }
+
+    private void StartAction(int hits, System.Action<int> onHit, System.Action onStart = null)
+    {
+        if (actionRoutine != null)
+        {
+            StopCoroutine(actionRoutine);
+        }
+
+        actionRoutine = StartCoroutine(ActionRoutine(hits, onHit, onStart));
+    }
+
+    private IEnumerator ActionRoutine(int hits, System.Action<int> onHit, System.Action onStart)
+    {
+        BattleImpactRelay.Ensure(animator);
+        onStart?.Invoke();
+
+        yield return BattleTiming.PlayTimed(animator, "Attack", hits, onHit, 4f);
+
+        BattleCamera.Home();
+        actionRoutine = null;
+    }
+
+    // Debuff DEF tidak saling menimpa: yang lebih kuat dan lebih lama yang
+    // dipakai (mis. Fenn's Spare Glasses -20% tidak melemahkan Break Guard -40%).
     public void ApplyDefDebuff(float percent, int turns)
     {
-        defDebuffAmount = Mathf.RoundToInt(baseDef * percent / 100f);
-        defDebuffTurnsRemaining = turns;
+        defDebuffAmount = Mathf.Max(defDebuffTurnsRemaining > 0 ? defDebuffAmount : 0, Mathf.RoundToInt(baseDef * percent / 100f));
+        defDebuffTurnsRemaining = Mathf.Max(defDebuffTurnsRemaining, turns);
+        BattleHitReaction.For(this).Label("DEF -" + Mathf.RoundToInt(percent) + "%", new Color(0.75f, 0.6f, 1f));
     }
 
     public void TickStatusTurn()
@@ -224,6 +538,7 @@ public class EnemyBattle : MonoBehaviour
 
         currentHP -= damage;
 
+        BattleHitReaction.For(this).Hit(damage, damage >= maxHP * 0.2f);
         Debug.Log($"{characterName} HP: {currentHP}");
 
         if (currentHP <= 0)

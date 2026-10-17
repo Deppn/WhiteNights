@@ -1,0 +1,530 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &-2291920647959160874
+Sprite:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: medieval_panel
+  m_Rect:
+    serializedVersion: 2
+    x: 0
+    y: 9
+    width: 134
+    height: 26
+  m_Offset: {x: 0, y: 0}
+  m_Border: {x: 7, y: 5, z: 7, w: 5}
+  m_PixelsToUnits: 100
+  m_Pivot: {x: 0.5, y: 0.5}
+  m_Extrude: 0
+  m_IsPolygon: 0
+  m_PackingTag: 
+  m_RenderDataKey:
+    393498a9155486e48b0b2d4d2e2ddd12: -2291920647959160874
+  m_AtlasTags: []
+  m_SpriteAtlas: {fileID: 0}
+  m_RD:
+    serializedVersion: 3
+    texture: {fileID: 2800000, guid: beb6545d1fec6054b9bcb6183c7c6cec, type: 3}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 6
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 4
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 000001000200020001000300
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 4
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 80
+      _typelessdata: 1f852bbfb81e053e000000001f852b3fb81e053e000000001f852bbfb81e05be000000001f852b3fb81e05be000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 0
+      y: 9
+      width: 134
+      height: 26
+    textureRectOffset: {x: 0, y: 0}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 0
+    uvTransform: {x: 100, y: 67, z: 100, w: 22}
+    downscaleMultiplier: 1
+  m_AtlasRD:
+    serializedVersion: 3
+    texture: {fileID: 2800000, guid: beb6545d1fec6054b9bcb6183c7c6cec, type: 3}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 6
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 4
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 000001000200020001000300
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 4
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 80
+      _typelessdata: 1f852bbfb81e053e000000001f852b3fb81e053e000000001f852bbfb81e05be000000001f852b3fb81e05be000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 0
+      y: 9
+      width: 134
+      height: 26
+    textureRectOffset: {x: 0, y: 0}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 0
+    uvTransform: {x: 100, y: 67, z: 100, w: 22}
+    downscaleMultiplier: 1
+  m_PhysicsShape: []
+  m_Bones: []
+  m_ScriptableObjects: []
+  m_SpriteID: 
+--- !u!213 &-1365498833501433068
+Sprite:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: medieval_fill
+  m_Rect:
+    serializedVersion: 2
+    x: 1
+    y: 1
+    width: 1
+    height: 1
+  m_Offset: {x: 0, y: 0}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 100
+  m_Pivot: {x: 0.5, y: 0.5}
+  m_Extrude: 0
+  m_IsPolygon: 0
+  m_PackingTag: 
+  m_RenderDataKey:
+    393498a9155486e48b0b2d4d2e2ddd12: -1365498833501433068
+  m_AtlasTags: []
+  m_SpriteAtlas: {fileID: 0}
+  m_RD:
+    serializedVersion: 3
+    texture: {fileID: 2800000, guid: 0ff1511220dd2b84e8925a5e4aeba0ff, type: 3}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 6
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 4
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 000001000200020001000300
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 4
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 80
+      _typelessdata: 0ad7a3bb0ad7a33b000000000ad7a33b0ad7a33b000000000ad7a3bb0ad7a3bb000000000ad7a33b0ad7a3bb000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 1
+      y: 1
+      width: 1
+      height: 1
+    textureRectOffset: {x: 0, y: 0}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 0
+    uvTransform: {x: 100, y: 1.5, z: 100, w: 1.5}
+    downscaleMultiplier: 1
+  m_AtlasRD:
+    serializedVersion: 3
+    texture: {fileID: 2800000, guid: 0ff1511220dd2b84e8925a5e4aeba0ff, type: 3}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 6
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 4
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 000001000200020001000300
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 4
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 80
+      _typelessdata: 0ad7a3bb0ad7a33b000000000ad7a33b0ad7a33b000000000ad7a3bb0ad7a3bb000000000ad7a33b0ad7a3bb000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 1
+      y: 1
+      width: 1
+      height: 1
+    textureRectOffset: {x: 0, y: 0}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 0
+    uvTransform: {x: 100, y: 1.5, z: 100, w: 1.5}
+    downscaleMultiplier: 1
+  m_PhysicsShape: []
+  m_Bones: []
+  m_ScriptableObjects: []
+  m_SpriteID: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29161937b57618d43b66b56f240501bd, type: 3}
+  m_Name: MedievalUITheme
+  m_EditorClassIdentifier: Assembly-CSharp::MedievalUITheme
+  sprites:
+  - key: ui_panel
+    sprite: {fileID: 21300000, guid: 27a39b1a6de5c95439cafcfc7ff93d6d, type: 3}
+  - key: ui_slot
+    sprite: {fileID: 21300000, guid: ac8b8ba02d6067c4d856a5cc160b742c, type: 3}
+  - key: ui_button
+    sprite: {fileID: 21300000, guid: 7e9486d8f68335e49ab300812fa4475f, type: 3}
+  - key: ui_button_hover
+    sprite: {fileID: 21300000, guid: 5ea7f235e7638e246917f3b047203d5b, type: 3}
+  - key: ui_button_pressed
+    sprite: {fileID: 21300000, guid: b3a171146cf494f4e88bcfb8c96099ad, type: 3}
+  - key: ui_button_disabled
+    sprite: {fileID: 21300000, guid: 5e0914c32e519ba4aa85b51cb348ce1d, type: 3}
+  - key: ui_banner
+    sprite: {fileID: 21300000, guid: 5c72ba89cb0c5ad4aa4e1e8329ca3c16, type: 3}
+  - key: ui_banner_red
+    sprite: {fileID: 21300000, guid: dffb9b21e5dabc74bb67a27ab57cc344, type: 3}
+  - key: ui_chip_fill
+    sprite: {fileID: 21300000, guid: 34a98d83dcf20a141a76f3ed836fd167, type: 3}
+  - key: ui_chip_rim
+    sprite: {fileID: 21300000, guid: c7f2d60824d10f64bb1b3bd0936994b6, type: 3}
+  - key: ui_bar_back
+    sprite: {fileID: 21300000, guid: 41c8f8f573c9ca94faa856959216101c, type: 3}
+  - key: ui_bar_fill
+    sprite: {fileID: 21300000, guid: ba750c9b90dc1f34ebd6bda79fa2103f, type: 3}
+  - key: ui_divider
+    sprite: {fileID: 21300000, guid: 09e5f24c1027e6c4bb55504ed42acd35, type: 3}
+  - key: ui_tooltip
+    sprite: {fileID: 21300000, guid: a0f0e66e1ab84b2469a421120cd1b796, type: 3}
+  - key: parchment
+    sprite: {fileID: 21300000, guid: a0f0e66e1ab84b2469a421120cd1b796, type: 3}
+  - key: standing_frame
+    sprite: {fileID: 21300000, guid: 27a39b1a6de5c95439cafcfc7ff93d6d, type: 3}
+  - key: timer_fill
+    sprite: {fileID: 21300000, guid: ba750c9b90dc1f34ebd6bda79fa2103f, type: 3}
+  - key: health_frame
+    sprite: {fileID: 21300000, guid: cc198a6d840357b4584388a89887fc3d, type: 3}
+  - key: health_fill
+    sprite: {fileID: 21300000, guid: db7e877c09ca71a49a56d8a200539cfb, type: 3}
+  - key: ui_cursor_down
+    sprite: {fileID: 21300000, guid: 2ff820ab655c230408e67a53b2fc1a75, type: 3}
+  - key: ui_cursor
+    sprite: {fileID: 21300000, guid: 2f1b8403018aab44b9494718fcc484ff, type: 3}
+  - key: icon_attack
+    sprite: {fileID: 21300000, guid: 009d7dd05bd304145b184407dd388dba, type: 3}
+  - key: icon_skill
+    sprite: {fileID: 21300000, guid: d32e890a82284b7449f44cd9a9e53979, type: 3}
+  - key: icon_defend
+    sprite: {fileID: 21300000, guid: e71c0c9fea593164a9b488172ef7d331, type: 3}
+  - key: icon_install
+    sprite: {fileID: 21300000, guid: 8c821cb0d3ee64d4ca2a4d5a66f3cd5e, type: 3}
+  - key: icon_brighten
+    sprite: {fileID: 21300000, guid: 9f7c5848387fcbd4eba217d163df9f7d, type: 3}
+  - key: icon_endturn
+    sprite: {fileID: 21300000, guid: c8d73e41186cb2b43aec63e8d513f432, type: 3}
+  - key: icon_mage
+    sprite: {fileID: 21300000, guid: e3868107904a5c24cb172bb16dc728a9, type: 3}
+  - key: icon_back
+    sprite: {fileID: 21300000, guid: 69b89aad80787c3489d7a2ac45950328, type: 3}
+  - key: icon_inventory
+    sprite: {fileID: 21300000, guid: d98cb28a73421164c8a73a2421eb6ebb, type: 3}
+  - key: icon_quest
+    sprite: {fileID: 21300000, guid: ca48525b6b679ed42a829e2d3a0e5fb9, type: 3}
+  - key: icon_play
+    sprite: {fileID: 21300000, guid: c26f344b4f3303a4f97d6e000129dd42, type: 3}
+  - key: icon_home
+    sprite: {fileID: 21300000, guid: 238c4c8ea17afe14d9da56cd7ba4626b, type: 3}
+  - key: icon_coin
+    sprite: {fileID: 21300000, guid: 45ead08d2c2b7e942818e110451cc377, type: 3}
+  - key: icon_up
+    sprite: {fileID: 21300000, guid: f6361e9e6e34f0c4eaddf84e86f3ef21, type: 3}
+  - key: icon_down
+    sprite: {fileID: 21300000, guid: 2ff820ab655c230408e67a53b2fc1a75, type: 3}
+  - key: icon_left
+    sprite: {fileID: 21300000, guid: 55ce008d9db811f4fb30f68f8801c4df, type: 3}
+  - key: medieval_panel
+    sprite: {fileID: 21300000, guid: 27a39b1a6de5c95439cafcfc7ff93d6d, type: 3}
+  - key: small_gauge
+    sprite: {fileID: 21300000, guid: 7e9486d8f68335e49ab300812fa4475f, type: 3}
+  - key: medieval_fill
+    sprite: {fileID: 21300000, guid: ba750c9b90dc1f34ebd6bda79fa2103f, type: 3}
+  - key: checkbox
+    sprite: {fileID: 21300000, guid: c7f2d60824d10f64bb1b3bd0936994b6, type: 3}
+  - key: normal_name_header
+    sprite: {fileID: 21300000, guid: a0f0e66e1ab84b2469a421120cd1b796, type: 3}
+  - key: timer_bar
+    sprite: {fileID: 21300000, guid: ba750c9b90dc1f34ebd6bda79fa2103f, type: 3}
+  - key: sword_icon
+    sprite: {fileID: 21300000, guid: 009d7dd05bd304145b184407dd388dba, type: 3}
+  - key: gem_icon
+    sprite: {fileID: 21300000, guid: d32e890a82284b7449f44cd9a9e53979, type: 3}
+  - key: zone_icon_shield
+    sprite: {fileID: 21300000, guid: e71c0c9fea593164a9b488172ef7d331, type: 3}
+  headingFont: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  bodyFont: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  pixelScale: 3

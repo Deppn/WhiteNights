@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b06fde7fdddda443a3eacbd6a06868c, type: 3}
+  m_Name: N5_K5 Elite
+  m_EditorClassIdentifier: Assembly-CSharp::BattleEncounterData
+  encounterName: N5_K5 Elite
+  enemyPrefabs:
+  - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  - {fileID: 1430014259092184575, guid: dece67cc61599c94197a9328f4b77a5c, type: 3}
+  formation:
+  - {x: 1.0565262, y: 0, z: 0.5067291}
+  - {x: 3.2379932, y: 0, z: 3.4260254}
+  - {x: 1.4965153, y: 0, z: 3.8698273}
+  formationScale: 0.45
+  recommendedLevel: 0
+  rewardCharmId: PostStamp
+  storyStageAfterVictory: 0
+  cutsceneAfterVictory: 

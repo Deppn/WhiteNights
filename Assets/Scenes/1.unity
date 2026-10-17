@@ -683,6 +683,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 11
   doNotPlayAtOrAfterStoryStage: 12
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 1675986723}
   maleFriend: {fileID: 1025625755}
@@ -812,6 +813,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 12
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -3576,6 +3578,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 11
   doNotPlayAtOrAfterStoryStage: 12
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 1675986723}
   maleFriend: {fileID: 1025625755}
@@ -3761,6 +3764,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 0
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 12
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -4738,6 +4742,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 0
   doNotPlayAtOrAfterStoryStage: 1
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 0}
@@ -4895,6 +4900,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 0
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 0
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -9398,6 +9404,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 0
   doNotPlayAtOrAfterStoryStage: -1
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 1675986723}
   maleFriend: {fileID: 1025625755}
@@ -9640,6 +9647,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 0
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 0
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -9967,6 +9975,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 5
   doNotPlayAtOrAfterStoryStage: 6
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 1675986723}
   maleFriend: {fileID: 1025625755}
@@ -10208,6 +10217,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 6
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -10407,6 +10417,7 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 0
   doNotPlayAtOrAfterStoryStage: -1
+  playAfterExpeditionReturn: 0
   requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 0}
@@ -10734,6 +10745,7 @@ MonoBehaviour:
   restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 0
   returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 0
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -29040,6 +29052,11 @@ MonoBehaviour:
   targetSceneName: 2
   targetSpawnId: 1to2
   requireTravelParty: 0
+  requireExpeditionGoal: 0
+  returnHomeOnUse: 0
+  lockedMessage: Selesaikan tujuan di dungeon dulu sebelum pulang.
+  minimumStoryStage: 0
+  storyLockedMessage: Kita harus kembali dulu. Lanjutkan pencarian besok.
   playerTag: Player
   fadeToBlackDuration: 0.5
   fadeFromBlackDuration: 1

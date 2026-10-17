@@ -172,7 +172,7 @@ public class ItemPickupPopup : MonoBehaviour
         popupQueue.Enqueue(
             new PopupEntry
             {
-                title = "ITEM DIPEROLEH",
+                title = "Item Diperoleh",
                 displayName = item.itemName,
                 description = item.description,
                 amountText =
@@ -231,7 +231,7 @@ public class ItemPickupPopup : MonoBehaviour
         popupQueue.Enqueue(
             new PopupEntry
             {
-                title = "PUZZLE SELESAI",
+                title = "Puzzle Selesai",
                 displayName = finalName,
                 description = finalDescription,
                 amountText = finalAmountText,

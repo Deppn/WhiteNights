@@ -19,6 +19,12 @@ public static class BuiltinToUrpMaterialConverter
         ConvertFolders(new[] { DefaultFolder });
     }
 
+    [MenuItem("Tools/Rendering/Convert POLYGON Dungeon to URP")]
+    public static void ConvertPolygonDungeon()
+    {
+        ConvertFolders(new[] { "Assets/PolygonDungeon" });
+    }
+
     [MenuItem("Tools/Rendering/Convert Selected Materials to URP")]
     static void ConvertSelection()
     {

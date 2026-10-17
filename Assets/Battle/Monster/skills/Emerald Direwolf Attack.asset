@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 151d5ac73fc87ff47b69bb8f18bd88f7, type: 3}
+  m_Name: Emerald Direwolf Attack
+  m_EditorClassIdentifier: Assembly-CSharp::SkillData
+  skillId: emeralddirewolf_attack
+  skillName: Emerald Direwolf Attack
+  description: Serangan dasar untuk balance proyek; bukan salinan statistik atau
+    seluruh jurus Octopath.
+  icon: {fileID: 0}
+  targetType: 2
+  effectType: 0
+  animationTrigger: Attack
+  damageMultiplier: 1
+  hitCount: 1
+  accuracy: 100
+  executeHpThresholdPercent: 0
+  executeDamageMultiplier: 1
+  healFlatAmount: 0
+  healMultiplier: 0
+  reviveHpPercent: 30
+  statModifierPercent: 0
+  statModifierDuration: 3
+  qteTemplate: 0
+  qteLength: 4
+  cooldownTurns: 0
+  oncePerBattle: 0
+  requiredStoryStage: 0
+  requiredItemId: 

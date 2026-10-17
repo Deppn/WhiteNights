@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2950774806919123334}
   - component: {fileID: 5527008684402308649}
   - component: {fileID: 5376647076017177331}
+  - component: {fileID: 2756027727152873859}
   m_Layer: 0
   m_Name: Keroco
   m_TagString: Untagged
@@ -132,5 +133,18 @@ MonoBehaviour:
   maxHP: 100
   baseAtk: 15
   baseDef: 5
-  role: 2
+  speed: 11
+  role: 3
   moves: []
+--- !u!114 &2756027727152873859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2560043498901567884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 437ac31963842eb45a29b813c9b0a940, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleImpactRelay

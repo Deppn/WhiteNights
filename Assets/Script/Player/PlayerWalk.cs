@@ -59,6 +59,19 @@ public class PlayerWalk : MonoBehaviour
     Vector3 moveDir;
     Vector3 lastDir = Vector3.down;
 
+    /// <summary>Arah hadap MC di dunia (dari arah gerak terakhir, mengikuti sisi kamera).</summary>
+    public Vector3 FacingWorld
+    {
+        get
+        {
+            var view = new Vector3(lastDir.x, 0f, lastDir.z);
+            if (view.sqrMagnitude < 0.01f) view = Vector3.back;
+            Vector3 world = OctopathCamera.ViewToWorld(view.normalized);
+            world.y = 0f;
+            return world.sqrMagnitude > 0.0001f ? world.normalized : Vector3.back;
+        }
+    }
+
     private void Awake()
     {
         ResolveMovementRoot();
@@ -268,15 +281,21 @@ public class PlayerWalk : MonoBehaviour
 
         if (moveDir.sqrMagnitude > 0.01f)
         {
-            lastDir = moveDir;
+            /*
+             * Animator 4 arah: diagonal persis membuat klip kiri dan bawah
+             * sama berat sehingga sprite berkedip di antara keduanya. Arah
+             * animasi dikunci ke 4 arah dan diagonal mempertahankan sumbu
+             * sebelumnya; gerakannya sendiri tetap diagonal.
+             */
+            lastDir = NPCSpriteFacing.StableCardinal(moveDir, lastDir);
 
-            animator.SetFloat("MoveX", moveDir.x);
-            animator.SetFloat("MoveY", moveDir.z);
+            animator.SetFloat("MoveX", lastDir.x);
+            animator.SetFloat("MoveY", lastDir.z);
 
             speedParam = isRunning ? 1f : 0.5f;
 
-            if (moveDir.x != 0)
-                spriteRenderer.flipX = moveDir.x > 0;
+            if (lastDir.x != 0)
+                spriteRenderer.flipX = lastDir.x > 0;
         }
         else
         {

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b06fde7fdddda443a3eacbd6a06868c, type: 3}
+  m_Name: N3_E1 Elite
+  m_EditorClassIdentifier: Assembly-CSharp::BattleEncounterData
+  encounterName: N3_E1 Elite
+  enemyPrefabs:
+  - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  - {fileID: 7331285474943253666, guid: 547196e1831cfa24f8a2fe229a7d7542, type: 3}
+  formation:
+  - {x: -0.4741745, y: 0, z: 0.5414276}
+  - {x: 2.9704895, y: 0, z: 3.4320679}
+  - {x: 1.415884, y: 0, z: 3.871704}
+  formationScale: 0.6
+  recommendedLevel: 0
+  rewardCharmId: SunsetPoem
+  storyStageAfterVictory: 0
+  cutsceneAfterVictory: 

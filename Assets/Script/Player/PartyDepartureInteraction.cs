@@ -13,19 +13,26 @@ public sealed class PartyDepartureInteraction : MonoBehaviour
     public GameObject confirmationPanel;
     [Tooltip("Opsional: cutscene ajakan yang harus selesai sebelum berangkat.")]
     public StoryCutsceneDirector requiredCutscene;
+    [Header("Tujuan Setelah Konfirmasi")]
+    [Tooltip("Scene yang langsung dimuat setelah Confirm. Kosongkan bila On Confirmed sudah memanggil ScenePortal/cutscene sendiri, supaya tidak pindah dua kali.")]
+    public string destinationScene = "Forest";
+    [Tooltip("Spawn ID (SceneSpawnPoint) di scene tujuan.")]
+    public string destinationSpawnId = "Forest_FromVillage";
     public UnityEvent onConfirmed = new UnityEvent();
     private PlayerWalk walker;
-    private bool restoreWalk, promptShown;
+    private bool restoreWalk, promptShown, satchelOpen;
     private int openedFrame;
     private void Awake() { if (confirmationPanel != null) confirmationPanel.SetActive(false); }
     private void Update()
     {
         if (Active == this)
         {
-            if (Time.frameCount > openedFrame && CancelPressed()) Cancel();
+            if (!satchelOpen && Time.frameCount > openedFrame && CancelPressed()) Cancel();
             return;
         }
         if (Active != null || StoryCutsceneDirector.IsAnyCutscenePlaying || TownNPC.ActiveConversation != null || NPCDialogueInteractable.ActiveConversation != null) { ClearPrompt(); return; }
+        // One trip per day: after departing or coming home the cart/gate stays closed until tomorrow.
+        if (ExpeditionFlow.Phase != ExpeditionPhase.Town) { ClearPrompt(); return; }
         if (walker == null) walker = FindAnyObjectByType<PlayerWalk>();
         var player = PersistentPlayerRig.Instance != null ? PersistentPlayerRig.Instance.PlayerTransform : walker != null ? walker.transform : null;
         var point = interactionPoint != null ? interactionPoint : transform;
@@ -36,7 +43,7 @@ public sealed class PartyDepartureInteraction : MonoBehaviour
     }
     public void OpenConfirmation()
     {
-        if (Active != null || StoryCutsceneDirector.IsAnyCutscenePlaying || (requiredCutscene != null && !requiredCutscene.IsCompleted)) return;
+        if (Active != null || StoryCutsceneDirector.IsAnyCutscenePlaying || ExpeditionFlow.Phase != ExpeditionPhase.Town || (requiredCutscene != null && !requiredCutscene.IsCompleted)) return;
         if (confirmationPanel == null) { Debug.LogError("[Party] Panel konfirmasi belum terpasang. Gunakan Party Builder.", this); return; }
         if (walker == null) walker = FindAnyObjectByType<PlayerWalk>();
         restoreWalk = walker != null && walker.enabled;
@@ -49,9 +56,32 @@ public sealed class PartyDepartureInteraction : MonoBehaviour
     }
     public void Confirm()
     {
+        if (Active != this || satchelOpen) return;
+
+        // Lanternworks: kalau charm yang dimiliki lebih dari 3, pilih dulu
+        // isi Lantern Satchel untuk malam ini. Kalau <= 3, semuanya dibawa.
+        if (Lanternworks.NeedsSatchelChoice)
+        {
+            satchelOpen = true;
+            if (confirmationPanel != null) confirmationPanel.SetActive(false);
+            LanternSatchelPanel.Open(
+                () => { satchelOpen = false; Depart(); },
+                () => { satchelOpen = false; if (confirmationPanel != null) confirmationPanel.SetActive(true); }
+            );
+            return;
+        }
+
+        Lanternworks.EnsureSatchel();
+        Depart();
+    }
+
+    private void Depart()
+    {
         if (Active != this) return;
         var party = PartyTravelController.EnsureExists();
         if (party == null || !party.ConfirmDeparture()) { Debug.LogError("[Party] Bangun sistem party melalui Tools/Party/Party Builder.", this); return; }
+        ExpeditionFlow.Depart();
+        if (!string.IsNullOrWhiteSpace(destinationScene)) ScenePortal.TravelTo(destinationScene, destinationSpawnId, null, this);
         Close(); onConfirmed?.Invoke();
     }
     public void Cancel() { if (Active == this) Close(); }

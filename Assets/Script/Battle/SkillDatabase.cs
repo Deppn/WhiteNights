@@ -8,9 +8,9 @@ using UnityEngine;
 // Inspector tetap didahulukan kalau kamu ingin satu prefab punya
 // kombinasi skill yang beda.
 //
-// Seluruh angka di bawah mengikuti Tabel 3.3 (skill MC), Tabel 3.4
-// (skill teman perempuan), Tabel 3.5 (skill teman laki-laki), dan
-// Tabel 3.7 (statistik + jurus musuh) pada buku proposal.
+// Angka skill party mengikuti Tabel 3.3-3.5 proposal versi Lanternworks
+// (harga Glow, tanpa cooldown dan tanpa QTE). Jurus musuh mengikuti
+// Tabel 3.15.
 public static class SkillDatabase
 {
     // Item Id relik Coreflame sesuai asset di Assets/Item. JANGAN pakai
@@ -30,6 +30,11 @@ public static class SkillDatabase
     private static List<SkillData> monarchMoves;
     private static List<SkillData> snowolfMoves;
     private static List<SkillData> dreamDragonMoves;
+    private static List<SkillData> cateractaMoves;
+    private static List<SkillData> heavenwingMoves;
+    private static List<SkillData> tyrannodrakeMoves;
+    private static List<SkillData> dreamDragonPhase2Moves;
+    private static List<SkillData> dreamDragonPhase3Moves;
 
     public static List<SkillData> GetMaleFriendSkills()
     {
@@ -103,6 +108,33 @@ public static class SkillDatabase
 
     // Nama lama, dipertahankan supaya prefab/script yang masih memakai
     // EnemyRole lama tetap kompilasi dan tetap dapat jurus yang masuk akal.
+    public static List<SkillData> GetCateractaMoves() =>
+        cateractaMoves ??= BuildCateractaMoves();
+
+    public static List<SkillData> GetHeavenwingMoves() =>
+        heavenwingMoves ??= BuildHeavenwingMoves();
+
+    public static List<SkillData> GetTyrannodrakeMoves() =>
+        tyrannodrakeMoves ??= BuildTyrannodrakeMoves();
+
+    // Pola Dream Dragon per fase (FSM Gambar 3.18). Fase 2 (Enrage, HP <= 50%)
+    // dan fase 3 (HP <= 35%) memakai Inverted Chant (QTE) jauh lebih sering.
+    public static List<SkillData> GetDreamDragonPhaseMoves(int phase)
+    {
+        List<SkillData> moves = GetDreamDragonMoves();
+        SkillData echo = moves[0], chant = moves[1], strikes = moves[2];
+
+        switch (phase)
+        {
+            case 2:
+                return dreamDragonPhase2Moves ??= new List<SkillData> { chant, strikes, chant, echo };
+            case 3:
+                return dreamDragonPhase3Moves ??= new List<SkillData> { strikes, chant };
+            default:
+                return moves;
+        }
+    }
+
     public static List<SkillData> GetShadowGuardianMoves() =>
         GetShadowWardenMoves();
 
@@ -110,190 +142,278 @@ public static class SkillDatabase
         GetDreamDragonMoves();
 
     // -------------------
-    // Teman Laki-laki (Tabel 3.5)
+    // Skill party (Tabel 3.3-3.5 proposal, sistem Glow)
+    // Harga dalam Glow menggantikan cooldown. Patokan: 1 Glow ~ 2,2x ATK ke
+    // satu musuh; beberapa hit 2,4x per Glow; area 1,25x per Glow per musuh.
+    // Skill tidak memakai QTE (QTE hanya untuk bertahan dari serangan musuh).
     // -------------------
+    private static SkillData basicAttack;
+
+    // Attack untuk anggota yang tidak punya skill serangan dasar (Ivo).
+    public static SkillData GetBasicAttack()
+    {
+        if (basicAttack == null)
+        {
+            basicAttack = Create(
+                "Attack", "Attack",
+                "1.0x ATK to one enemy.",
+                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
+                damageMultiplier: 1.0f,
+                animationTrigger: "Attack",
+                glowCost: 0.5f, isBasicAttack: true
+            );
+        }
+
+        return basicAttack;
+    }
+
+    // Quest kota yang membuka skill (Tabel 3.6).
+    public const string QuestWellStreet = "Q_D4_WellStreetLetter";
+    public const string QuestOilForCommittee = "Q_D5_GretaOil";
+    public const string QuestFourYearsLate = "Q_D6_FennLetter";
+
+    // Corin (teman laki-laki), Tabel 3.5. Urutan daftar = urutan di panel skill.
     private static List<SkillData> BuildMaleFriendSkills()
     {
         return new List<SkillData>
         {
-            // 3 skill dasar sejak bergabung di Room 4. Sengaja tanpa QTE
-            // supaya pemain selalu punya aksi yang pasti tiap giliran.
             Create(
                 "Slash", "Slash",
-                "Damage x1,0 ke satu musuh.",
+                "Attack: 1.0x ATK to one enemy.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
                 damageMultiplier: 1.0f,
-                animationTrigger: "Attack"
+                animationTrigger: "Attack",
+                glowCost: 0.5f, isBasicAttack: true
             ),
             Create(
                 "HeavyStrike", "Heavy Strike",
-                "Damage x1,8 ke satu musuh.",
+                "2.2x ATK to one enemy.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.8f
+                damageMultiplier: 2.2f,
+                glowCost: 1f
             ),
             Create(
                 "DoubleEdge", "Double Edge",
-                "Damage x0,6 sebanyak 2x hit ke satu musuh.",
+                "2 hits to one enemy, 2.4x ATK each.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 0.6f, hitCount: 2,
-                animationTrigger: "Attack2"
+                damageMultiplier: 2.4f, hitCount: 2,
+                animationTrigger: "Attack2",
+                glowCost: 2f
             ),
-            // Skill ke-4: terbuka setelah relik ketiga (Coreflame - Death).
+            Create(
+                "NightWatch", "Night Watch",
+                "Draws single-target attacks to Corin until his next turn. Corin takes 20% less damage.",
+                SkillTargetType.Self, SkillEffectType.NightWatch,
+                statModifierPercent: 20f,
+                glowCost: 1f, requiredLevel: 5
+            ),
+            Create(
+                "HoldTheLine", "Hold the Line",
+                "Corin and the lowest-HP ally take 30% less damage until Corin's next turn.",
+                SkillTargetType.Self, SkillEffectType.HoldTheLine,
+                statModifierPercent: 30f,
+                glowCost: 2f, requiredLevel: 9
+            ),
+            Create(
+                "WatchmansCounter", "Watchman's Counter",
+                "If Corin is attacked before his next turn, he strikes back once for 1.5x ATK.",
+                SkillTargetType.Self, SkillEffectType.WatchmansCounter,
+                damageMultiplier: 1.5f,
+                glowCost: 1f, requiredLevel: 14
+            ),
             Create(
                 "BreakGuard", "Break Guard",
-                "Damage x1,1 ke satu musuh, DEF musuh -40% selama 3 giliran.",
+                "2.0x ATK to one enemy and its DEF -40% for 3 rounds.",
                 SkillTargetType.SingleEnemy, SkillEffectType.DebuffDef,
-                damageMultiplier: 1.1f,
+                damageMultiplier: 2.0f,
                 statModifierPercent: 40f, statModifierDuration: 3,
-                qteTemplate: QteTemplate.Sequence, qteLength: 4,
+                glowCost: 2f,
                 requiredItemId: RelicDeath
             ),
-            // Skill ke-5: terbuka setelah relik disatukan (Coreflame - World).
-            // Execute Damage Multiplier dikali di ATAS damage normal, jadi
-            // x2,0 -> x4,0 berarti pengalinya 2, bukan 4.
+            Create(
+                "SweepingStaff", "Sweeping Staff",
+                "3.75x ATK to every enemy.",
+                SkillTargetType.AllEnemies, SkillEffectType.Damage,
+                damageMultiplier: 3.75f,
+                glowCost: 3f, requiredLevel: 18
+            ),
+            Create(
+                "LastPatrol", "Last Patrol",
+                "Corin's HP cannot drop below 1 until his next turn.",
+                SkillTargetType.Self, SkillEffectType.LastPatrol,
+                glowCost: 2f, requiredQuestId: QuestFourYearsLate
+            ),
+            // Execute Damage Multiplier dikali di atas damage normal: 8,8x -> 17,6x.
             Create(
                 "FinishingBlow", "Finishing Blow",
-                "Damage x2,0 ke satu musuh, x4,0 bila HP musuh <= 30%.",
+                "8.8x ATK to one enemy, 17.6x if its HP is at or below 30%.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 2.0f,
+                damageMultiplier: 8.8f,
                 executeHpThresholdPercent: 30f, executeDamageMultiplier: 2f,
-                qteTemplate: QteTemplate.Sequence, qteLength: 5,
+                glowCost: 4f,
                 requiredItemId: RelicWorld
             )
         };
     }
 
-    // -------------------
-    // Teman Perempuan (Tabel 3.4)
-    // -------------------
+    // Wren (teman perempuan), Tabel 3.4.
     private static List<SkillData> BuildFemaleFriendSkills()
     {
         return new List<SkillData>
         {
             Create(
                 "Firebolt", "Firebolt",
-                "Damage x1,0 ke satu musuh.",
+                "Attack: 1.0x ATK to one enemy.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
                 damageMultiplier: 1.0f,
-                animationTrigger: "Attack"
+                animationTrigger: "Attack",
+                glowCost: 0.5f, isBasicAttack: true
             ),
             Create(
                 "FrostLance", "Frost Lance",
-                "Damage x1,8 ke satu musuh.",
+                "2.2x ATK to one enemy.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.8f
+                damageMultiplier: 2.2f,
+                glowCost: 1f
             ),
             Create(
                 "TwinBolt", "Twin Bolt",
-                "Damage x0,6 sebanyak 2x hit ke satu musuh.",
+                "2 hits to one enemy, 2.4x ATK each.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 0.6f, hitCount: 2,
-                animationTrigger: "Attack2"
+                damageMultiplier: 2.4f, hitCount: 2,
+                animationTrigger: "Attack2",
+                glowCost: 2f
+            ),
+            Create(
+                "StokeTheBellows", "Stoke the Bellows",
+                "Wren loses 10% of her max HP; the party gains 1 Glow. Once per turn.",
+                SkillTargetType.Self, SkillEffectType.StokeTheBellows,
+                statModifierPercent: 10f,
+                glowCost: 0f, oncePerTurn: true, requiredLevel: 5
+            ),
+            Create(
+                "Temper", "Temper",
+                "Wren's next damaging skill deals 60% more damage.",
+                SkillTargetType.Self, SkillEffectType.Temper,
+                statModifierPercent: 60f,
+                glowCost: 1f, requiredLevel: 9
+            ),
+            Create(
+                "Quench", "Quench",
+                "1.5x ATK to one enemy and cancels its next action.",
+                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
+                damageMultiplier: 1.5f,
+                glowCost: 3f, requiredLevel: 14, cancelsNextAction: true
             ),
             Create(
                 "ChainLightning", "Chain Lightning",
-                "Damage x0,8 ke seluruh musuh.",
+                "3.75x ATK to every enemy.",
                 SkillTargetType.AllEnemies, SkillEffectType.Damage,
-                damageMultiplier: 0.8f,
-                qteTemplate: QteTemplate.Sequence, qteLength: 4,
+                damageMultiplier: 3.75f,
+                glowCost: 3f,
                 requiredItemId: RelicDeath
             ),
-            // x1,8 -> x3,0 saat HP musuh <= 25%, jadi pengalinya 3,0/1,8.
+            Create(
+                "SparkShower", "Spark Shower",
+                "3 hits to random enemies, 3.0x ATK each.",
+                SkillTargetType.RandomEnemies, SkillEffectType.Damage,
+                damageMultiplier: 3.0f, hitCount: 3,
+                glowCost: 4f, requiredQuestId: QuestWellStreet
+            ),
+            // 6,25x -> 10,4x saat HP musuh <= 25%, jadi pengalinya 1,6667.
             Create(
                 "Meteor", "Meteor",
-                "Damage x1,8 ke seluruh musuh, x3,0 bila HP musuh <= 25%.",
+                "6.25x ATK to every enemy, 10.4x on enemies at or below 25% HP.",
                 SkillTargetType.AllEnemies, SkillEffectType.Damage,
-                damageMultiplier: 1.8f,
+                damageMultiplier: 6.25f,
                 executeHpThresholdPercent: 25f,
                 executeDamageMultiplier: 1.6667f,
-                qteTemplate: QteTemplate.Sequence, qteLength: 5,
+                glowCost: 5f,
                 requiredItemId: RelicWorld
             )
         };
     }
 
-    // -------------------
-    // Karakter Utama / MC (Tabel 3.3)
-    // Peran support penuh: buff, heal, dan satu skill serang pamungkas.
-    // Nilai heal memakai angka tetap (bukan persentase maxHP) karena MC
-    // tidak punya HP sendiri -- lihat PlayerBattle.HasOwnHp.
-    // -------------------
+    // Ivo (karakter utama, Lamplighter), Tabel 3.3. Aksi Lanternworks
+    // (Brighten dan Install) diatur BattleManager, bukan lewat SkillData.
     private static List<SkillData> BuildMcSkills()
     {
         return new List<SkillData>
         {
             Create(
                 "Heal", "Heal",
-                "Heal 40 HP untuk satu anggota party ber-HP terendah. " +
-                "Cooldown 3 giliran.",
+                "Heals the lowest-HP ally for 35% of their max HP.",
                 SkillTargetType.LowestHpAlly, SkillEffectType.Heal,
-                healFlatAmount: 40,
-                cooldownTurns: 3
+                healMultiplier: 0.35f,
+                glowCost: 2f
             ),
             Create(
                 "TacticalOrder", "Tactical Order",
-                "ATK +40% selama 1 giliran untuk satu anggota party. " +
-                "Cooldown 2 giliran.",
+                "One ally gets ATK +50% until the end of their next turn.",
                 SkillTargetType.SingleAlly, SkillEffectType.BuffAtk,
-                statModifierPercent: 40f, statModifierDuration: 1,
-                cooldownTurns: 2
+                statModifierPercent: 50f, statModifierDuration: 2,
+                glowCost: 1f
             ),
             Create(
                 "GuardOrder", "Guard Order",
-                "Damage yang diterima -25% selama 2 giliran untuk " +
-                "seluruh anggota party. Cooldown 3 giliran.",
+                "The whole party takes 25% less damage for 2 rounds.",
                 SkillTargetType.AllAllies, SkillEffectType.DamageReduction,
                 statModifierPercent: 25f, statModifierDuration: 2,
-                cooldownTurns: 3
+                glowCost: 2f
             ),
             Create(
                 "EmergencySupport", "Emergency Support",
-                "Heal 15 HP untuk seluruh anggota party. Cooldown 4 giliran.",
+                "Heals every standing ally for 15% of their max HP.",
                 SkillTargetType.AllAllies, SkillEffectType.Heal,
-                healFlatAmount: 15,
-                cooldownTurns: 4
+                healMultiplier: 0.15f,
+                glowCost: 2f
             ),
-            // Satu-satunya skill MC yang menyerang. Terbuka setelah relik
-            // disatukan menjadi Coreflame - World, hanya sekali per battle.
+            Create(
+                "Analyze", "Analyze",
+                "Shows one enemy's HP, DEF, and its next two intents.",
+                SkillTargetType.SingleEnemy, SkillEffectType.Analyze,
+                glowCost: 0.5f, requiredLevel: 3
+            ),
+            Create(
+                "Rekindle", "Rekindle",
+                "Revives one fallen ally with 30% of their max HP.",
+                SkillTargetType.SingleAlly, SkillEffectType.Revive,
+                reviveHpPercent: 30f,
+                glowCost: 3f, requiredLevel: 9
+            ),
+            Create(
+                "DoubleWick", "Double Wick",
+                "Brightens two unlit frames at once (the ones with the most charms).",
+                SkillTargetType.Self, SkillEffectType.DoubleWick,
+                glowCost: 2f, requiredQuestId: QuestOilForCommittee
+            ),
             Create(
                 "CoreflameResonance", "Coreflame Resonance",
-                "Damage area x1,5 ATK ke seluruh musuh sekaligus " +
-                "memulihkan 30% HP maksimal seluruh party. Hanya dapat " +
-                "dipakai satu kali per pertarungan.",
+                "Paid with full Warmth: 4.0x Ivo's ATK to every enemy, " +
+                "ignoring DEF, and heals the party for 30% of max HP. " +
+                "Once per battle.",
                 SkillTargetType.AllEnemies, SkillEffectType.CoreflameResonance,
-                damageMultiplier: 1.5f,
-                qteTemplate: QteTemplate.Sequence, qteLength: 5,
+                damageMultiplier: 4.0f,
                 oncePerBattle: true,
+                glowCost: 0f, requiresFullWarmth: true,
                 requiredItemId: RelicWorld
             )
         };
     }
 
     // -------------------
-    // Jurus musuh (Tabel 3.7)
+    // Jurus musuh (Tabel 3.15)
     // -------------------
+    // Musuh memakai jurusnya berurutan dari atas ke bawah lalu mengulang,
+    // dan rencana berikutnya tampil sebagai intent. Jurus ber-QTE memicu
+    // QTE bertahan; jurus wind-up didahului satu aksi bersiap.
     private static List<SkillData> BuildShadowWardenMoves()
     {
         return new List<SkillData>
         {
-            Create(
-                "ShadowClaw", "Shadow Claw",
-                "Serangan dasar.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.0f
-            ),
-            Create(
-                "HeavySlam", "Heavy Slam",
-                "Hantaman berat.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.7f
-            ),
-            Create(
-                "TwinSlash", "Twin Slash",
-                "Dua kali tebasan.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 0.55f, hitCount: 2
-            )
+            EnemyMove("ShadowClaw", "Shadow Claw", "Basic claw: 1.0x ATK to one target.", 1.0f),
+            EnemyMove("HeavySlam", "Heavy Slam", "Heavy blow: 1.7x ATK to one target.", 1.7f, qte: QteTemplate.Timing),
+            EnemyMove("TwinSlash", "Twin Slash", "2 hits to one target, 0.55x ATK each.", 0.55f, hits: 2)
         };
     }
 
@@ -301,24 +421,9 @@ public static class SkillDatabase
     {
         return new List<SkillData>
         {
-            Create(
-                "RegalSlash", "Regal Slash",
-                "Serangan dasar.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.0f
-            ),
-            Create(
-                "RoyalSmash", "Royal Smash",
-                "Hantaman terkuatnya.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.8f
-            ),
-            Create(
-                "ShadowDecree", "Shadow Decree",
-                "Dua kali pukulan.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 0.6f, hitCount: 2
-            )
+            EnemyMove("RegalSlash", "Regal Slash", "Basic slash: 1.0x ATK to one target.", 1.0f),
+            EnemyMove("RoyalSmash", "Royal Smash", "Its strongest blow: 1.8x ATK to one target.", 1.8f, qte: QteTemplate.Timing),
+            EnemyMove("ShadowDecree", "Shadow Decree", "2 hits to one target, 0.6x ATK each.", 0.6f, hits: 2)
         };
     }
 
@@ -326,24 +431,10 @@ public static class SkillDatabase
     {
         return new List<SkillData>
         {
-            Create(
-                "FrozenPounce", "Frozen Pounce",
-                "Serangan dasar.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.0f
-            ),
-            Create(
-                "TwinSnowClaw", "Twin Snow Claw",
-                "Dua kali cakaran.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 0.5f, hitCount: 2
-            ),
-            Create(
-                "FreezingHowl", "Freezing Howl",
-                "Lolongan yang menusuk.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.6f
-            )
+            EnemyMove("FrozenPounce", "Frozen Pounce", "Basic pounce: 1.0x ATK to one target.", 1.0f),
+            EnemyMove("TwinSnowClaw", "Twin Snow Claw", "2 hits to one target, 0.5x ATK each.", 0.5f, hits: 2),
+            EnemyMove("FreezingHowl", "Freezing Howl", "Charges for one action, then 1.6x ATK to one target.", 1.6f,
+                qte: QteTemplate.Timing, windUp: true)
         };
     }
 
@@ -351,25 +442,66 @@ public static class SkillDatabase
     {
         return new List<SkillData>
         {
-            Create(
-                "ResonantEcho", "Resonant Echo",
-                "Serangan dasar.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.1f
-            ),
-            Create(
-                "InvertedChant", "Inverted Chant",
-                "Mantra terbalik.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.9f
-            ),
-            Create(
-                "RelentlessStrikes", "Relentless Strikes",
-                "Tiga kali serang beruntun.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 0.5f, hitCount: 3
-            )
+            EnemyMove("ResonantEcho", "Resonant Echo", "1.1x ATK to one target.", 1.1f),
+            EnemyMove("InvertedChant", "Inverted Chant", "1.9x ATK to one target.", 1.9f, qte: QteTemplate.Timing),
+            EnemyMove("RelentlessStrikes", "Relentless Strikes", "3 hits to one target, 0.5x ATK each.", 0.5f, hits: 3)
         };
+    }
+
+    private static List<SkillData> BuildCateractaMoves()
+    {
+        return new List<SkillData>
+        {
+            EnemyMove("FangBite", "Fang Bite", "Basic bite: 1.0x ATK to one target.", 1.0f),
+            EnemyMove("CoilingStrike", "Coiling Strike", "2 hits to one target, 0.5x ATK each.", 0.5f, hits: 2,
+                qte: QteTemplate.Sequence, qteLength: 4)
+        };
+    }
+
+    private static List<SkillData> BuildHeavenwingMoves()
+    {
+        return new List<SkillData>
+        {
+            EnemyMove("WingSlash", "Wing Slash", "Basic slash: 1.0x ATK to one target.", 1.0f),
+            EnemyMove("FeatherSweep", "Feather Sweep", "0.65x ATK to every standing character.", 0.65f,
+                area: true, qte: QteTemplate.Sequence, qteLength: 4)
+        };
+    }
+
+    private static List<SkillData> BuildTyrannodrakeMoves()
+    {
+        return new List<SkillData>
+        {
+            EnemyMove("ClawStrike", "Claw Strike", "Basic claw: 1.0x ATK to one target.", 1.0f),
+            EnemyMove("DrakeCharge", "Drake Charge", "Charges for one action, then 1.8x ATK to one target.", 1.8f,
+                qte: QteTemplate.Timing, windUp: true)
+        };
+    }
+
+    private static SkillData EnemyMove(
+        string id,
+        string name,
+        string description,
+        float multiplier,
+        int hits = 1,
+        bool area = false,
+        QteTemplate qte = QteTemplate.None,
+        int qteLength = 4,
+        bool windUp = false
+    )
+    {
+        SkillData move = Create(
+            id, name, description,
+            area ? SkillTargetType.AllAllies : SkillTargetType.SingleEnemy,
+            SkillEffectType.Damage,
+            damageMultiplier: multiplier,
+            hitCount: hits,
+            qteTemplate: qte,
+            qteLength: qteLength
+        );
+
+        move.windUp = windUp;
+        return move;
     }
 
     private static SkillData Create(
@@ -394,7 +526,14 @@ public static class SkillDatabase
         int cooldownTurns = 0,
         bool oncePerBattle = false,
         int requiredStoryStage = 0,
-        string requiredItemId = null
+        string requiredItemId = null,
+        float glowCost = 1f,
+        bool isBasicAttack = false,
+        bool requiresFullWarmth = false,
+        int requiredLevel = 0,
+        string requiredQuestId = null,
+        bool oncePerTurn = false,
+        bool cancelsNextAction = false
     )
     {
         SkillData skill = ScriptableObject.CreateInstance<SkillData>();
@@ -421,6 +560,13 @@ public static class SkillDatabase
         skill.oncePerBattle = oncePerBattle;
         skill.requiredStoryStage = requiredStoryStage;
         skill.requiredItemId = requiredItemId;
+        skill.glowCost = glowCost;
+        skill.isBasicAttack = isBasicAttack;
+        skill.requiresFullWarmth = requiresFullWarmth;
+        skill.requiredLevel = requiredLevel;
+        skill.requiredQuestId = requiredQuestId;
+        skill.oncePerTurn = oncePerTurn;
+        skill.cancelsNextAction = cancelsNextAction;
 
         return skill;
     }

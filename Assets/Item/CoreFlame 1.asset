@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CoreFlame 1
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: CoreFlame_Wisdom
-  itemName: Wisdom
-  description: 
+  itemName: Brass Lens
+  description: A Lantern Part. Opens the Lens Frame.
   icon: {fileID: 21300000, guid: 9498a62e82826874191bef9fcef9f8e5, type: 3}
   canStack: 0
   isQuestItem: 1

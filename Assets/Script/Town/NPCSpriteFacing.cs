@@ -34,6 +34,25 @@ public static class NPCSpriteFacing
             : new Vector3(0f, 0f, Mathf.Sign(view.z));
     }
 
+    /// <summary>
+    /// Snaps a screen-space direction to one of four. The animators are 4-way blend
+    /// trees: an exact diagonal weighs left and down 50/50 and the sprite flickers
+    /// between both clips, so near-diagonals keep the previous axis instead.
+    /// </summary>
+    public static Vector3 StableCardinal(Vector3 view, Vector3 previous, float bias = 0.2f)
+    {
+        view.y = 0f;
+        if (view.sqrMagnitude < 0.0001f) return previous;
+        float x = Mathf.Abs(view.x), z = Mathf.Abs(view.z);
+        bool horizontal;
+        if (previous.x != 0f) horizontal = x + bias >= z;
+        else if (previous.z != 0f) horizontal = x > z + bias;
+        else horizontal = x > z;
+        return horizontal
+            ? new Vector3(Mathf.Sign(view.x), 0f, 0f)
+            : new Vector3(0f, 0f, Mathf.Sign(view.z));
+    }
+
     public static void ApplyFlip(SpriteRenderer sprite, Vector3 view, bool sideFacesLeft)
     {
         if (sprite == null || view.sqrMagnitude < 0.0001f) return;

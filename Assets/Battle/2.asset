@@ -17,5 +17,10 @@ MonoBehaviour:
   - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
   - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
   - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  formation:
+  - {x: 0.38620377, y: 0, z: 0.5219574}
+  - {x: 3.0394745, y: 0, z: 3.430542}
+  - {x: 0.17979813, y: 0, z: 3.8998566}
+  formationScale: 0.55
   storyStageAfterVictory: 0
   cutsceneAfterVictory: Room4_ThirdSign

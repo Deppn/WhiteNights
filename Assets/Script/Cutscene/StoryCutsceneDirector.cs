@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -31,6 +32,15 @@ public enum StoryCutsceneLookDirection
     Down = 2,
     Left = 3,
     Right = 4
+}
+
+public enum PartyJoinAfterCutscene
+{
+    None = 0,
+    ActorsInCutscene = 1,
+    FemaleFriend = 2,
+    MaleFriend = 3,
+    Both = 4
 }
 
 public enum CutsceneCameraSide
@@ -210,6 +220,9 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
     [SerializeField]
     private int doNotPlayAtOrAfterStoryStage = -1;
 
+    [Tooltip("OFF: cutscene ini tidak dimainkan setelah MC pulang dari ekspedisi (desa mode terbatas sampai tidur).")]
+    [SerializeField] private bool playAfterExpeditionReturn;
+
     [Header("Syarat Cutscene Sebelumnya")]
     [Tooltip("Semua ID ini harus sudah selesai. Bisa berasal dari scene lain. Kosong = tanpa syarat.")]
     public string[] requiredCutsceneIds = new string[0];
@@ -309,6 +322,13 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
     private bool setStoryStageWhenFinished;
     [Tooltip("Akhir perjalanan: kembalikan Wren/Corin ke versi kota setelah cutscene selesai atau di-skip.")]
     [SerializeField] private bool returnPartyToTownWhenFinished;
+    [Tooltip(
+        "Siapa yang mulai ikut MC dari belakang setelah cutscene selesai atau di-skip, tanpa konfirmasi Prepare to leave. " +
+        "Actors In Cutscene = hanya Wren/Corin yang bergerak atau berbicara di cutscene ini. " +
+        "Pendamping berjalan menyusul dari posisi terakhirnya; yang bergabung lebih dulu berdiri paling dekat MC."
+    )]
+    [FormerlySerializedAs("partyFollowsPlayerWhenFinished")]
+    [SerializeField] private PartyJoinAfterCutscene partyJoinWhenFinished = PartyJoinAfterCutscene.None;
 
     [Min(0)]
     [SerializeField]
@@ -389,6 +409,7 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
     private Coroutine cutsceneRoutine;
     private Coroutine delayedPlayRoutine;
     private Vector3 playerLastDirection = Vector3.back;
+    private Vector3 playerViewCardinal;
     private CameraSide cameraSideBeforeCutscene = CameraSide.Front;
 
     public bool IsPlaying { get; private set; }
@@ -698,6 +719,7 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
         }
 
         if (!HasRequiredCutscenes()) { reason = "cutscene prasyarat belum selesai"; return false; }
+        if (!playAfterExpeditionReturn && ExpeditionFlow.IsResting) { reason = "MC sudah pulang dari ekspedisi; tidur dulu untuk hari berikutnya"; return false; }
         int currentStage = StoryProgressManager.CurrentStage;
 
         if (currentStage < playAtOrAfterStoryStage)
@@ -1233,7 +1255,7 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
         playerLastDirection = direction;
         SetPlayerIdleAnimation();
 
-        Vector3 view = OctopathCamera.WorldToView(direction);
+        Vector3 view = playerViewCardinal;
 
         if (
             playerSpriteRenderer != null &&
@@ -1574,7 +1596,7 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
          * Animator memakai arah layar, bukan arah dunia, supaya sprite
          * tetap menghadap dengan benar ketika kamera pindah sisi.
          */
-        Vector3 view = OctopathCamera.WorldToView(direction);
+        Vector3 view = PlayerView(direction);
 
         SetPlayerAnimatorFloat(moveXParameter, view.x);
         SetPlayerAnimatorFloat(moveYParameter, view.z);
@@ -1589,10 +1611,20 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
         }
     }
 
+    // Same 4-way snap as PlayerWalk, so diagonal cutscene walks do not flicker.
+    private Vector3 PlayerView(Vector3 worldDirection)
+    {
+        playerViewCardinal = NPCSpriteFacing.StableCardinal(
+            OctopathCamera.WorldToView(worldDirection),
+            playerViewCardinal
+        );
+
+        return playerViewCardinal;
+    }
+
     private void SetPlayerIdleAnimation()
     {
-        Vector3 view =
-            OctopathCamera.WorldToView(playerLastDirection);
+        Vector3 view = PlayerView(playerLastDirection);
 
         SetPlayerAnimatorFloat(
             moveXParameter,
@@ -1763,12 +1795,56 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
         }
 
         if (returnPartyToTownWhenFinished) PartyTravelController.Instance?.ReturnToTown();
+        else if (partyJoinWhenFinished != PartyJoinAfterCutscene.None) JoinPartyAfterCutscene();
         onCutsceneFinished?.Invoke();
 
         if (GameProgressManager.Instance != null)
         {
             GameProgressManager.Instance.SaveNow();
         }
+    }
+
+    private void JoinPartyAfterCutscene()
+    {
+        var party = PartyTravelController.EnsureExists();
+        if (party == null)
+        {
+            Debug.LogError("[Party] Sistem party tidak ditemukan. Bangun melalui Tools/Party/Party Builder.", this);
+            return;
+        }
+
+        foreach (var slot in CompanionsJoiningAfterCutscene())
+        {
+            party.JoinFromCutscene(slot, GetNPCActor(slot));
+        }
+    }
+
+    private List<StoryCutsceneActorSlot> CompanionsJoiningAfterCutscene()
+    {
+        const StoryCutsceneActorSlot female = StoryCutsceneActorSlot.FemaleFriend;
+        const StoryCutsceneActorSlot male = StoryCutsceneActorSlot.MaleFriend;
+        var result = new List<StoryCutsceneActorSlot>();
+
+        switch (partyJoinWhenFinished)
+        {
+            case PartyJoinAfterCutscene.FemaleFriend: result.Add(female); break;
+            case PartyJoinAfterCutscene.MaleFriend: result.Add(male); break;
+            case PartyJoinAfterCutscene.Both: result.Add(female); result.Add(male); break;
+            case PartyJoinAfterCutscene.ActorsInCutscene:
+                // Urut sesuai kemunculan pertama, supaya yang tampil lebih dulu berdiri paling dekat MC.
+                var femaleActor = GetNPCActor(female);
+                var maleActor = GetNPCActor(male);
+                foreach (var step in steps)
+                {
+                    if (step == null) continue;
+                    var speaker = ResolveSpeakerActor(step);
+                    if (!result.Contains(female) && (step.actor == female || (speaker != null && speaker == femaleActor))) result.Add(female);
+                    if (!result.Contains(male) && (step.actor == male || (speaker != null && speaker == maleActor))) result.Add(male);
+                }
+                break;
+        }
+
+        return result;
     }
 
     private void OnDisable()

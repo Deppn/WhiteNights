@@ -47,6 +47,12 @@ public sealed class TownQuestReward
     [Tooltip("Experience point.")]
     public int exp;
 
+    [Tooltip(
+        "Penerima EXP: Ivo, Wren, Corin, atau All untuk ketiganya " +
+        "(Tabel 3.72). Kosong = Ivo."
+    )]
+    public string expTo;
+
     [Tooltip("ID InventoryItemData yang diberikan. Boleh kosong.")]
     public string itemId;
 

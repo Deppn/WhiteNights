@@ -20,18 +20,20 @@ public class PlayerBattle : MonoBehaviour
 
     [Header("Peran di Pertarungan")]
     [Tooltip(
-        "Centang untuk karakter yang PUNYA status HP dan bisa jadi " +
-        "sasaran musuh (kedua bayangan teman). Kosongkan untuk karakter " +
-        "utama: sesuai proposal, MC tidak punya status HP, tidak menjadi " +
-        "target serangan musuh, dan pertarungan hanya dianggap kalah " +
-        "kalau KEDUA bayangan teman gugur. Kalau Role = MC, field ini " +
-        "otomatis dimatikan saat Start()."
+        "Centang untuk karakter yang punya status HP dan bisa jadi " +
+        "sasaran musuh. Sesuai proposal versi Lanternworks, ketiga " +
+        "karakter (termasuk Ivo/MC) punya HP; kalau Role = MC field ini " +
+        "otomatis dinyalakan saat Start()."
     )]
     public bool hasOwnHp = true;
 
     [Header("Stats")]
     public int baseAtk = 20;
     public int baseDef = 10;
+
+    [Tooltip("SPD: makin tinggi makin awal giliran di tiap ronde (mode urutan Speed).")]
+    [Min(1)]
+    public int speed = 10;
 
     private int defDebuffAmount;
     private int defDebuffTurnsRemaining;
@@ -41,6 +43,30 @@ public class PlayerBattle : MonoBehaviour
 
     private float damageReductionMultiplier = 1f;
     private int damageReductionTurnsRemaining;
+
+    // Defend: damage masuk -30% sampai giliran karakter ini berikutnya.
+    // Digabung (dikali) dengan Guard Order, total pengurangan maks. 60%.
+    public const float DefendMultiplier = 0.7f;
+    public const float MinDamageTaken = 0.4f;
+
+    // QTE bertahan yang berhasil: damage serangan itu -50% (ikut batas 60%).
+    public const float QteGuardMultiplier = 0.5f;
+    private bool isDefending;
+
+    // Efek skill yang berlaku sampai giliran karakter ini berikutnya
+    // (Night Watch, Watchman's Counter, Last Patrol) atau sampai giliran
+    // Corin berikutnya (Hold the Line), plus Temper milik Wren.
+    private bool nightWatch;
+    private float nightWatchMultiplier = 1f;
+    private bool counterReady;
+    private float counterMultiplier = 1.5f;
+    private EnemyBattle counterTarget;
+    private bool lastPatrol;
+    private bool tempered;
+    private float temperMultiplier = 1f;
+    private float guardBonusMultiplier = 1f;
+    private PlayerBattle guardBonusSource;
+    private readonly HashSet<SkillData> usedThisTurn = new HashSet<SkillData>();
 
     [Header("Skill")]
     [Tooltip(
@@ -74,7 +100,11 @@ public class PlayerBattle : MonoBehaviour
     public float moveBackDuration = 0.2f;
 
     private Vector3 homePosition;
-    private Coroutine attackMoveRoutine;
+    private Coroutine actionRoutine;
+
+    // ON setelah HP battle ini diisi (ResetForNewBattle / ApplyProgress),
+    // supaya Start() yang berjalan sesudahnya tidak menimpa HP tersimpan.
+    private bool hpInitialized;
 
     // Cooldown skill (Tabel 3.3 proposal). Dihitung per SKILL, berkurang
     // satu setiap ronde lewat TickStatusTurn().
@@ -87,6 +117,28 @@ public class PlayerBattle : MonoBehaviour
 
     public int CurrentHP => currentHP;
     public bool IsDead => isDead;
+
+    // Level dari PartyProgress (0 = karakter di luar Ivo/Wren/Corin).
+    public int Level { get; private set; }
+    public bool IsDefending => isDefending;
+    public bool IsNightWatching => nightWatch && !isDead;
+    public bool IsTempered => tempered;
+    public bool HasCounterReady => counterReady;
+    public bool HasLastPatrol => lastPatrol;
+
+    public float DamageTakenMultiplier => DamageTakenMultiplierWith(1f);
+
+    // Semua pengurangan dikalikan (Defend, Guard Order, QTE), maks. 60%.
+    public float DamageTakenMultiplierWith(float extra) =>
+        Mathf.Max(
+            MinDamageTaken,
+            (isDefending ? DefendMultiplier : 1f) * damageReductionMultiplier * guardBonusMultiplier *
+            (nightWatch ? nightWatchMultiplier : 1f) * extra
+        );
+
+    // True selama aksi (maju, animasi sampai benturan terakhir, kembali)
+    // masih berjalan. BattleManager menunggu ini sebelum giliran berikutnya.
+    public bool IsActing => actionRoutine != null;
 
     // MC tidak punya status HP, tidak bisa disasar musuh, dan tidak
     // dihitung dalam syarat kalah. Ketiganya diturunkan dari satu flag
@@ -124,17 +176,25 @@ public class PlayerBattle : MonoBehaviour
     {
         homePosition = transform.position;
 
+        // Ivo (MC) sekarang punya HP dan bisa diserang seperti Wren dan Corin.
         if (role == PartyRole.MC)
         {
-            hasOwnHp = false;
+            hasOwnHp = true;
         }
 
-        currentHP = hasOwnHp ? maxHP : 0;
+        if (!hpInitialized)
+        {
+            currentHP = hasOwnHp ? maxHP : 0;
+            hpInitialized = true;
+        }
 
         if (skills == null || skills.Count == 0)
         {
             skills = GetSkillsForRole(role);
         }
+
+        BattleImpactRelay.Ensure(animator);
+        BattleHitReaction.For(this);
     }
 
     // -------------------
@@ -153,7 +213,7 @@ public class PlayerBattle : MonoBehaviour
     // BattleManager untuk menolak aksi yang belum boleh dipakai.
     public bool IsSkillAvailable(SkillData skill)
     {
-        if (skill == null || !skill.IsUnlocked())
+        if (skill == null || !skill.IsUnlockedAt(EffectiveLevel))
         {
             return false;
         }
@@ -163,8 +223,33 @@ public class PlayerBattle : MonoBehaviour
             return false;
         }
 
+        if (skill.oncePerTurn && usedThisTurn.Contains(skill))
+        {
+            return false;
+        }
+
+        // Stoke the Bellows tidak boleh membuat Wren pingsan.
+        if (skill.effectType == SkillEffectType.StokeTheBellows && currentHP <= BellowsHpCost(skill))
+        {
+            return false;
+        }
+
         return GetCooldownRemaining(skill) <= 0;
     }
+
+    // Level untuk syarat skill: dari PartyProgress; karakter di luar
+    // Ivo/Wren/Corin tidak dibatasi level.
+    public int EffectiveLevel
+    {
+        get
+        {
+            if (Level > 0) return Level;
+            return PartyProgress.TryGetMember(role, out PartyMemberId id) ? PartyProgress.Level(id) : PartyProgress.MaxLevel;
+        }
+    }
+
+    private int BellowsHpCost(SkillData skill) =>
+        Mathf.CeilToInt(maxHP * skill.statModifierPercent / 100f);
 
     // Dipanggil BattleManager setelah skill benar-benar dipakai (termasuk
     // kalau QTE-nya gagal -- proposal: giliran itu tetap terbuang).
@@ -180,6 +265,11 @@ public class PlayerBattle : MonoBehaviour
         if (skill.oncePerBattle)
         {
             usedOncePerBattleSkills.Add(skill);
+        }
+
+        if (skill.oncePerTurn)
+        {
+            usedThisTurn.Add(skill);
         }
     }
 
@@ -197,9 +287,34 @@ public class PlayerBattle : MonoBehaviour
         damageReductionTurnsRemaining = 0;
         defDebuffAmount = 0;
         defDebuffTurnsRemaining = 0;
+        isDefending = false;
+        ClearTurnEffects();
+        tempered = false;
+        temperMultiplier = 1f;
+        ClearGuardBonus();
 
         isDead = false;
         currentHP = hasOwnHp ? maxHP : 0;
+        hpInitialized = true;
+    }
+
+    // Statistik level dan HP tersimpan dari PartyProgress, dipanggil
+    // BattleManager di awal battle. HP 0 berarti karakter mulai pingsan.
+    public void ApplyProgress(int level, int maxHp, int atk, int def, int hp)
+    {
+        Level = level;
+        maxHP = Mathf.Max(1, maxHp);
+        baseAtk = atk;
+        baseDef = def;
+
+        if (role == PartyRole.MC)
+        {
+            hasOwnHp = true;
+        }
+
+        currentHP = hasOwnHp ? Mathf.Clamp(hp, 0, maxHP) : 0;
+        isDead = hasOwnHp && currentHP <= 0;
+        hpInitialized = true;
     }
 
     private void TickCooldowns()
@@ -256,7 +371,7 @@ public class PlayerBattle : MonoBehaviour
 
         for (int i = 0; i < skills.Count; i++)
         {
-            if (skills[i] != null && skills[i].IsUnlocked())
+            if (skills[i] != null && skills[i].IsUnlockedAt(EffectiveLevel))
             {
                 unlocked.Add(skills[i]);
             }
@@ -272,38 +387,33 @@ public class PlayerBattle : MonoBehaviour
     // dilewati diam-diam.
     private void SetAnimatorTrigger(string triggerName)
     {
-        if (animator == null || string.IsNullOrWhiteSpace(triggerName))
+        if (BattleTiming.HasTrigger(animator, triggerName))
         {
-            return;
-        }
-
-        for (int i = 0; i < animator.parameterCount; i++)
-        {
-            AnimatorControllerParameter parameter = animator.GetParameter(i);
-
-            if (
-                parameter.type == AnimatorControllerParameterType.Trigger &&
-                parameter.name == triggerName
-            )
-            {
-                animator.SetTrigger(triggerName);
-                return;
-            }
+            animator.SetTrigger(triggerName);
         }
     }
 
+    // Animasi serangan tanpa damage (dipakai script lama).
     public void Attack()
     {
-        SetAnimatorTrigger("Attack");
+        StartAction("Attack", GetAttackTarget(), 1, null, () => BattleCamera.Action(this, false));
+    }
 
-        Transform target = GetAttackTarget();
-
-        if (target == null)
-        {
-            return;
-        }
-
-        PlayApproachAndReturn(target.position);
+    // Serangan dasar dengan damage tetap, masuk tepat di frame benturan.
+    public void AttackTarget(EnemyBattle target, int damage)
+    {
+        StartAction(
+            "Attack",
+            target != null ? target.transform : GetAttackTarget(),
+            1,
+            hit =>
+            {
+                if (target == null || target.IsDead) return;
+                BattleVfx.PlayHits(null, new List<Component> { target }, false, hit);
+                target.TakeDamage(damage);
+            },
+            () => BattleCamera.Action(this, false)
+        );
     }
 
     // Method lama, dipertahankan supaya alur QTE lama (BattleManager.SkillRoutine)
@@ -315,10 +425,89 @@ public class PlayerBattle : MonoBehaviour
 
     public void Defend()
     {
+        isDefending = true;
         SetAnimatorTrigger("Defend");
+        BattleHitReaction.For(this).Label("Defend -30%", new Color(0.6f, 0.85f, 1f));
     }
 
-    public void TakeDamage(int damage)
+    // Dipanggil BattleManager saat giliran karakter ini dimulai: Defend
+    // dari giliran sebelumnya berakhir di sini.
+    public void OnTurnStart()
+    {
+        isDefending = false;
+        ClearTurnEffects();
+
+        // Hold the Line berakhir saat giliran pemakainya (Corin) dimulai lagi.
+        if (BattleManager.instance != null)
+        {
+            foreach (PlayerBattle member in BattleManager.instance.party)
+            {
+                if (member != null && member.guardBonusSource == this)
+                {
+                    member.ClearGuardBonus();
+                }
+            }
+        }
+    }
+
+    private void ClearTurnEffects()
+    {
+        nightWatch = false;
+        counterReady = false;
+        counterTarget = null;
+        lastPatrol = false;
+        usedThisTurn.Clear();
+    }
+
+    private void ClearGuardBonus()
+    {
+        guardBonusMultiplier = 1f;
+        guardBonusSource = null;
+    }
+
+    // Hold the Line: damage masuk dikurangi sampai giliran source berikutnya.
+    public void ApplyGuardBonus(PlayerBattle source, float percent)
+    {
+        guardBonusMultiplier = Mathf.Clamp01(1f - percent / 100f);
+        guardBonusSource = source;
+        BattleHitReaction.For(this).Label("Damage -" + Mathf.RoundToInt(percent) + "%", new Color(0.6f, 0.85f, 1f));
+    }
+
+    // Dipanggil musuh sebelum serangannya mengenai karakter ini; dipakai
+    // Watchman's Counter untuk mengingat siapa yang dibalas.
+    public void NotifyAttackedBy(EnemyBattle attacker)
+    {
+        if (counterReady && !isDead && counterTarget == null)
+        {
+            counterTarget = attacker;
+        }
+    }
+
+    // Musuh yang harus dibalas (sekali), atau null. Dipanggil BattleManager
+    // setelah serangan musuh selesai.
+    public EnemyBattle TakeCounterTarget()
+    {
+        EnemyBattle target = counterTarget;
+        counterTarget = null;
+
+        if (target == null || target.IsDead || isDead)
+        {
+            return null;
+        }
+
+        counterReady = false;
+        return target;
+    }
+
+    public void Counter(EnemyBattle target)
+    {
+        int damage = Mathf.Max(1, Mathf.RoundToInt(baseAtk * atkBuffMultiplier * counterMultiplier) - target.CurrentDef);
+        BattleHitReaction.For(this).Label("Watchman's Counter", new Color(1f, 0.8f, 0.45f));
+        AttackTarget(target, damage);
+    }
+
+    // extraMultiplier: pengurangan dari luar, mis. QTE bertahan (0,5).
+    public void TakeDamage(int damage, float extraMultiplier = 1f)
     {
         // MC tidak punya status HP dan tidak menjadi target serangan
         // musuh. Dijaga di sini juga, bukan cuma di pemilihan target,
@@ -330,12 +519,42 @@ public class PlayerBattle : MonoBehaviour
 
         int finalDamage = Mathf.Max(
             1,
-            Mathf.RoundToInt(damage * damageReductionMultiplier)
+            Mathf.RoundToInt(damage * DamageTakenMultiplierWith(extraMultiplier))
         );
 
-        currentHP -= finalDamage;
+        if (isDefending && BattleManager.instance != null)
+        {
+            BattleManager.instance.Lantern.OnGuardedHit();
+        }
+
+        ApplyHpLoss(finalDamage);
+    }
+
+    // Kehilangan HP tetap tanpa pengurangan damage (Falling Shelves: 10% HP
+    // maksimum per benturan). HP boleh mencapai 0.
+    public void LoseHp(int amount)
+    {
+        if (isDead || !hasOwnHp || amount <= 0)
+        {
+            return;
+        }
+
+        ApplyHpLoss(amount);
+    }
+
+    private void ApplyHpLoss(int amount)
+    {
+        currentHP -= amount;
 
         SetAnimatorTrigger("Hit");
+        BattleHitReaction.For(this).Hit(amount, amount >= maxHP * 0.2f);
+
+        // Last Patrol: HP tidak bisa turun di bawah 1 sampai giliran berikutnya.
+        if (lastPatrol && currentHP <= 0)
+        {
+            currentHP = 1;
+            BattleHitReaction.For(this).Label("Last Patrol", new Color(1f, 0.9f, 0.5f));
+        }
 
         Debug.Log($"{characterName} HP: {currentHP}");
 
@@ -343,7 +562,13 @@ public class PlayerBattle : MonoBehaviour
         {
             currentHP = 0;
             isDead = true;
+            isDefending = false;
             Debug.Log($"{characterName} Dead");
+
+            if (BattleManager.instance != null)
+            {
+                BattleManager.instance.NotifyAllyFell(this);
+            }
         }
     }
 
@@ -354,7 +579,9 @@ public class PlayerBattle : MonoBehaviour
             return;
         }
 
+        int before = currentHP;
         currentHP = Mathf.Min(maxHP, currentHP + amount);
+        BattleHitReaction.For(this).Heal(currentHP - before);
     }
 
     public void Revive(float hpPercent)
@@ -369,18 +596,26 @@ public class PlayerBattle : MonoBehaviour
             1,
             Mathf.RoundToInt(maxHP * hpPercent / 100f)
         );
+        BattleHitReaction.For(this).Label("Rekindled!", new Color(1f, 0.9f, 0.5f));
+
+        if (BattleManager.instance != null)
+        {
+            BattleManager.instance.NotifyAllyRevived(this);
+        }
     }
 
     public void ApplyAtkBuff(float percent, int turns)
     {
         atkBuffMultiplier = 1f + percent / 100f;
         atkBuffTurnsRemaining = turns;
+        BattleHitReaction.For(this).Label("ATK +" + Mathf.RoundToInt(percent) + "%", new Color(1f, 0.7f, 0.4f));
     }
 
     public void ApplyDamageReduction(float percent, int turns)
     {
         damageReductionMultiplier = Mathf.Clamp01(1f - percent / 100f);
         damageReductionTurnsRemaining = turns;
+        BattleHitReaction.For(this).Label("Damage -" + Mathf.RoundToInt(percent) + "%", new Color(0.6f, 0.85f, 1f));
     }
 
     public void ApplyDefDebuff(float percent, int turns)
@@ -437,28 +672,144 @@ public class PlayerBattle : MonoBehaviour
             return;
         }
 
-        SetAnimatorTrigger(
-            string.IsNullOrWhiteSpace(skill.animationTrigger)
-                ? "Skill"
-                : skill.animationTrigger
-        );
-
-        Transform lungeTarget = ResolveLungeTarget(
+        // Sasaran damage dikunci di awal aksi supaya tidak berpindah di
+        // tengah animasi. Efeknya baru masuk di frame benturan clip.
+        List<EnemyBattle> damageTargets = ResolveEnemyTargets(
             skill,
             enemyTargets
         );
 
-        if (lungeTarget != null)
+        int hits = skill.effectType == SkillEffectType.Damage
+            ? Mathf.Max(1, skill.hitCount)
+            : 1;
+
+        // Temper: skill damage berikutnya (bukan Attack biasa) +60%.
+        float bonus = 1f;
+        if (tempered && skill.DealsDamage && !skill.isBasicAttack)
         {
-            PlayApproachAndReturn(lungeTarget.position);
+            bonus = temperMultiplier;
+            tempered = false;
         }
+
+        bool randomTargets = skill.targetType == SkillTargetType.RandomEnemies;
+
+        // VFX dan kamera: efek cast saat aksi mulai, efek hit tepat di
+        // frame benturan bersama damage/heal-nya.
+        List<Component> vfxTargets = ResolveVfxTargets(skill, allyTargets, enemyTargets, damageTargets);
+        BattleVfxEntry vfx = BattleVfx.EntryFor(skill, false);
+        bool special = (vfx != null && vfx.special) || skill.UsesQte || skill.oncePerBattle;
+
+        StartAction(
+            ResolveSkillTrigger(skill),
+            ResolveLungeTarget(skill, enemyTargets),
+            hits,
+            hit =>
+            {
+                // Spark Shower: tiap hit memilih satu musuh hidup secara acak.
+                List<EnemyBattle> hitTargets = randomTargets ? RandomAliveEnemy(enemyTargets) : damageTargets;
+                BattleVfx.PlayHits(skill, randomTargets ? new List<Component>(hitTargets) : vfxTargets, false, hit);
+                if (skill.effectType != SkillEffectType.Damage && hit == 0 && vfxTargets.Count > 0)
+                    BattleCamera.Impact(vfxTargets[0], 0f);
+
+                ApplySkillHit(skill, hit, allyTargets, enemyTargets, hitTargets, bonus);
+            },
+            () =>
+            {
+                BattleCamera.Action(this, special);
+                BattleVfx.PlayCast(skill, this, false);
+            }
+        );
+    }
+
+    // Karakter yang menerima efek visual skill (sama dengan sasaran efeknya).
+    private List<Component> ResolveVfxTargets(
+        SkillData skill,
+        List<PlayerBattle> allyTargets,
+        List<EnemyBattle> enemyTargets,
+        List<EnemyBattle> damageTargets
+    )
+    {
+        var result = new List<Component>();
 
         switch (skill.effectType)
         {
             case SkillEffectType.Damage:
-                ExecuteDamage(skill, enemyTargets);
+            case SkillEffectType.DebuffDef:
+            case SkillEffectType.Analyze:
+                result.AddRange(damageTargets);
                 break;
 
+            case SkillEffectType.CoreflameResonance:
+                if (enemyTargets != null) result.AddRange(enemyTargets.FindAll(e => e != null && !e.IsDead));
+                break;
+
+            case SkillEffectType.Revive:
+                PlayerBattle fallen = allyTargets != null ? allyTargets.Find(a => a != null && a.IsDead) : null;
+                if (fallen != null) result.Add(fallen);
+                break;
+
+            default:
+                result.AddRange(ResolveAllyTargets(skill, allyTargets));
+                break;
+        }
+
+        result.RemoveAll(c => c == null);
+        return result;
+    }
+
+    // Trigger skill yang tidak ada di controller karakter ini jatuh ke
+    // "Skill", lalu "Attack" (karakter utama hanya punya trigger Attack).
+    private string ResolveSkillTrigger(SkillData skill)
+    {
+        string requested = string.IsNullOrWhiteSpace(skill.animationTrigger)
+            ? "Skill"
+            : skill.animationTrigger;
+
+        foreach (string trigger in new[] { requested, "Skill", "Attack" })
+        {
+            if (BattleTiming.HasTrigger(animator, trigger))
+            {
+                return trigger;
+            }
+        }
+
+        return null;
+    }
+
+    private static List<EnemyBattle> RandomAliveEnemy(List<EnemyBattle> enemyTargets)
+    {
+        List<EnemyBattle> alive = enemyTargets != null
+            ? enemyTargets.FindAll(e => e != null && !e.IsDead)
+            : new List<EnemyBattle>();
+
+        return alive.Count > 0
+            ? new List<EnemyBattle> { alive[Random.Range(0, alive.Count)] }
+            : alive;
+    }
+
+    private void ApplySkillHit(
+        SkillData skill,
+        int hit,
+        List<PlayerBattle> allyTargets,
+        List<EnemyBattle> enemyTargets,
+        List<EnemyBattle> damageTargets,
+        float bonus = 1f
+    )
+    {
+        if (skill.effectType == SkillEffectType.Damage)
+        {
+            ExecuteDamageHit(skill, damageTargets, bonus, hit);
+            return;
+        }
+
+        // Efek non-damage cukup sekali, di benturan pertama.
+        if (hit > 0)
+        {
+            return;
+        }
+
+        switch (skill.effectType)
+        {
             case SkillEffectType.Heal:
                 ExecuteHeal(skill, allyTargets);
                 break;
@@ -468,7 +819,7 @@ public class PlayerBattle : MonoBehaviour
                 break;
 
             case SkillEffectType.DebuffDef:
-                ExecuteDebuffDef(skill, enemyTargets);
+                ExecuteDebuffDef(skill, enemyTargets, bonus);
                 break;
 
             case SkillEffectType.DamageReduction:
@@ -480,12 +831,83 @@ public class PlayerBattle : MonoBehaviour
                 break;
 
             case SkillEffectType.Analyze:
-                ExecuteAnalyze(enemyTargets);
+                ExecuteAnalyze(skill, enemyTargets);
                 break;
 
             case SkillEffectType.CoreflameResonance:
                 ExecuteCoreflameResonance(skill, allyTargets, enemyTargets);
                 break;
+
+            case SkillEffectType.StokeTheBellows:
+                ExecuteStokeTheBellows(skill);
+                break;
+
+            case SkillEffectType.Temper:
+                tempered = true;
+                temperMultiplier = 1f + skill.statModifierPercent / 100f;
+                BattleHitReaction.For(this).Label("Temper: next skill +" + Mathf.RoundToInt(skill.statModifierPercent) + "%", new Color(1f, 0.7f, 0.4f));
+                break;
+
+            case SkillEffectType.NightWatch:
+                nightWatch = true;
+                nightWatchMultiplier = Mathf.Clamp01(1f - skill.statModifierPercent / 100f);
+                BattleHitReaction.For(this).Label("Night Watch", new Color(0.6f, 0.85f, 1f));
+                break;
+
+            case SkillEffectType.HoldTheLine:
+                ExecuteHoldTheLine(skill, allyTargets);
+                break;
+
+            case SkillEffectType.WatchmansCounter:
+                counterReady = true;
+                counterTarget = null;
+                counterMultiplier = skill.damageMultiplier;
+                BattleHitReaction.For(this).Label("Counter ready", new Color(1f, 0.8f, 0.45f));
+                break;
+
+            case SkillEffectType.LastPatrol:
+                lastPatrol = true;
+                BattleHitReaction.For(this).Label("Last Patrol", new Color(1f, 0.9f, 0.5f));
+                break;
+
+            // Double Wick dijalankan BattleManager lewat Lanternworks.
+        }
+    }
+
+    // Wren membayar 10% HP maksimum (tidak sampai pingsan), tim +1 Glow.
+    private void ExecuteStokeTheBellows(SkillData skill)
+    {
+        int cost = BellowsHpCost(skill);
+        currentHP = Mathf.Max(1, currentHP - cost);
+        BattleHitReaction.For(this).Label("-" + cost + " HP", new Color(1f, 0.6f, 0.5f));
+
+        if (BattleManager.instance != null)
+        {
+            BattleManager.instance.Lantern.Gain(2);
+        }
+    }
+
+    // Corin dan sekutu ber-HP terendah (persen) yang masih berdiri.
+    private void ExecuteHoldTheLine(SkillData skill, List<PlayerBattle> allyTargets)
+    {
+        ApplyGuardBonus(this, skill.statModifierPercent);
+
+        PlayerBattle lowest = null;
+        if (allyTargets != null)
+        {
+            foreach (PlayerBattle ally in allyTargets)
+            {
+                if (ally != null && ally != this && ally.HasOwnHp && !ally.IsDead &&
+                    (lowest == null || ally.HpPercent < lowest.HpPercent))
+                {
+                    lowest = ally;
+                }
+            }
+        }
+
+        if (lowest != null)
+        {
+            lowest.ApplyGuardBonus(this, skill.statModifierPercent);
         }
     }
 
@@ -512,16 +934,16 @@ public class PlayerBattle : MonoBehaviour
             : null;
     }
 
-    private void ExecuteDamage(
+    // Satu benturan skill damage ke setiap sasaran yang masih hidup.
+    // bonus: pengali Temper; hit: indeks benturan (Quench membatalkan aksi
+    // musuh sekali, di benturan pertama).
+    private void ExecuteDamageHit(
         SkillData skill,
-        List<EnemyBattle> enemyTargets
+        List<EnemyBattle> targets,
+        float bonus = 1f,
+        int hit = 0
     )
     {
-        List<EnemyBattle> targets = ResolveEnemyTargets(
-            skill,
-            enemyTargets
-        );
-
         for (int t = 0; t < targets.Count; t++)
         {
             EnemyBattle target = targets[t];
@@ -531,29 +953,37 @@ public class PlayerBattle : MonoBehaviour
                 continue;
             }
 
-            for (int hit = 0; hit < Mathf.Max(1, skill.hitCount); hit++)
+            if (Random.Range(0, 100) >= skill.accuracy)
             {
-                if (Random.Range(0, 100) >= skill.accuracy)
-                {
-                    continue;
-                }
+                BattleHitReaction.For(target).Miss();
+                continue;
+            }
 
-                int damage = CalculateDamage(
-                    skill,
-                    target.CurrentDef
+            int damage = CalculateDamage(
+                skill,
+                target.CurrentDef
+            );
+
+            if (
+                skill.executeHpThresholdPercent > 0f &&
+                target.HpPercent <= skill.executeHpThresholdPercent
+            )
+            {
+                damage = Mathf.RoundToInt(
+                    damage * skill.executeDamageMultiplier
                 );
+            }
 
-                if (
-                    skill.executeHpThresholdPercent > 0f &&
-                    target.HpPercent <= skill.executeHpThresholdPercent
-                )
-                {
-                    damage = Mathf.RoundToInt(
-                        damage * skill.executeDamageMultiplier
-                    );
-                }
+            if (bonus != 1f)
+            {
+                damage = Mathf.Max(1, Mathf.RoundToInt(damage * bonus));
+            }
 
-                target.TakeDamage(damage);
+            target.TakeDamage(damage);
+
+            if (skill.cancelsNextAction && hit == 0)
+            {
+                target.CancelNextAction();
             }
         }
     }
@@ -631,7 +1061,8 @@ public class PlayerBattle : MonoBehaviour
 
     private void ExecuteDebuffDef(
         SkillData skill,
-        List<EnemyBattle> enemyTargets
+        List<EnemyBattle> enemyTargets,
+        float bonus = 1f
     )
     {
         List<EnemyBattle> targets = ResolveEnemyTargets(
@@ -653,7 +1084,7 @@ public class PlayerBattle : MonoBehaviour
                     targets[i].CurrentDef
                 );
 
-                targets[i].TakeDamage(damage);
+                targets[i].TakeDamage(Mathf.Max(1, Mathf.RoundToInt(damage * bonus)));
             }
 
             targets[i].ApplyDefDebuff(
@@ -683,36 +1114,24 @@ public class PlayerBattle : MonoBehaviour
         }
     }
 
-    private void ExecuteAnalyze(List<EnemyBattle> enemyTargets)
+    // Analyze: HP dan DEF musuh tampil di atasnya, dan intent musuh itu
+    // menampilkan dua aksi berikutnya sampai battle selesai.
+    private void ExecuteAnalyze(SkillData skill, List<EnemyBattle> enemyTargets)
     {
-        if (enemyTargets == null)
-        {
-            return;
-        }
+        List<EnemyBattle> targets = ResolveEnemyTargets(skill, enemyTargets);
 
-        for (int i = 0; i < enemyTargets.Count; i++)
+        foreach (EnemyBattle target in targets)
         {
-            EnemyBattle target = enemyTargets[i];
-
-            if (target == null)
+            if (target == null || target.IsDead)
             {
                 continue;
             }
 
-            string message =
-                $"{target.characterName}: HP " +
-                $"{target.CurrentHP}/{target.maxHP}, " +
-                $"DEF {target.CurrentDef}, " +
-                $"Kelemahan: {target.weakness}";
-
-            if (GameHUD.Instance != null)
-            {
-                GameHUD.Instance.ShowNotification(message);
-            }
-            else
-            {
-                Debug.Log(message);
-            }
+            target.RevealIntents();
+            BattleHitReaction.For(target).Label(
+                $"HP {target.CurrentHP}/{target.maxHP}  DEF {target.CurrentDef}",
+                new Color(0.85f, 0.9f, 1f)
+            );
         }
     }
 
@@ -765,6 +1184,12 @@ public class PlayerBattle : MonoBehaviour
     {
         float attack = baseAtk * atkBuffMultiplier;
 
+        // Bram's Wristband: Attack biasa memakai pengali 1,2.
+        if (skill.isBasicAttack && BattleManager.instance != null)
+        {
+            attack *= BattleManager.instance.Lantern.AttackMultiplier;
+        }
+
         int raw = Mathf.RoundToInt(attack * skill.damageMultiplier) -
             targetDef;
 
@@ -781,9 +1206,14 @@ public class PlayerBattle : MonoBehaviour
             return new List<EnemyBattle>();
         }
 
-        if (skill.targetType == SkillTargetType.AllEnemies)
+        if (skill == null || skill.targetType == SkillTargetType.AllEnemies)
         {
             return enemyTargets;
+        }
+
+        if (skill.targetType == SkillTargetType.RandomEnemies)
+        {
+            return enemyTargets.FindAll(e => e != null && !e.IsDead);
         }
 
         for (int i = 0; i < enemyTargets.Count; i++)
@@ -886,71 +1316,67 @@ public class PlayerBattle : MonoBehaviour
         return BattleManager.instance.enemy.transform;
     }
 
-    private void PlayApproachAndReturn(Vector3 targetPosition)
+    private void StartAction(
+        string trigger,
+        Transform lungeTarget,
+        int hits,
+        System.Action<int> onHit,
+        System.Action onStart = null
+    )
     {
-        if (attackMoveRoutine != null)
+        if (actionRoutine != null)
         {
-            StopCoroutine(attackMoveRoutine);
+            StopCoroutine(actionRoutine);
+            transform.position = homePosition;
         }
 
-        attackMoveRoutine = StartCoroutine(
-            AttackMoveRoutine(targetPosition)
+        actionRoutine = StartCoroutine(
+            ActionRoutine(trigger, lungeTarget, hits, onHit, onStart)
         );
     }
 
-    private IEnumerator AttackMoveRoutine(Vector3 targetPosition)
+    // Maju dulu (serangan jarak dekat), baru animasi diputar di depan
+    // sasaran; damage masuk di frame benturan clip; setelah clip habis
+    // kembali ke tempat. Tinggi tetap di lantai party walau titik spawn
+    // musuh lebih tinggi.
+    private IEnumerator ActionRoutine(
+        string trigger,
+        Transform lungeTarget,
+        int hits,
+        System.Action<int> onHit,
+        System.Action onStart
+    )
     {
-        Vector3 approachPosition = Vector3.Lerp(
-            homePosition,
-            targetPosition,
-            attackApproachFraction
+        BattleImpactRelay.Ensure(animator);
+        onStart?.Invoke();
+
+        if (lungeTarget != null)
+        {
+            Vector3 approach = Vector3.Lerp(
+                homePosition,
+                lungeTarget.position,
+                attackApproachFraction
+            );
+            approach.y = homePosition.y;
+
+            yield return MoveTo(approach, moveForwardDuration);
+        }
+
+        yield return BattleTiming.PlayTimed(
+            animator,
+            trigger,
+            hits,
+            onHit,
+            maxAnimationWaitDuration
         );
 
-        // Maju
-        yield return MoveTo(approachPosition, moveForwardDuration);
-
-        // Tunggu animasi attack/skill (sudah di-trigger sebelum lunge ini
-        // dipanggil) benar-benar selesai diputar, baru balik ke tempat.
-        yield return WaitForAnimationToFinish();
-
-        // Balik ke tempat
-        yield return MoveTo(homePosition, moveBackDuration);
-
-        attackMoveRoutine = null;
-    }
-
-    private IEnumerator WaitForAnimationToFinish()
-    {
-        if (animator == null)
+        if (lungeTarget != null)
         {
-            yield break;
+            yield return MoveTo(homePosition, moveBackDuration);
         }
 
-        float elapsed = 0f;
-
-        // SetTrigger butuh beberapa frame untuk benar-benar mulai
-        // bertransisi ke state attack/skill -- tunggu transisi itu selesai
-        // dulu supaya tidak salah baca state idle sebagai "sudah selesai".
-        while (
-            animator.IsInTransition(0) &&
-            elapsed < maxAnimationWaitDuration
-        )
-        {
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        // Lalu tunggu clip di state saat ini selesai diputar satu putaran
-        // penuh (normalizedTime mencapai 1).
-        while (
-            animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f &&
-            !animator.IsInTransition(0) &&
-            elapsed < maxAnimationWaitDuration
-        )
-        {
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
+        BattleCamera.Home();
+        actionRoutine = null;
     }
 
     private IEnumerator MoveTo(Vector3 destination, float duration)

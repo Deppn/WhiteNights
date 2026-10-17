@@ -16,5 +16,9 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
   - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  formation:
+  - {x: -1.0431595, y: 0, z: 1.6769714}
+  - {x: 2.631672, y: 0, z: 3.683075}
+  formationScale: 0.7
   storyStageAfterVictory: 0
   cutsceneAfterVictory: Room2_FirstSignLit

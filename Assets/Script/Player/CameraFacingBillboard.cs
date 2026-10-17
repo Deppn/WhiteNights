@@ -43,17 +43,6 @@ public sealed class CameraFacingBillboard : MonoBehaviour
     private void Apply()
     {
         float offset = OctopathCamera.ViewYawOffset;
-
-        if (
-            !float.IsNaN(appliedOffset) &&
-            Mathf.Abs(offset - appliedOffset) < 0.01f
-        )
-        {
-            return;
-        }
-
-        appliedOffset = offset;
-
         float pitch = yawOnly ? baseEuler.x : 0f;
 
         Quaternion rotation = Quaternion.Euler(
@@ -61,6 +50,20 @@ public sealed class CameraFacingBillboard : MonoBehaviour
             baseEuler.y + offset,
             baseEuler.z
         );
+
+        // Diterapkan ulang juga bila rotasinya diubah dari luar, mis. rig
+        // pemain menyalin rotasi titik spawn saat pindah scene. Tanpa ini
+        // sprite MC terlihat dari samping/terbalik setelah ganti scene.
+        if (
+            !float.IsNaN(appliedOffset) &&
+            Mathf.Abs(offset - appliedOffset) < 0.01f &&
+            Quaternion.Angle(transform.rotation, rotation) < 0.1f
+        )
+        {
+            return;
+        }
+
+        appliedOffset = offset;
 
         // Sprite MC berada satu objek dengan Rigidbody, jadi rotasi fisiknya
         // ikut disamakan supaya tidak dikembalikan oleh simulasi.

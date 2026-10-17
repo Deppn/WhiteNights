@@ -113,7 +113,7 @@ Canvas:
   m_RenderMode: 0
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
-  m_PixelPerfect: 0
+  m_PixelPerfect: 1
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
@@ -174,12 +174,28 @@ PrefabInstance:
     m_TransformParent: {fileID: 5819082162231831676}
     m_Modifications:
     - target: {fileID: 780188595348062691, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 780188595348062691, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.44313726
+      objectReference: {fileID: 0}
+    - target: {fileID: 780188595348062691, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.85882354
+      objectReference: {fileID: 0}
+    - target: {fileID: 780188595348062691, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1436797771276227343, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1492494834128287546, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2062301492360584649, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_SizeDelta.x
@@ -188,6 +204,10 @@ PrefabInstance:
     - target: {fileID: 2460863588302554523, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2742973289792113914, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_Interactable
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4924031874671588010, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_Name
@@ -198,6 +218,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5858514382720203464, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_fontSize
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858514382720203464, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858514382720203464, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858514382720203464, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
       objectReference: {fileID: 0}
@@ -206,20 +238,28 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7040591840425332668, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040591840425332668, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_Color.a
-      value: 0.8156863
+      value: 0.88
       objectReference: {fileID: 0}
     - target: {fileID: 7040591840425332668, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_Color.b
-      value: 0.05660379
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 7040591840425332668, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_Color.g
-      value: 0.05660379
+      value: 0.035
       objectReference: {fileID: 0}
     - target: {fileID: 7040591840425332668, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_Color.r
-      value: 0.05660379
+      value: 0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 7040591840425332668, guid: 8e06eae9164071646865c63042fc988b, type: 3}
+      propertyPath: m_PixelsPerUnitMultiplier
+      value: 0.33333334
       objectReference: {fileID: 0}
     - target: {fileID: 7397034399561926389, guid: 8e06eae9164071646865c63042fc988b, type: 3}
       propertyPath: m_HorizontalAlignment

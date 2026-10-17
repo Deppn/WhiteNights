@@ -7,7 +7,10 @@ public enum SkillTargetType
     SingleAlly = 2,
     AllAllies = 3,
     Self = 4,
-    LowestHpAlly = 5
+    LowestHpAlly = 5,
+
+    // Tiap hit memilih musuh hidup secara acak (Spark Shower).
+    RandomEnemies = 6
 }
 
 public enum SkillEffectType
@@ -19,12 +22,22 @@ public enum SkillEffectType
     DamageReduction = 4,
     Revive = 5,
     Analyze = 6,
-    CoreflameResonance = 7
+    CoreflameResonance = 7,
+
+    // Skill tambahan proposal (Tabel 3.3-3.5).
+    DoubleWick = 8,
+    StokeTheBellows = 9,
+    Temper = 10,
+    NightWatch = 11,
+    HoldTheLine = 12,
+    WatchmansCounter = 13,
+    LastPatrol = 14
 }
 
-// Tiga template QTE pada proposal (subbab 2.2.8): menekan satu tombol
-// pada waktu yang tepat, memasukkan urutan tombol, dan menahan lalu
-// melepaskan tombol pada area sasaran. None = skill dasar tanpa QTE.
+// Pola QTE proposal (subbab 2.2.8): Timing (menekan tombol saat penanda
+// masuk area sasaran) dan Sequence (mengikuti urutan tombol). Skill party
+// tidak memakai QTE; pada jurus musuh, pola ini menandai QTE bertahan.
+// HoldRelease sudah tidak dipakai proposal dan diperlakukan seperti Timing.
 public enum QteTemplate
 {
     None = 0,
@@ -111,10 +124,9 @@ public class SkillData : ScriptableObject
 
     [Header("Quick Time Event")]
     [Tooltip(
-        "None = skill dasar yang selalu berhasil (proposal: skill dasar " +
-        "sengaja tanpa QTE supaya pemain tetap punya aksi yang pasti). " +
-        "Selain None, skill memicu QTE dan efeknya HANYA berlaku kalau " +
-        "QTE berhasil -- kalau gagal, giliran tersebut terbuang."
+        "Jurus musuh: pola QTE bertahan (Tabel 3.15). Sebelum serangan " +
+        "mengenai sasaran, pemain menjawab QTE; berhasil = damage seluruh " +
+        "hit dan sasaran -50%. None = tanpa QTE. Skill party tidak memakai QTE."
     )]
     public QteTemplate qteTemplate = QteTemplate.None;
 
@@ -123,6 +135,13 @@ public class SkillData : ScriptableObject
     )]
     [Range(1, 8)]
     public int qteLength = 4;
+
+    [Header("Jurus Musuh")]
+    [Tooltip(
+        "Musuh menghabiskan satu aksi bersiap dulu (intent Charging), lalu " +
+        "melepas jurus ini pada giliran berikutnya (Freezing Howl, Drake Charge)."
+    )]
+    public bool windUp = false;
 
     [Header("Batas Pemakaian")]
     [Tooltip(
@@ -138,6 +157,29 @@ public class SkillData : ScriptableObject
         "satu pertarungan (mis. Coreflame Resonance)."
     )]
     public bool oncePerBattle = false;
+
+    [Tooltip("Hanya sekali dalam satu giliran karakter (Stoke the Bellows).")]
+    public bool oncePerTurn = false;
+
+    [Tooltip("Membatalkan aksi berikutnya musuh yang terkena (Quench).")]
+    public bool cancelsNextAction = false;
+
+    [Header("Glow (Lanternworks)")]
+    [Tooltip(
+        "Harga skill dalam Glow (kelipatan 0,5). Party berbagi satu " +
+        "persediaan Glow; giliran boleh berisi beberapa aksi selama Glow " +
+        "cukup, lalu ditutup dengan End Turn."
+    )]
+    [Min(0f)]
+    public float glowCost = 1f;
+
+    [Tooltip("Dipakai tombol Attack (harga 1/2 Glow, ikut bonus Bram's Wristband).")]
+    public bool isBasicAttack = false;
+
+    [Tooltip("Dibayar dengan Warmth penuh, bukan Glow (Coreflame Resonance).")]
+    public bool requiresFullWarmth = false;
+
+    public int GlowCostHalves => Mathf.Max(0, Mathf.RoundToInt(glowCost * 2f));
 
     [Header("Syarat Unlock (opsional)")]
     [Tooltip(
@@ -157,7 +199,22 @@ public class SkillData : ScriptableObject
     )]
     public string requiredItemId;
 
+    [Tooltip(
+        "0 = tanpa syarat level. Selain itu, skill baru terbuka saat level " +
+        "pemiliknya (PartyProgress) mencapai angka ini (Tabel 3.6)."
+    )]
+    [Min(0)]
+    public int requiredLevel = 0;
+
+    [Tooltip("Opsional. Id quest kota yang harus Completed (mis. Q_D4_WellStreetLetter).")]
+    public string requiredQuestId;
+
     public bool UsesQte => qteTemplate != QteTemplate.None;
+
+    // Skill yang menimbulkan damage ke musuh (untuk Temper).
+    public bool DealsDamage =>
+        effectType == SkillEffectType.Damage ||
+        (effectType == SkillEffectType.DebuffDef && damageMultiplier > 0f);
 
     // Dipakai PlayerBattle/BattleUIController untuk menyaring skill mana
     // yang boleh dipakai/ditampilkan sekarang.
@@ -182,6 +239,18 @@ public class SkillData : ScriptableObject
             return false;
         }
 
+        if (
+            !string.IsNullOrWhiteSpace(requiredQuestId) &&
+            QuestManager.GetState(requiredQuestId) != TownQuestState.Completed
+        )
+        {
+            return false;
+        }
+
         return true;
     }
+
+    // Termasuk syarat level, yang bergantung pada karakter pemiliknya.
+    public bool IsUnlockedAt(int ownerLevel) =>
+        IsUnlocked() && (requiredLevel <= 0 || ownerLevel >= requiredLevel);
 }

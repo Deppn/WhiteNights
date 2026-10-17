@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CoreFlame 3
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: CoreFlame_Time
-  itemName: Time
-  description: 
+  itemName: Reflector Plate
+  description: A Lantern Part. Throws the light further. Opens the Reflector Frame.
   icon: {fileID: 21300000, guid: 8632600c81647234ab62834552e73678, type: 3}
   canStack: 0
   isQuestItem: 1

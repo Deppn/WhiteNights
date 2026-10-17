@@ -23,6 +23,20 @@ public class ScenePortal : MonoBehaviour
     [Tooltip("ON: portal hanya bisa dipakai setelah konfirmasi berangkat bersama Wren dan Corin.")]
     [SerializeField] private bool requireTravelParty;
 
+    [Header("Alur Ekspedisi")]
+    [Tooltip("ON: portal terkunci sampai objek tujuan di dungeon (ExpeditionGoal) tercapai. Dipakai untuk jalan pulang.")]
+    [SerializeField] private bool requireExpeditionGoal;
+
+    [Tooltip("ON: memakai portal ini berarti pulang. Wren/Corin kembali ke kota dan desa masuk mode terbatas sampai MC tidur.")]
+    [SerializeField] private bool returnHomeOnUse;
+
+    [SerializeField] private string lockedMessage = "Selesaikan tujuan di dungeon dulu sebelum pulang.";
+
+    [Header("Batas Progres Cerita")]
+    [Tooltip("0 = selalu tersedia; 1 = mulai malam kedua, setelah Ivo tidur.")]
+    [Min(0)] public int minimumStoryStage;
+    public string storyLockedMessage = "Kita harus kembali dulu. Lanjutkan pencarian besok.";
+
     [Header("Player")]
     [SerializeField] private string playerTag =
         "Player";
@@ -57,6 +71,7 @@ public class ScenePortal : MonoBehaviour
     private Rigidbody portalRigidbody;
 
     private bool isLoading;
+    private float nextLockedMessageTime;
 
     /*
      * Flag statis (bukan per-instance) supaya kalau pemain sempat menyentuh
@@ -68,6 +83,9 @@ public class ScenePortal : MonoBehaviour
      * final (item bisa terlihat "hilang" karena tertimpa write berikutnya).
      */
     private static bool anyPortalLoading;
+
+    /// <summary>Sedang fade/memuat scene lewat portal, konfirmasi berangkat, atau kasur.</summary>
+    public static bool IsAnyTravelInProgress => anyPortalLoading;
 
     public static void ClearGlobalLoadingFlag()
     {
@@ -122,8 +140,14 @@ public class ScenePortal : MonoBehaviour
     public void EnterFromEvent()
     {
         if (requireTravelParty && (PartyTravelController.Instance == null || !PartyTravelController.Instance.IsTravelling)) return;
+        if (IsLockedByExpedition || !StoryProgressManager.HasReachedStage(minimumStoryStage)) return;
         if (!isLoading && !anyPortalLoading) StartCoroutine(LoadTargetScene());
     }
+
+    private bool IsLockedByExpedition =>
+        requireExpeditionGoal &&
+        ExpeditionFlow.Phase != ExpeditionPhase.GoalReached &&
+        ExpeditionFlow.Phase != ExpeditionPhase.Resting;
 
     private void TryUsePortal(Collider other)
     {
@@ -135,6 +159,18 @@ public class ScenePortal : MonoBehaviour
 
         if (!IsPlayer(other))
         {
+            return;
+        }
+
+        bool storyLocked = !StoryProgressManager.HasReachedStage(minimumStoryStage);
+        if (storyLocked || IsLockedByExpedition)
+        {
+            if (Time.unscaledTime >= nextLockedMessageTime && GameHUD.Instance != null)
+            {
+                GameHUD.Instance.ShowNotification(storyLocked ? storyLockedMessage : lockedMessage);
+                nextLockedMessageTime = Time.unscaledTime + 3f;
+            }
+
             return;
         }
 
@@ -169,30 +205,109 @@ public class ScenePortal : MonoBehaviour
             yield break;
         }
 
-        string cleanSceneName =
-            targetSceneName.Trim();
+        if (!CanTravel(targetSceneName, targetSpawnId, this))
+        {
+            yield break;
+        }
 
-        string cleanSpawnId =
-            targetSpawnId.Trim();
+        isLoading = true;
+
+        if (portalCollider != null)
+        {
+            portalCollider.enabled = false;
+        }
+
+        System.Action beforeLoad = null;
+
+        if (returnHomeOnUse)
+        {
+            beforeLoad = ReturnPartyHome;
+        }
+
+        yield return TravelRoutine(
+            targetSceneName.Trim(),
+            targetSpawnId.Trim(),
+            fadeToBlackDuration,
+            fadeFromBlackDuration,
+            blackHoldDuration,
+            showDebugLog,
+            this,
+            beforeLoad,
+            ResetPortal
+        );
+    }
+
+    private static void ReturnPartyHome()
+    {
+        PartyTravelController.Instance?.ReturnToTown();
+        ExpeditionFlow.ReturnHome();
+    }
+
+    /// <summary>
+    /// Pindah scene dengan fade yang sama seperti portal, tanpa perlu objek
+    /// portal di scene. Dipakai konfirmasi berangkat dan kasur. Coroutine
+    /// berjalan di SceneFadeController yang persistent sehingga tidak ikut
+    /// berhenti saat scene lama dibongkar.
+    /// </summary>
+    public static bool TravelTo(
+        string sceneName,
+        string spawnId,
+        System.Action beforeLoad = null,
+        Object context = null
+    )
+    {
+        if (anyPortalLoading || !CanTravel(sceneName, spawnId, context))
+        {
+            return false;
+        }
+
+        SceneFadeController fadeController =
+            SceneFadeController.EnsureExists();
+
+        fadeController.StartCoroutine(
+            TravelRoutine(
+                sceneName.Trim(),
+                spawnId.Trim(),
+                1f,
+                1f,
+                0.5f,
+                true,
+                context,
+                beforeLoad,
+                null
+            )
+        );
+
+        return true;
+    }
+
+    private static bool CanTravel(
+        string sceneName,
+        string spawnId,
+        Object context
+    )
+    {
+        string cleanSceneName = sceneName != null ? sceneName.Trim() : string.Empty;
+        string cleanSpawnId = spawnId != null ? spawnId.Trim() : string.Empty;
 
         if (string.IsNullOrWhiteSpace(cleanSceneName))
         {
             Debug.LogError(
                 "[ScenePortal] Target Scene Name masih kosong.",
-                this
+                context
             );
 
-            yield break;
+            return false;
         }
 
         if (string.IsNullOrWhiteSpace(cleanSpawnId))
         {
             Debug.LogError(
                 "[ScenePortal] Target Spawn ID masih kosong.",
-                this
+                context
             );
 
-            yield break;
+            return false;
         }
 
         if (
@@ -205,29 +320,38 @@ public class ScenePortal : MonoBehaviour
                 $"[ScenePortal] Scene '{cleanSceneName}' " +
                 "tidak dapat dimuat. Pastikan scene sudah " +
                 "masuk Build Profiles dan namanya benar.",
-                this
+                context
             );
 
-            yield break;
+            return false;
         }
 
         if (PersistentPlayerRig.Instance == null)
         {
             Debug.LogError(
                 "[ScenePortal] PersistentPlayerRig tidak ditemukan.",
-                this
+                context
             );
 
-            yield break;
+            return false;
         }
 
-        isLoading = true;
+        return true;
+    }
+
+    private static IEnumerator TravelRoutine(
+        string cleanSceneName,
+        string cleanSpawnId,
+        float fadeToBlackDuration,
+        float fadeFromBlackDuration,
+        float blackHoldDuration,
+        bool showDebugLog,
+        Object context,
+        System.Action beforeLoad,
+        System.Action onFailed
+    )
+    {
         anyPortalLoading = true;
-
-        if (portalCollider != null)
-        {
-            portalCollider.enabled = false;
-        }
 
         SceneFadeController fadeController =
             SceneFadeController.EnsureExists();
@@ -237,11 +361,10 @@ public class ScenePortal : MonoBehaviour
             Debug.Log(
                 $"[ScenePortal] Fade menuju hitam selama " +
                 $"{fadeToBlackDuration} detik.",
-                this
+                context
             );
         }
 
-        // Fade hitam selama 3 detik.
         yield return fadeController.FadeToBlack(
             fadeToBlackDuration,
             fadeFromBlackDuration
@@ -253,6 +376,9 @@ public class ScenePortal : MonoBehaviour
                 blackHoldDuration
             );
         }
+
+        // Perubahan status (pulang, ganti hari) terjadi saat layar hitam.
+        beforeLoad?.Invoke();
 
         // Siapkan titik spawn sebelum scene dimuat.
         PersistentPlayerRig.Instance.QueueSpawn(
@@ -272,7 +398,7 @@ public class ScenePortal : MonoBehaviour
             Debug.Log(
                 $"[ScenePortal] Memuat scene '{cleanSceneName}'.\n" +
                 $"Target Spawn ID: '{cleanSpawnId}'.",
-                this
+                context
             );
         }
 
@@ -287,14 +413,15 @@ public class ScenePortal : MonoBehaviour
             Debug.LogError(
                 $"[ScenePortal] Gagal memuat scene " +
                 $"'{cleanSceneName}'.",
-                this
+                context
             );
 
             yield return fadeController.FadeFromBlack(
                 fadeFromBlackDuration
             );
 
-            ResetPortal();
+            anyPortalLoading = false;
+            onFailed?.Invoke();
             yield break;
         }
 

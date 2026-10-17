@@ -32,7 +32,17 @@ public class GameHUD : MonoBehaviour
 
     [SerializeField] private TMP_Text inventoryText;
 
+    [Header("Objective Ekspedisi")]
+    [Tooltip(
+        "Opsional. Kosong = dibuat otomatis di kiri atas dengan gaya teks prompt."
+    )]
+    [SerializeField] private TMP_Text objectiveText;
+
+    [SerializeField] private string objectivePrefix = "Tujuan: ";
+
     private Coroutine notificationCoroutine;
+    private string shownObjective;
+    private float nextObjectiveRefreshTime;
     private InventoryManager inventoryManager;
     private float lastPromptRefreshTime = -1f;
     private bool promptIsVisible;
@@ -60,6 +70,11 @@ public class GameHUD : MonoBehaviour
         }
 
         ClearPrompt();
+
+        // Pelat bingkai tema di belakang prompt dan notifikasi (ikut ke teks tujuan,
+        // yang dibuat dari salinan prompt).
+        UiTextPlate.Attach(promptText);
+        UiTextPlate.Attach(notificationText);
 
         if (notificationText != null)
         {
@@ -109,6 +124,72 @@ public class GameHUD : MonoBehaviour
         {
             ToggleInventory();
         }
+
+        if (Time.unscaledTime >= nextObjectiveRefreshTime)
+        {
+            nextObjectiveRefreshTime = Time.unscaledTime + 0.2f;
+            RefreshObjective();
+        }
+    }
+
+    private void RefreshObjective()
+    {
+        string objective =
+            StoryCutsceneDirector.IsAnyCutscenePlaying
+                ? string.Empty
+                : ExpeditionFlow.ObjectiveText;
+
+        if (objective == shownObjective)
+        {
+            return;
+        }
+
+        shownObjective = objective;
+
+        TMP_Text label = ObjectiveLabel(!string.IsNullOrEmpty(objective));
+
+        if (label == null)
+        {
+            return;
+        }
+
+        label.text = string.IsNullOrEmpty(objective)
+            ? string.Empty
+            : objectivePrefix + objective;
+
+        label.gameObject.SetActive(!string.IsNullOrEmpty(objective));
+    }
+
+    /// <summary>
+    /// Teks objective. Bila belum dipasang, dibuat sekali dari salinan teks
+    /// prompt supaya font dan gayanya sama, ditempel di kiri atas canvas.
+    /// </summary>
+    private TMP_Text ObjectiveLabel(bool create)
+    {
+        if (objectiveText != null || !create || promptText == null)
+        {
+            return objectiveText;
+        }
+
+        Canvas canvas = promptText.canvas;
+        Transform parent = canvas != null
+            ? canvas.rootCanvas.transform
+            : promptText.transform.parent;
+
+        GameObject copy = Instantiate(promptText.gameObject, parent);
+        copy.name = "Objective Text";
+
+        RectTransform rect = (RectTransform)copy.transform;
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(32f, -28f);
+        rect.sizeDelta = new Vector2(720f, 80f);
+
+        objectiveText = copy.GetComponent<TMP_Text>();
+        objectiveText.alignment = TextAlignmentOptions.TopLeft;
+        objectiveText.raycastTarget = false;
+        return objectiveText;
     }
 
     private void OnDestroy()

@@ -549,6 +549,8 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 4
   doNotPlayAtOrAfterStoryStage: 5
+  playAfterExpeditionReturn: 0
+  requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 2208319463407216043}
   playerRoot: {fileID: 0}
@@ -559,94 +561,265 @@ MonoBehaviour:
   playerStoppingDistance: 0.08
   playerMaximumMoveDuration: 15
   keepPlayerCurrentY: 1
+  playerNavigation:
+    useNavigation: 0
+    agentTypeId: 0
+    areaMask: -1
+    groundLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    sampleRadius: 0.75
+    maxFloorDifference: 0.5
+    groundProbeUp: 0.4
+    groundProbeDown: 8
+    footOffset: 0
+    autoControllerFootOffset: 1
+    autoSpriteFootOffset: 1
+    groundSupportRadius: 0.12
+    obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    bodyRadius: 0.2
+    bodyHeight: 1.2
+    repathInterval: 0.5
+    stuckTimeout: 3
   moveXParameter: MoveX
   moveYParameter: MoveY
   speedParameter: Speed
   walkAnimatorValue: 0.5
   runAnimatorValue: 1
   dialoguePresenter: {fileID: 0}
+  actorStarts: []
+  releaseNPCsAfterLastStep: 1
   steps:
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 532351208}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 315377606}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 104051128}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 104051128}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Melody Fragment and Crescent Key?
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: You recognize it?
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: I almost do. It feels like I should remember.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: The key bears a crescent.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: That matches the southern door. Let us return to the entrance hall.
     waitAfterStep: 0
+  restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 0
+  returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 5
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -1803,6 +1976,8 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 3
   doNotPlayAtOrAfterStoryStage: 4
+  playAfterExpeditionReturn: 0
+  requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 2208319463407216043}
   playerRoot: {fileID: 0}
@@ -1813,137 +1988,380 @@ MonoBehaviour:
   playerStoppingDistance: 0.08
   playerMaximumMoveDuration: 15
   keepPlayerCurrentY: 1
+  playerNavigation:
+    useNavigation: 0
+    agentTypeId: 0
+    areaMask: -1
+    groundLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    sampleRadius: 0.75
+    maxFloorDifference: 0.5
+    groundProbeUp: 0.4
+    groundProbeDown: 8
+    footOffset: 0
+    autoControllerFootOffset: 1
+    autoSpriteFootOffset: 1
+    groundSupportRadius: 0.12
+    obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    bodyRadius: 0.2
+    bodyHeight: 1.2
+    repathInterval: 0.5
+    stuckTimeout: 3
   moveXParameter: MoveX
   moveYParameter: MoveY
   speedParameter: Speed
   walkAnimatorValue: 0.5
   runAnimatorValue: 1
   dialoguePresenter: {fileID: 0}
+  actorStarts: []
+  releaseNPCsAfterLastStep: 1
   steps:
   - stepName: 
     actor: 1
     visibility: 1
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1030485032}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: You took your time.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 314241751}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: You are here too?
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Apparently. I woke up with a locked door, a broken instrument, and
       no useful explanation.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: I found her in the eastern room.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Then all three of us are here. That is either very good news or very
       bad news.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: We found one relic. This room may contain another.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: The inner door should lead to the mechanism, but it is locked.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: Did you find a key?
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Not in this room. We will have to search somewhere else.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: I found a Brass Sun Key in the chest in Room 3.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 188794717}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Then our mysterious tavern has finally done us a favour. Try it on
       the inner door.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1766541243}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
+  restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
+  returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 4
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -3088,6 +3506,8 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 8
   doNotPlayAtOrAfterStoryStage: 9
+  playAfterExpeditionReturn: 0
+  requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 0}
   playerRoot: {fileID: 0}
@@ -3098,74 +3518,209 @@ MonoBehaviour:
   playerStoppingDistance: 0.08
   playerMaximumMoveDuration: 15
   keepPlayerCurrentY: 1
+  playerNavigation:
+    useNavigation: 0
+    agentTypeId: 0
+    areaMask: -1
+    groundLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    sampleRadius: 0.75
+    maxFloorDifference: 0.5
+    groundProbeUp: 0.4
+    groundProbeDown: 8
+    footOffset: 0
+    autoControllerFootOffset: 1
+    autoSpriteFootOffset: 1
+    groundSupportRadius: 0.12
+    obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    bodyRadius: 0.2
+    bodyHeight: 1.2
+    repathInterval: 0.5
+    stuckTimeout: 3
   moveXParameter: MoveX
   moveYParameter: MoveY
   speedParameter: Speed
   walkAnimatorValue: 0.5
   runAnimatorValue: 1
   dialoguePresenter: {fileID: 0}
+  actorStarts: []
+  releaseNPCsAfterLastStep: 1
   steps:
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: That's the third.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Female Friend
+    speakerActor: {fileID: 0}
     dialogue: Whatever's guarding this mechanism, it isn't holding back anymore.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: it drops something, the ring?
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: 'thats second piece we need '
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: alr we need to find the clue for the third ring
     waitAfterStep: 0
+  restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
+  returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 9
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -4856,6 +5411,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   targetSceneName: 2
   targetSpawnId: 4to2
+  requireTravelParty: 0
+  requireExpeditionGoal: 0
+  returnHomeOnUse: 0
+  lockedMessage: Selesaikan tujuan di dungeon dulu sebelum pulang.
+  minimumStoryStage: 0
+  storyLockedMessage: Kita harus kembali dulu. Lanjutkan pencarian besok.
   playerTag: Player
   fadeToBlackDuration: 1
   fadeFromBlackDuration: 1
@@ -6564,6 +7125,8 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 4
   doNotPlayAtOrAfterStoryStage: 5
+  playAfterExpeditionReturn: 0
+  requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 2208319463407216043}
   playerRoot: {fileID: 0}
@@ -6574,114 +7137,321 @@ MonoBehaviour:
   playerStoppingDistance: 0.08
   playerMaximumMoveDuration: 15
   keepPlayerCurrentY: 1
+  playerNavigation:
+    useNavigation: 0
+    agentTypeId: 0
+    areaMask: -1
+    groundLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    sampleRadius: 0.75
+    maxFloorDifference: 0.5
+    groundProbeUp: 0.4
+    groundProbeDown: 8
+    footOffset: 0
+    autoControllerFootOffset: 1
+    autoSpriteFootOffset: 1
+    groundSupportRadius: 0.12
+    obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    bodyRadius: 0.2
+    bodyHeight: 1.2
+    repathInterval: 0.5
+    stuckTimeout: 3
   moveXParameter: MoveX
   moveYParameter: MoveY
   speedParameter: Speed
   walkAnimatorValue: 0.5
   runAnimatorValue: 1
   dialoguePresenter: {fileID: 0}
+  actorStarts: []
+  releaseNPCsAfterLastStep: 1
   steps:
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 314241751}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: There is our second relic.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: You recognized part of that melody before we played it.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: I know.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: Where did you hear it?
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: I wish I could remember.
     waitAfterStep: 2
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Take the Echo Crystal. I will meet her in Room 1.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: MC
+    speakerActor: {fileID: 0}
     dialogue: I will return after checking the central hall.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 1796317274}
     run: 1
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Do not keep us waiting again.
     waitAfterStep: 0
   - stepName: 
     actor: 3
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 314241751}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
+  restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 1
+  returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 5
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []
@@ -7721,6 +8491,8 @@ MonoBehaviour:
   sceneReadyDelay: 0.35
   playAtOrAfterStoryStage: 8
   doNotPlayAtOrAfterStoryStage: 9
+  playAfterExpeditionReturn: 0
+  requiredCutsceneIds: []
   femaleFriend: {fileID: 0}
   maleFriend: {fileID: 0}
   playerRoot: {fileID: 0}
@@ -7731,54 +8503,153 @@ MonoBehaviour:
   playerStoppingDistance: 0.08
   playerMaximumMoveDuration: 15
   keepPlayerCurrentY: 1
+  playerNavigation:
+    useNavigation: 0
+    agentTypeId: 0
+    areaMask: -1
+    groundLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    sampleRadius: 0.75
+    maxFloorDifference: 0.5
+    groundProbeUp: 0.4
+    groundProbeDown: 8
+    footOffset: 0
+    autoControllerFootOffset: 1
+    autoSpriteFootOffset: 1
+    groundSupportRadius: 0.12
+    obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    bodyRadius: 0.2
+    bodyHeight: 1.2
+    repathInterval: 0.5
+    stuckTimeout: 3
   moveXParameter: MoveX
   moveYParameter: MoveY
   speedParameter: Speed
   walkAnimatorValue: 0.5
   runAnimatorValue: 1
   dialoguePresenter: {fileID: 0}
+  actorStarts: []
+  releaseNPCsAfterLastStep: 1
   steps:
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: 
+    speakerActor: {fileID: 0}
     dialogue: 
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: Familiar. Too familiar.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Female Friend
+    speakerActor: {fileID: 0}
     dialogue: This one isn't just testing us.
     waitAfterStep: 0
   - stepName: 
     actor: 0
     visibility: 0
+    npcId: 
+    actorOverride: {fileID: 0}
+    arrivalTeleportPoint: {fileID: 0}
+    routePoints: []
+    lookAtTarget: {fileID: 0}
     destinationPoint: {fileID: 0}
     run: 0
     lookDirection: 0
     animationTriggerOnArrival: 
+    cameraFocus: {fileID: 0}
+    returnCameraToPlayer: 0
+    cameraSide: 0
+    cameraInstant: 0
+    waitForCameraSeconds: 0
+    sfxOnStep: {fileID: 0}
+    sfxVolume: 1
+    sfxAtActorPosition: 0
+    onStepReached:
+      m_PersistentCalls:
+        m_Calls: []
+    waitBeforeStep: 0
     speaker: Male Friend
+    speakerActor: {fileID: 0}
     dialogue: No. This one wants to win.
     waitAfterStep: 0
+  restoreCameraAfterCutscene: 1
   setStoryStageWhenFinished: 0
+  returnPartyToTownWhenFinished: 0
+  partyJoinWhenFinished: 0
   storyStageAfterCutscene: 0
   waitForCompletionPopup: 1
   collidersEnabledAfterCutscene: []

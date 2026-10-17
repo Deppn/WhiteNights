@@ -9470,6 +9470,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScenePortal
   targetSceneName: 2
   targetSpawnId: 1to2
+  requireTravelParty: 0
+  requireExpeditionGoal: 0
+  returnHomeOnUse: 0
+  lockedMessage: Selesaikan tujuan di dungeon dulu sebelum pulang.
+  minimumStoryStage: 0
+  storyLockedMessage: Kita harus kembali dulu. Lanjutkan pencarian besok.
   playerTag: Player
   fadeToBlackDuration: 0.5
   fadeFromBlackDuration: 1

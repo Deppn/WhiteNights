@@ -20,7 +20,11 @@ public static class QuestManager
     private const string ProgressPrefix = "TownQuest_Progress_";
 
     public const string OilKey = "TownReward_LampOil";
-    public const string ExpKey = "TownReward_Exp";
+
+    // Kunci EXP lama (satu angka untuk seluruh tim). EXP quest sekarang
+    // masuk ke karakter tertentu lewat PartyProgress; kunci ini hanya
+    // dihapus saat reset.
+    private const string LegacyExpKey = "TownReward_Exp";
 
     /// <summary>Dipanggil setiap status atau progres quest berubah.</summary>
     public static event Action<string> QuestChanged;
@@ -81,7 +85,6 @@ public static class QuestManager
     public static int Generation => PlayerPrefs.GetInt(GenerationKey, 0);
 
     public static int LampOil => PlayerPrefs.GetInt(OilKey, 0);
-    public static int Exp => PlayerPrefs.GetInt(ExpKey, 0);
 
     public static TownQuestState GetState(string questId)
     {
@@ -210,7 +213,7 @@ public static class QuestManager
 
         if (reward == null)
         {
-            Notify("Quest selesai: " + quest.title);
+            Notify("Quest selesai: " + quest.title + CharmLine(quest.id));
             return;
         }
 
@@ -219,9 +222,19 @@ public static class QuestManager
             PlayerPrefs.SetInt(OilKey, LampOil + reward.oil);
         }
 
+        // EXP quest untuk satu karakter yang paling terlibat (Tabel 3.72),
+        // atau "All" untuk ketiganya.
+        var levelUps = new System.Collections.Generic.List<ExpAward>();
+
         if (reward.exp > 0)
         {
-            PlayerPrefs.SetInt(ExpKey, Exp + reward.exp);
+            foreach (ExpAward award in PartyProgress.GiveQuestExp(reward.expTo, reward.exp))
+            {
+                if (award.LeveledUp)
+                {
+                    levelUps.Add(award);
+                }
+            }
         }
 
         if (
@@ -260,7 +273,30 @@ public static class QuestManager
             summary += " (" + reward.note + ")";
         }
 
+        summary += CharmLine(quest.id);
+
+        // Notifikasi HUD saling menimpa, jadi level up ikut di baris berikutnya.
+        foreach (ExpAward award in levelUps)
+        {
+            summary += "\n" + award.name + " naik ke Lv " + award.newLevel + "!";
+        }
+
         Notify(summary);
+    }
+
+    // Lantern Charm dimiliki begitu quest-nya selesai (Tabel 3.12), jadi
+    // disebut di notifikasi supaya pemain tahu charm-nya sudah didapat.
+    private static string CharmLine(string questId)
+    {
+        foreach (LanternCharm charm in LanternCharmCatalog.All)
+        {
+            if (charm.questId == questId)
+            {
+                return "\nLantern Charm didapat: " + charm.name;
+            }
+        }
+
+        return string.Empty;
     }
 
     private static void SetState(string questId, TownQuestState state)
@@ -305,7 +341,7 @@ public static class QuestManager
         }
 
         PlayerPrefs.DeleteKey(OilKey);
-        PlayerPrefs.DeleteKey(ExpKey);
+        PlayerPrefs.DeleteKey(LegacyExpKey);
         PlayerPrefs.SetInt(GenerationKey, Generation + 1);
         PlayerPrefs.Save();
 
