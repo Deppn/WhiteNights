@@ -14,9 +14,6 @@ public sealed class StoryCutsceneDirectorEditor : Editor
     {
         EditorGUILayout.HelpBox("Aktor mulai dari posisi sekarang. Opsional: Arrival Teleport Point memindahkan NPC saat step dimulai, tanpa mengubah tempat pulangnya. Route Points = titik lewat. Destination = tempat berhenti. Wren/Corin otomatis memakai anggota party setelah konfirmasi berangkat.", MessageType.Info);
         DrawTriggerNotes();
-        if (GUILayout.Button("Atur Titik Otomatis / Klik Lantai")) CutscenePointLayoutWindow.OpenFor((StoryCutsceneDirector)target);
-        if (GUILayout.Button("Pakai NPC di Tempatnya (Tanpa NavMesh)")) SimpleCutsceneSetup.Apply((StoryCutsceneDirector)target);
-        if (GUILayout.Button("Siapkan / Bake Navigasi Cutscene")) CutsceneNavigationWindow.Open();
         stepNumber = EditorGUILayout.IntField("Nomor step rute", stepNumber);
         if (GUILayout.Button("Tambah Titik Lewat untuk Step Ini")) AddVia();
         if (GUILayout.Button("Buat Trigger Area untuk Cutscene Ini")) CreateArea();
@@ -81,7 +78,6 @@ public sealed class StoryCutsceneDirectorEditor : Editor
             {
                 Handles.color = Color.magenta;
                 Handles.DrawWireDisc(previous.position, Vector3.up, 0.3f);
-                Handles.Label(previous.position + Vector3.up * .5f, "Step " + (i + 1) + " / Teleport Kedatangan");
             }
             Handles.color = Color.cyan;
             for (int j = 0; j <= via.arraySize; j++)
@@ -89,7 +85,6 @@ public sealed class StoryCutsceneDirectorEditor : Editor
                 var point = (j == via.arraySize ? step.FindPropertyRelative("destinationPoint") : via.GetArrayElementAtIndex(j)).objectReferenceValue as Transform;
                 if (point == null) continue;
                 if (previous != null) Handles.DrawDottedLine(previous.position, point.position, 4f);
-                Handles.Label(point.position + Vector3.up * .5f, "Step " + (i + 1) + " / " + (j == via.arraySize ? "Tujuan" : "Lewat " + (j + 1)));
                 previous = point;
             }
         }

@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// Empat sisi sudut pandang kamera yang mengelilingi karakter.
@@ -51,6 +53,17 @@ public class OctopathCamera : MonoBehaviour
     public Vector3 offset = new Vector3(0f, 8f, -8f);
 
     [Header("Follow")]
+    [Tooltip(
+        "ON: titik tumpu kamera selalu tepat di MC. Tidak ada look-ahead dan " +
+        "tidak ada kamera yang tertinggal ke kiri/kanan lalu memantul balik, " +
+        "termasuk saat kamera diputar mouse. Hanya naik-turun (tangga) yang " +
+        "dihaluskan sedikit. OFF: kamera mengikuti dengan Follow Speed dan Look Ahead."
+    )]
+    public bool lockOnTarget = true;
+
+    [Tooltip("Kehalusan naik-turun saat Lock On Target (tangga, lereng). Makin besar makin cepat.")]
+    [Min(1f)] public float verticalSmoothing = 14f;
+
     [Min(0f)]
     public float followSpeed = 8f;
 
@@ -84,6 +97,44 @@ public class OctopathCamera : MonoBehaviour
         "posisinya yang berputar. ON: rotasi kamera ikut berputar."
     )]
     public bool rotateCameraTransform = true;
+
+    [Header("Free View (kamera bebas)")]
+    [Tooltip(
+        "ON: kamera bisa diputar bebas (tahan klik kanan lalu geser mouse, " +
+        "tahan Q/E, atau stik kanan gamepad), dimiringkan naik-turun, dan " +
+        "di-zoom dengan scroll. Klik tengah mengembalikan sudut awal. " +
+        "OFF: 4 sisi tetap (Q/E memutar 90 derajat). Bisa dimatikan " +
+        "pemain di Pause > Settings > Free Camera."
+    )]
+    public bool freeView = true;
+
+    [Tooltip("Derajat putaran per piksel geseran mouse (klik kanan + geser).")]
+    [Min(0.01f)] public float mouseOrbitSensitivity = 0.2f;
+
+    [Tooltip("Derajat putaran per piksel gerakan mouse saat kursor dikunci (gaya Genshin, FieldCursor). Dikali Camera Sensitivity di Settings.")]
+    [Min(0.01f)] public float mouseLookSensitivity = 0.12f;
+
+    [Tooltip("Kecepatan putar saat Q/E ditahan (derajat per detik).")]
+    [Min(1f)] public float keyOrbitSpeed = 120f;
+
+    [Tooltip("Kecepatan putar stik kanan gamepad (derajat per detik).")]
+    [Min(1f)] public float stickOrbitSpeed = 150f;
+
+    [Tooltip(
+        "Batas miring kamera relatif sudut scene (derajat): x = paling datar, y = paling menunduk. " +
+        "Dibatasi supaya sprite karakter (billboard tegak) tetap menyatu dengan dunia 3D: " +
+        "terlalu datar menembus lantai, terlalu menunduk membuat sprite terlihat seperti kartu."
+    )]
+    public Vector2 pitchLimits = new Vector2(-9f, 16f);
+
+    [Tooltip("Batas zoom: x = paling dekat, y = paling jauh (1 = jarak scene).")]
+    public Vector2 zoomLimits = new Vector2(0.5f, 1.5f);
+
+    [Tooltip("Perubahan zoom per takik roda mouse. 0,1 dulu terlalu halus sehingga zoom tidak terasa.")]
+    [Min(0.01f)] public float scrollZoomStep = 0.2f;
+
+    [Tooltip("Kehalusan kamera mengikuti putaran bebas. Makin besar makin cepat.")]
+    [Min(1f)] public float freeRotationSharpness = 14f;
 
     [Header("Billboard Otomatis")]
     [Tooltip(
@@ -163,7 +214,24 @@ public class OctopathCamera : MonoBehaviour
     [Min(0.5f)]
     public float collisionZoomOutSpeed = 5f;
 
+    [Tooltip(
+        "Matikan pencegah tembus tembok selama cutscene supaya gerak kamera " +
+        "dan transisi cutscene mulus, tanpa kamera maju-mundur karena tembok."
+    )]
+    public bool disableClippingInCutscene = true;
+
+    [Tooltip(
+        "Setelah cutscene selesai, kamera maju ke jarak aman secara perlahan " +
+        "selama sekian detik (bukan loncat)."
+    )]
+    [Min(0f)]
+    public float cutsceneClipBlendTime = 0.8f;
+
+    private float clipBlendUntil = -1f;
+
     private Vector3 lookAhead;
+    private Vector3 lockedPivot;
+    private bool lockedPivotReady;
     private Vector3 lastTargetPosition;
     private float nextTargetSearchTime;
     private PlayerWalk trackedMovement;
@@ -175,6 +243,20 @@ public class OctopathCamera : MonoBehaviour
     private float baseRoll;
     private float currentYaw;
     private bool initialised;
+
+    // Free view: putaran relatif terhadap sisi Front scene, kemiringan, dan zoom
+    // pilihan pemain; applied* adalah nilai yang sedang dipakai (dihaluskan, dan
+    // kembali ke sudut scene selama cutscene supaya framing adegan tetap benar).
+    private float freeYaw;
+    private float pitchOffset;
+    private float zoom = 1f;
+    private float appliedPitch;
+    private float appliedZoom = 1f;
+    private bool freeInputThisFrame;
+    private bool orbitDragging;
+    private Transform cameraChild;
+    private Vector3 cameraChildBase;
+    private bool recacheCameraChild = true;
 
     private const float TeleportSnapDistance = 3f;
 
@@ -194,8 +276,13 @@ public class OctopathCamera : MonoBehaviour
     private float collisionToastUntil;
 #endif
 
-    /// <summary>Sisi kamera yang sedang aktif.</summary>
-    public CameraSide Side => side;
+    /// <summary>Sisi kamera yang sedang aktif (free view: sisi terdekat).</summary>
+    public CameraSide Side => IsFree
+        ? (CameraSide)(Mathf.RoundToInt(Mathf.Repeat(freeYaw, 360f) / 90f) % 4)
+        : side;
+
+    /// <summary>Free view aktif: komponen mengizinkan dan pemain tidak mematikannya.</summary>
+    public bool IsFree => freeView && GameSettings.FreeCamera;
 
     /// <summary>
     /// Rotasi untuk mengubah arah input pemain menjadi arah dunia.
@@ -231,6 +318,12 @@ public class OctopathCamera : MonoBehaviour
             return camera != null ? camera.YawOffset : 0f;
         }
     }
+
+    private Camera viewCamera;
+
+    /// <summary>Kamera yang merender rig ini (anak rig). Dipakai billboard sprite.</summary>
+    public Camera ViewCamera =>
+        viewCamera != null ? viewCamera : viewCamera = GetComponentInChildren<Camera>(true);
 
     /// <summary>Arah layar menjadi arah dunia.</summary>
     public static Vector3 ViewToWorld(Vector3 viewDirection)
@@ -372,12 +465,68 @@ public class OctopathCamera : MonoBehaviour
         initialised = true;
     }
 
+    /// <summary>
+    /// Pakai konfigurasi kamera scene pada rig persistent. Target tetap milik
+    /// player yang bertahan; state fokus, putaran, dan clipping lama direset.
+    /// Dipanggil sebelum rig scene duplikat menjalankan Awake/OnEnable.
+    /// </summary>
+    public void ApplySceneSettings(OctopathCamera source)
+    {
+        if (source == null || source == this)
+        {
+            return;
+        }
+
+        autoFindActivePlayer = source.autoFindActivePlayer;
+        targetSearchInterval = source.targetSearchInterval;
+        offset = source.offset;
+        followSpeed = source.followSpeed;
+        lookAheadDistance = source.lookAheadDistance;
+        lookAheadLerp = source.lookAheadLerp;
+        startSide = source.startSide;
+        allowPlayerRotation = source.allowPlayerRotation;
+        rotateLeftKey = source.rotateLeftKey;
+        rotateRightKey = source.rotateRightKey;
+        rotationSpeed = source.rotationSpeed;
+        rotateCameraTransform = source.rotateCameraTransform;
+        autoBillboardSprites = source.autoBillboardSprites;
+        focusTransitionDuration = source.focusTransitionDuration;
+        wallClippingPrevention = source.wallClippingPrevention;
+        pullInWhenBlocked = source.pullInWhenBlocked;
+        collisionLayers = source.collisionLayers.value != 0
+            ? source.collisionLayers
+            : LayerMask.GetMask("Default", "Obs");
+        wallClippingToggleKey = source.wallClippingToggleKey;
+        collisionPivotOffset = source.collisionPivotOffset;
+        collisionSphereOffset = source.collisionSphereOffset;
+        collisionRadius = source.collisionRadius;
+        minCollisionDistance = source.minCollisionDistance;
+        collisionZoomOutSpeed = source.collisionZoomOutSpeed;
+        disableClippingInCutscene = source.disableClippingInCutscene;
+        cutsceneClipBlendTime = source.cutsceneClipBlendTime;
+
+        source.CacheBaseRotation();
+        basePitch = source.basePitch;
+        baseYaw = source.baseYaw;
+        baseRoll = source.baseRoll;
+        initialised = true;
+        transform.rotation = Quaternion.Euler(basePitch, baseYaw, baseRoll);
+        focusOverride = null;
+        // PersistentPlayerRig menyalin posisi Main Camera scene setelah ini;
+        // posisi itu menjadi jarak dasar zoom yang baru.
+        recacheCameraChild = true;
+        SetSide(startSide, true);
+    }
+
     /// <summary>Pindah ke sisi tertentu.</summary>
     public void SetSide(CameraSide newSide, bool instant = false)
     {
         CacheBaseRotation();
 
         side = newSide;
+        // Free view: sudut dihitung dari putaran sekarang supaya kamera memilih
+        // jalan terpendek ke sisi tujuan.
+        freeYaw = freeYaw + Mathf.DeltaAngle(freeYaw, (int)newSide * 90f);
 
         if (instant)
         {
@@ -392,7 +541,7 @@ public class OctopathCamera : MonoBehaviour
     /// </summary>
     public void RotateSide(int steps)
     {
-        int next = ((int)side + steps) % 4;
+        int next = ((int)Side + steps) % 4;
 
         if (next < 0)
         {
@@ -490,7 +639,7 @@ public class OctopathCamera : MonoBehaviour
 
     private float TargetYaw()
     {
-        return baseYaw + (int)side * 90f;
+        return baseYaw + (IsFree ? freeYaw : (int)side * 90f);
     }
 
     private void ApplyRotation()
@@ -501,7 +650,7 @@ public class OctopathCamera : MonoBehaviour
         }
 
         transform.rotation = Quaternion.Euler(
-            basePitch,
+            basePitch + appliedPitch,
             currentYaw,
             baseRoll
         );
@@ -618,14 +767,17 @@ public class OctopathCamera : MonoBehaviour
 
         transform.position =
             active.position + RotatedOffset();
+        lockedPivot = active.position;
+        lockedPivotReady = true;
 
         ApplyRotation();
     }
 
     private Vector3 RotatedOffset()
     {
+        // Miring dan zoom berputar di sekitar target, jadi kamera mengorbit MC.
         return Quaternion.Euler(0f, currentYaw - baseYaw, 0f) *
-            offset;
+            (Quaternion.Euler(appliedPitch, 0f, 0f) * (offset * appliedZoom));
     }
 
     private void HandleRotationInput()
@@ -640,11 +792,32 @@ public class OctopathCamera : MonoBehaviour
             return;
         }
 
+        // Loading, layar hitam, dan pindah scene: sudut kamera tidak ikut gerakan
+        // mouse, jadi cutscene saat tiba mulai dari sudut awal scene.
+        if (FieldCursor.InTransition)
+        {
+            orbitDragging = false;
+            return;
+        }
+
         // Saat MC tidak bisa berjalan (minigame, dialog, panel konfirmasi),
         // sudut kamera juga dikunci. Lock Picking memakai tombol E untuk Pick.
         PlayerWalk walker = trackedMovement != null ? trackedMovement : FindMovementOnTarget(target);
         if (walker != null && !walker.enabled)
         {
+            return;
+        }
+
+        // Menu pause / jurnal menghentikan waktu: kamera ikut diam.
+        if (Time.timeScale <= 0f)
+        {
+            orbitDragging = false;
+            return;
+        }
+
+        if (IsFree)
+        {
+            HandleFreeInput();
             return;
         }
 
@@ -658,6 +831,194 @@ public class OctopathCamera : MonoBehaviour
         }
     }
 
+    /// <summary>Mouse (kursor terkunci) atau klik kanan + geser, Q/E ditahan, stik kanan, scroll, klik tengah.</summary>
+    private void HandleFreeInput()
+    {
+        float dt = Time.unscaledDeltaTime;
+        Vector2 drag = Vector2.zero;
+        Vector2 stick = Vector2.zero;
+        float scroll = 0f;
+        bool rightHeld, rightPressed, middlePressed;
+
+#if ENABLE_INPUT_SYSTEM
+        var mouse = UnityEngine.InputSystem.Mouse.current;
+        rightHeld = mouse != null && mouse.rightButton.isPressed;
+        rightPressed = mouse != null && mouse.rightButton.wasPressedThisFrame;
+        middlePressed = mouse != null && mouse.middleButton.wasPressedThisFrame;
+        if (mouse != null)
+        {
+            drag = mouse.delta.ReadValue();
+            float wheel = mouse.scroll.ReadValue().y;
+            scroll = Mathf.Abs(wheel) <= 3f ? wheel : Mathf.Clamp(wheel / 120f, -3f, 3f);
+        }
+
+        var pad = UnityEngine.InputSystem.Gamepad.current;
+        if (pad != null)
+        {
+            stick = pad.rightStick.ReadValue();
+            if (pad.rightStickButton.wasPressedThisFrame) middlePressed = true;
+        }
+#else
+        rightHeld = Input.GetMouseButton(1);
+        rightPressed = Input.GetMouseButtonDown(1);
+        middlePressed = Input.GetMouseButtonDown(2);
+        drag = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")) * 10f;
+        scroll = Input.mouseScrollDelta.y;
+#endif
+
+        bool overUi = !FieldCursor.IsLocked && PointerOverInteractiveUi();
+        if (rightPressed) orbitDragging = !overUi;
+        if (!rightHeld) orbitDragging = false;
+
+        float yawInput = 0f;
+        float pitchInput = 0f;
+        float sensitivity = GameSettings.CameraSensitivity;
+
+        if (FieldCursor.IsLocked)
+        {
+            // Gaya Genshin: kursor tersembunyi, mouse langsung memutar kamera.
+            // Frame pertama setelah kursor dikunci diabaikan (lompatan kursor ke tengah).
+            if (FieldCursor.LookReady)
+            {
+                yawInput += drag.x * mouseLookSensitivity * sensitivity;
+                pitchInput -= drag.y * mouseLookSensitivity * sensitivity;
+            }
+        }
+        else if (orbitDragging)
+        {
+            yawInput += drag.x * mouseOrbitSensitivity;
+            pitchInput -= drag.y * mouseOrbitSensitivity;
+        }
+
+        if (Input.GetKey(rotateLeftKey)) yawInput -= keyOrbitSpeed * dt;
+        if (Input.GetKey(rotateRightKey)) yawInput += keyOrbitSpeed * dt;
+
+        if (stick.sqrMagnitude > 0.04f)
+        {
+            yawInput += stick.x * stickOrbitSpeed * dt;
+            pitchInput -= stick.y * stickOrbitSpeed * 0.6f * dt;
+        }
+
+        if (Mathf.Abs(yawInput) > 0.0001f || Mathf.Abs(pitchInput) > 0.0001f)
+        {
+            freeYaw = Mathf.Repeat(freeYaw + yawInput + 180f, 360f) - 180f;
+            pitchOffset = Mathf.Clamp(pitchOffset + pitchInput, pitchLimits.x, pitchLimits.y);
+            freeInputThisFrame = true;
+        }
+
+        if (!overUi && Mathf.Abs(scroll) > 0.0001f)
+        {
+            zoom = Mathf.Clamp(zoom - scroll * scrollZoomStep, zoomLimits.x, zoomLimits.y);
+        }
+
+        if (middlePressed)
+        {
+            ResetView();
+        }
+    }
+
+    // Hanya tombol/daftar gulir yang menahan klik kanan dan scroll; panel HUD biasa
+    // (minimap, tracker) tidak, supaya zoom tetap jalan saat kursor terlihat.
+    private static readonly List<RaycastResult> uiHits = new List<RaycastResult>();
+    private static bool PointerOverInteractiveUi()
+    {
+        EventSystem events = EventSystem.current;
+        if (events == null || !events.IsPointerOverGameObject()) return false;
+        var pointer = new PointerEventData(events) { position = Input.mousePosition };
+#if ENABLE_INPUT_SYSTEM
+        if (UnityEngine.InputSystem.Mouse.current != null) pointer.position = UnityEngine.InputSystem.Mouse.current.position.ReadValue();
+#endif
+        uiHits.Clear();
+        events.RaycastAll(pointer, uiHits);
+        foreach (RaycastResult hit in uiHits)
+        {
+            if (hit.gameObject == null) continue;
+            if (hit.gameObject.GetComponentInParent<UnityEngine.UI.Selectable>() != null ||
+                hit.gameObject.GetComponentInParent<UnityEngine.UI.ScrollRect>() != null) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Putaran bebas relatif sisi Front (derajat), untuk disimpan/dipulihkan cutscene.</summary>
+    public float FreeYaw => freeYaw;
+
+    public void SetFreeYaw(float yaw, bool instant = false)
+    {
+        freeYaw = yaw;
+        side = Side;
+        if (instant)
+        {
+            currentYaw = TargetYaw();
+            ApplyRotation();
+            SnapToTarget();
+        }
+    }
+
+    /// <summary>Sudut, kemiringan, dan zoom pilihan pemain (disimpan sebelum battle).</summary>
+    public struct View
+    {
+        public float freeYaw;
+        public float pitch;
+        public float zoom;
+        public CameraSide side;
+    }
+
+    public View CaptureView() =>
+        new View { freeYaw = freeYaw, pitch = pitchOffset, zoom = zoom, side = side };
+
+    /// <summary>
+    /// Pulihkan sudut pemain tanpa transisi. Dipanggil setelah scene asal battle
+    /// dimuat ulang, karena ApplySceneSettings mengembalikan kamera ke sisi awal scene.
+    /// </summary>
+    public void RestoreView(View view)
+    {
+        freeYaw = view.freeYaw;
+        side = view.side;
+        pitchOffset = appliedPitch = Mathf.Clamp(view.pitch, pitchLimits.x, pitchLimits.y);
+        zoom = appliedZoom = Mathf.Clamp(view.zoom, zoomLimits.x, zoomLimits.y);
+        currentYaw = TargetYaw();
+        ApplyRotation();
+        SnapToTarget();
+    }
+
+    /// <summary>Kembali ke sudut, kemiringan, dan jarak awal scene.</summary>
+    public void ResetView()
+    {
+        freeYaw = freeYaw + Mathf.DeltaAngle(freeYaw, (int)startSide * 90f);
+        side = startSide;
+        pitchOffset = 0f;
+        zoom = 1f;
+    }
+
+    // Kemiringan dan zoom pemain; selama cutscene kembali ke sudut scene.
+    private void UpdatePitchAndZoom()
+    {
+        bool cutscene = StoryCutsceneDirector.IsAnyCutscenePlaying || !IsFree;
+        float wantedPitch = cutscene ? 0f : pitchOffset;
+        float wantedZoom = cutscene ? 1f : zoom;
+        float factor = 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime);
+        appliedPitch = Mathf.Abs(appliedPitch - wantedPitch) < 0.01f ? wantedPitch : Mathf.Lerp(appliedPitch, wantedPitch, factor);
+        appliedZoom = Mathf.Abs(appliedZoom - wantedZoom) < 0.001f ? wantedZoom : Mathf.Lerp(appliedZoom, wantedZoom, factor);
+
+        if (cameraChild == null)
+        {
+            Camera childCamera = GetComponentInChildren<Camera>(true);
+            cameraChild = childCamera != null && childCamera.transform != transform ? childCamera.transform : null;
+            recacheCameraChild = true;
+        }
+
+        if (cameraChild == null) return;
+
+        if (recacheCameraChild)
+        {
+            cameraChildBase = cameraChild.localPosition;
+            recacheCameraChild = false;
+        }
+
+        cameraChild.localPosition = cameraChildBase * appliedZoom;
+    }
+
     private void UpdateYaw()
     {
         float wanted = TargetYaw();
@@ -668,8 +1029,10 @@ public class OctopathCamera : MonoBehaviour
         }
         else
         {
+            // Putaran bebas pemain lebih responsif daripada perpindahan sisi.
+            float speed = freeInputThisFrame ? freeRotationSharpness : rotationSpeed;
             float factor =
-                1f - Mathf.Exp(-rotationSpeed * Time.deltaTime);
+                1f - Mathf.Exp(-speed * Time.deltaTime);
 
             currentYaw = Mathf.LerpAngle(
                 currentYaw,
@@ -686,8 +1049,10 @@ public class OctopathCamera : MonoBehaviour
         transform.position -= collisionPull;
         collisionPull = Vector3.zero;
 
+        freeInputThisFrame = false;
         HandleRotationInput();
         HandleWallClippingToggle();
+        UpdatePitchAndZoom();
         UpdateYaw();
 
         if (
@@ -743,6 +1108,11 @@ public class OctopathCamera : MonoBehaviour
             lookAheadFactor
         );
 
+        if (lockOnTarget)
+        {
+            lookAhead = Vector3.zero;
+        }
+
         Vector3 desiredPosition =
             active.position + RotatedOffset() + lookAhead;
 
@@ -765,7 +1135,25 @@ public class OctopathCamera : MonoBehaviour
             if (t >= 1f)
             {
                 transitionElapsed = -1f;
+                lockedPivot = active.position;
+                lockedPivotReady = true;
             }
+        }
+        else if (lockOnTarget)
+        {
+            // Titik tumpu tepat di MC (X/Z dikunci, Y sedikit dihaluskan), lalu
+            // offset putaran ditambahkan sesudahnya: putaran dan posisi selalu
+            // satu frame yang sama, jadi MC tetap di tengah tanpa efek memantul.
+            Vector3 goal = active.position;
+            if (!lockedPivotReady || Mathf.Abs(goal.y - lockedPivot.y) > 2.5f)
+            {
+                lockedPivot = goal;
+                lockedPivotReady = true;
+            }
+
+            float verticalFactor = 1f - Mathf.Exp(-verticalSmoothing * Time.deltaTime);
+            lockedPivot = new Vector3(goal.x, Mathf.Lerp(lockedPivot.y, goal.y, verticalFactor), goal.z);
+            transform.position = lockedPivot + RotatedOffset();
         }
         else
         {
@@ -815,7 +1203,17 @@ public class OctopathCamera : MonoBehaviour
     /// </summary>
     private void ApplyWallClippingPrevention(Transform active)
     {
-        if (!wallClippingPrevention && collisionDistance < 0f)
+        // Selama cutscene pencegah tembus tembok tidak dipakai; kamera kembali
+        // pelan ke jarak penuh dan, setelah cutscene, maju lagi secara halus.
+        bool cutscene = disableClippingInCutscene && StoryCutsceneDirector.IsAnyCutscenePlaying;
+        if (cutscene)
+        {
+            clipBlendUntil = Time.time + cutsceneClipBlendTime;
+        }
+
+        bool clipping = wallClippingPrevention && !cutscene;
+
+        if (!clipping && collisionDistance < 0f)
         {
             return;
         }
@@ -834,7 +1232,7 @@ public class OctopathCamera : MonoBehaviour
 
         Vector3 direction = toSphere / fullDistance;
 
-        float wanted = wallClippingPrevention
+        float wanted = clipping
             ? FindCollisionDistance(pivot, direction, fullDistance, active)
             : fullDistance;
 
@@ -844,7 +1242,16 @@ public class OctopathCamera : MonoBehaviour
 
         if (wanted <= current)
         {
-            current = wanted;
+            if (Time.time < clipBlendUntil && cutsceneClipBlendTime > 0f)
+            {
+                // Baru keluar dari cutscene: maju ke jarak aman dengan halus.
+                float inFactor = 1f - Mathf.Exp(-6f * Time.deltaTime);
+                current = Mathf.Lerp(current, wanted, inFactor);
+            }
+            else
+            {
+                current = wanted;
+            }
         }
         else
         {
@@ -857,7 +1264,7 @@ public class OctopathCamera : MonoBehaviour
             // lewat ke balik tembok tipis), langsung loncat ke jarak
             // tujuan supaya tidak ada frame yang berada di dalam tembok.
             bool pathBlocked =
-                wallClippingPrevention &&
+                clipping &&
                 Physics.SphereCast(
                     pivot + direction * current,
                     collisionRadius,

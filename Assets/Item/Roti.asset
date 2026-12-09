@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Roti
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: Roti
-  itemName: Roti
+  itemName: Bread
   description: 
   icon: {fileID: 21300000, guid: 92eb0f23ce3b7ed498bb84605e03c2c8, type: 3}
   canStack: 0

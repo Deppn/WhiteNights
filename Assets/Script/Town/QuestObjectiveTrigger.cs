@@ -54,6 +54,9 @@ public sealed class QuestObjectiveTrigger : MonoBehaviour
 
     private bool AlreadyUsed => PlayerPrefs.GetInt(SaveKey, 0) == 1;
 
+    /// <summary>Objektif ini sudah dihitung (dipakai Wayfinding untuk mencari titik berikutnya).</summary>
+    public bool IsUsed => AlreadyUsed;
+
     private void OnEnable()
     {
         QuestManager.QuestChanged += OnQuestChanged;
@@ -130,7 +133,7 @@ public sealed class QuestObjectiveTrigger : MonoBehaviour
             promptShown = true;
         }
 
-        if (InteractPressedThisFrame())
+        if (InteractionChoice.Pressed(this, interactionPrompt, name))
         {
             Fire();
         }

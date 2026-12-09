@@ -2,6 +2,14 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
+// Serangan khusus bos (EnemyBattle.specialRotation). Angka tetap supaya prefab tidak berubah.
+public enum BossSpecial
+{
+    HammerQte = 0,
+    SurvivorSwarm = 1,
+    ClickTargets = 2
+}
+
 // Empat musuh pada Tabel 3.7 proposal. Nilai lama (ShadowGuardian = 1,
 // ThreeFacedShadow = 2) sengaja dipertahankan angkanya supaya prefab
 // yang sudah tersimpan tidak berubah peran diam-diam saat Unity membaca
@@ -50,6 +58,8 @@ public class EnemyBattle : MonoBehaviour
 
     private int defDebuffAmount;
     private int defDebuffTurnsRemaining;
+    private int atkDebuffAmount;
+    private int atkDebuffTurnsRemaining;
 
     [Header("Jurus")]
     [Tooltip(
@@ -60,6 +70,46 @@ public class EnemyBattle : MonoBehaviour
     public EnemyRole role = EnemyRole.Custom;
 
     public List<SkillData> moves = new List<SkillData>();
+
+    [Header("Bos Rahasia")]
+    [Tooltip("ON: intent (rencana aksi berikutnya) musuh ini tidak ditampilkan.")]
+    public bool hideIntent = false;
+
+    [Tooltip("Jumlah QTE beruntun dalam satu giliran musuh ini. Tiap QTE yang gagal = satu serangan masuk.")]
+    [Min(1)]
+    public int qteBarrage = 1;
+
+    [Tooltip("ON: saat HP habis musuh tidak mati, tetapi mengalah (tetap berdiri).")]
+    public bool yieldsInsteadOfDying = false;
+
+    [Tooltip("Teks yang muncul di atas musuh saat mengalah.")]
+    public string yieldLabel = "Yields";
+
+    [Tooltip("Sprite yang dipakai saat mengalah, mis. menghadap depan. Boleh kosong.")]
+    public Sprite yieldSprite;
+
+    [Tooltip(
+        "Urutan serangan bos per giliran, diulang terus. Kosong = serangan biasa. " +
+        "HammerQte = QTE palu (Qte Barrage), SurvivorSwarm = minigame bertahan ala Vampire Survivors, " +
+        "ClickTargets = Pop Quiz, klik lingkaran yang muncul acak di layar."
+    )]
+    public List<BossSpecial> specialRotation = new List<BossSpecial>();
+
+    [Tooltip("Persen HP maksimum yang hilang dari setiap anggota party yang berdiri tiap kali terkena di minigame serangan khusus.")]
+    [Range(0f, 50f)]
+    public float specialHitPercent = 4f;
+
+    private int specialIndex;
+
+    public bool HasSpecials => specialRotation != null && specialRotation.Count > 0;
+
+    /// <summary>Serangan khusus giliran ini, lalu maju ke berikutnya di urutan.</summary>
+    public BossSpecial NextSpecial()
+    {
+        BossSpecial special = specialRotation[specialIndex % specialRotation.Count];
+        specialIndex++;
+        return special;
+    }
 
     private Animator animator;
     private Coroutine actionRoutine;
@@ -76,8 +126,8 @@ public class EnemyBattle : MonoBehaviour
 
     // Fase bos (Dream Dragon): 1 normal, 2 Enrage (HP <= 50%), 3 (HP <= 35%).
     // Fase hanya naik; pergantiannya memakai satu giliran bos.
-    public const float EnragePercent = 50f;
-    public const float FinalPhasePercent = 35f;
+    public static float EnragePercent => BattleRules.Current.enragePercent;
+    public static float FinalPhasePercent => BattleRules.Current.finalPhasePercent;
     private bool shelvesFallen;
 
     public int Phase { get; private set; } = 1;
@@ -95,6 +145,9 @@ public class EnemyBattle : MonoBehaviour
     public int CurrentHP => currentHP;
     public bool IsDead => isDead;
 
+    // Level hasil EnemyScaling (0 = statistik prefab apa adanya).
+    public int Level { get; set; }
+
     // True selama animasi serangan masih berjalan (sampai clip habis).
     public bool IsActing => actionRoutine != null;
 
@@ -103,6 +156,9 @@ public class EnemyBattle : MonoBehaviour
 
     public int CurrentDef =>
         Mathf.Max(0, baseDef - defDebuffAmount);
+
+    public int CurrentAtk =>
+        Mathf.Max(1, baseAtk - atkDebuffAmount);
 
     void Start()
     {
@@ -337,6 +393,7 @@ public class EnemyBattle : MonoBehaviour
     // tanda supaya pemain sempat Defend atau memakai Guard Order.
     public void Charge(SkillData move)
     {
+        AudioDirector.Play("enemy_charge", 0.8f);
         BattleCamera.Action(this, false);
         BattleHitReaction reaction = BattleHitReaction.For(this);
         reaction.Flash(0.45f, 0.3f);
@@ -509,6 +566,25 @@ public class EnemyBattle : MonoBehaviour
 
     // Debuff DEF tidak saling menimpa: yang lebih kuat dan lebih lama yang
     // dipakai (mis. Fenn's Spare Glasses -20% tidak melemahkan Break Guard -40%).
+    /// <summary>
+    /// Pengali serangan musuh ke party (31 Okt, playtest): dulu satu pukulan Lv 1 hanya
+    /// ±7% HP, jadi menahan serangan (Corin) tidak terasa perlu.
+    /// </summary>
+    public static float DamageScale => BattleRules.Current.enemyDamageScale;
+
+    private float exposedMultiplier = 1f;
+    private int exposedTurnsRemaining;
+
+    /// <summary>Titik lemah ditemukan (Analyze): sementara menerima damage lebih besar.</summary>
+    public bool IsExposed => exposedTurnsRemaining > 0;
+
+    public void ApplyExposed(float percent, int turns)
+    {
+        exposedMultiplier = Mathf.Max(IsExposed ? exposedMultiplier : 1f, 1f + percent / 100f);
+        exposedTurnsRemaining = Mathf.Max(exposedTurnsRemaining, turns);
+        BattleHitReaction.For(this).Label("Weak point: +" + Mathf.RoundToInt(percent) + "% damage", new Color(1f, 0.85f, 0.4f));
+    }
+
     public void ApplyDefDebuff(float percent, int turns)
     {
         defDebuffAmount = Mathf.Max(defDebuffTurnsRemaining > 0 ? defDebuffAmount : 0, Mathf.RoundToInt(baseDef * percent / 100f));
@@ -516,8 +592,26 @@ public class EnemyBattle : MonoBehaviour
         BattleHitReaction.For(this).Label("DEF -" + Mathf.RoundToInt(percent) + "%", new Color(0.75f, 0.6f, 1f));
     }
 
+    // Debuff ATK (Wren): sama seperti DEF, yang lebih kuat dan lebih lama yang dipakai.
+    public void ApplyAtkDebuff(float percent, int turns)
+    {
+        atkDebuffAmount = Mathf.Max(atkDebuffTurnsRemaining > 0 ? atkDebuffAmount : 0, Mathf.RoundToInt(baseAtk * percent / 100f));
+        atkDebuffTurnsRemaining = Mathf.Max(atkDebuffTurnsRemaining, turns);
+        BattleHitReaction.For(this).Label("ATK -" + Mathf.RoundToInt(percent) + "%", new Color(0.55f, 0.8f, 1f));
+    }
+
     public void TickStatusTurn()
     {
+        if (exposedTurnsRemaining > 0 && --exposedTurnsRemaining <= 0)
+        {
+            exposedMultiplier = 1f;
+        }
+
+        if (atkDebuffTurnsRemaining > 0 && --atkDebuffTurnsRemaining <= 0)
+        {
+            atkDebuffAmount = 0;
+        }
+
         if (defDebuffTurnsRemaining > 0)
         {
             defDebuffTurnsRemaining--;
@@ -536,6 +630,18 @@ public class EnemyBattle : MonoBehaviour
             return;
         }
 
+        // Titik lemah (Analyze): semua damage dari party lebih besar.
+        if (IsExposed && damage > 0)
+        {
+            damage = Mathf.RoundToInt(damage * exposedMultiplier);
+        }
+
+        // Cheat One Hit (menu Select Day): pukulan apa pun menghabiskan HP.
+        if (BattleCheats.OneHit && damage > 0)
+        {
+            damage = Mathf.Max(damage, currentHP);
+        }
+
         currentHP -= damage;
 
         BattleHitReaction.For(this).Hit(damage, damage >= maxHP * 0.2f);
@@ -548,7 +654,11 @@ public class EnemyBattle : MonoBehaviour
 
             Debug.Log($"{characterName} Dead");
 
-            if (animator != null)
+            if (yieldsInsteadOfDying)
+            {
+                ShowYield();
+            }
+            else if (animator != null)
             {
                 animator.SetTrigger("Die");
             }
@@ -563,13 +673,29 @@ public class EnemyBattle : MonoBehaviour
         }
     }
 
+    // Mengalah, bukan kalah: tetap berdiri, menghadap depan, dan sedikit
+    // menunduk tanpa efek mati.
+    private void ShowYield()
+    {
+        SpriteFrameLoop loop = GetComponentInChildren<SpriteFrameLoop>();
+        if (loop != null) loop.enabled = false;
+
+        SpriteRenderer sprite = GetComponentInChildren<SpriteRenderer>();
+        if (sprite != null && yieldSprite != null) sprite.sprite = yieldSprite;
+
+        BattleHitReaction.For(this).Label(yieldLabel, new Color(0.95f, 0.88f, 0.62f));
+    }
+
     // DEF anggota party ikut mengurangi damage, sama seperti DEF musuh
     // pada PlayerBattle.CalculateDamage -- sesuai subbab 2.2.7 proposal:
     // "DEF mengurangi dampak serangan yang diterima".
     private int CalculateDamage(SkillData move, int targetDef)
     {
+        // Fury: battle yang berlarut membuat musuh makin ganas (BattleManager).
+        // Bos berfase memakai Enrage/Frenzy-nya sendiri.
+        float fury = BattleManager.instance != null && !HasPhases ? BattleManager.instance.EnemyFury : 1f;
         int raw =
-            Mathf.RoundToInt(baseAtk * move.damageMultiplier) - targetDef;
+            Mathf.RoundToInt(CurrentAtk * move.damageMultiplier * fury * DamageScale) - targetDef;
 
         return Mathf.Max(1, raw);
     }

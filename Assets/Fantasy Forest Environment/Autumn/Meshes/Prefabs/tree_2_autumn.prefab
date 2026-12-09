@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4268771862422482}
   - component: {fileID: 205170065383754714}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_2_autumn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78,7 +78,7 @@ GameObject:
   - component: {fileID: 33477306776521054}
   - component: {fileID: 23703942255863186}
   - component: {fileID: 64122051214795178}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_2_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -173,7 +173,7 @@ GameObject:
   - component: {fileID: 33743055225436882}
   - component: {fileID: 23639806327406006}
   - component: {fileID: 64136057360140008}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_2_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 33233878130524456}
   - component: {fileID: 23125196647996972}
   - component: {fileID: 64708978636518988}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_2_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -362,7 +362,7 @@ GameObject:
   - component: {fileID: 5995138535876254648}
   - component: {fileID: 8190243008568781450}
   - component: {fileID: 1635832987068811546}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tree_2_Billboard_Autumn(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

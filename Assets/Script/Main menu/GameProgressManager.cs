@@ -57,6 +57,32 @@ public sealed class GameProgressManager : MonoBehaviour
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
         SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+        WatchInventory(null);
+    }
+
+    // Isi tas disimpan setiap kali berubah. Tanda "item sudah diambil" langsung masuk
+    // PlayerPrefs, sedangkan isi tas dulu hanya disimpan saat pindah scene: Continue
+    // setelah keluar game memulihkan tas lama sementara itemnya sudah hilang dari dunia.
+    private InventoryManager watchedInventory;
+
+    private void Update()
+    {
+        if (InventoryManager.Instance != watchedInventory) WatchInventory(InventoryManager.Instance);
+    }
+
+    private void WatchInventory(InventoryManager inventory)
+    {
+        if (watchedInventory != null) watchedInventory.InventoryChanged -= OnInventoryChanged;
+        watchedInventory = inventory;
+        if (watchedInventory != null) watchedInventory.InventoryChanged += OnInventoryChanged;
+    }
+
+    private void OnInventoryChanged()
+    {
+        Scene active = SceneManager.GetActiveScene();
+        if (CurrentData == null || !CurrentData.hasStarted || !active.IsValid() || IsMainMenu(active.name)) return;
+        CaptureInventoryIntoCurrentData();
+        WriteCurrentSaveToDisk();
     }
 
     public void SetMainMenuSceneName(string sceneName)
@@ -94,6 +120,15 @@ public sealed class GameProgressManager : MonoBehaviour
             CurrentData.hasPlayerTransform = false;
         }
 
+        // Save lama yang terlanjur menunjuk scene battle (keluar game di tengah battle):
+        // lanjut dari tujuan Retreat (BattleRules) karena encounter-nya sudah hilang.
+        if (BattleState.IsBattleScene(CurrentData.sceneName))
+        {
+            CurrentData.sceneName = BattleRules.Current.retreatScene;
+            CurrentData.spawnId = BattleRules.Current.retreatSpawnId;
+            CurrentData.hasPlayerTransform = false;
+        }
+
         if (!Application.CanStreamedLevelBeLoaded(CurrentData.sceneName))
         {
             Debug.LogWarning(
@@ -127,6 +162,8 @@ public sealed class GameProgressManager : MonoBehaviour
             return false;
         }
 
+        BattleState.ResetSession();
+        FieldTutorial.ResetForNewGame();
         DeleteSaveFileOnly();
 
         CurrentData = new GameSaveData
@@ -154,6 +191,7 @@ public sealed class GameProgressManager : MonoBehaviour
         }
 
         sceneName = saveData.sceneName;
+        BattleState.ResetSession();
 
         /*
          * Spawn ID lebih aman daripada posisi dunia ketika setiap scene
@@ -295,6 +333,22 @@ public sealed class GameProgressManager : MonoBehaviour
             return;
         }
 
+        // Scene battle bukan titik lanjut: tanpa data encounter, Continue memuat musuh lain
+        // dan setelah menang tidak tahu harus kembali ke mana. Save tetap menunjuk scene
+        // field tempat battle dimulai, jadi Continue kembali ke sana. Ruang rahasia Darius
+        // (Easter) juga bukan titik lanjut (titik kembalinya hanya ada di memori).
+        if (BattleState.IsBattleScene(sceneName) || sceneName == SecretRoomScene)
+        {
+            // Isi tas tetap disimpan (hadiah battle), titik lanjutnya tidak.
+            if (CurrentData != null && CurrentData.hasStarted)
+            {
+                CaptureInventoryIntoCurrentData();
+                WriteCurrentSaveToDisk();
+            }
+
+            return;
+        }
+
         if (CurrentData == null)
         {
             CurrentData = new GameSaveData();
@@ -320,11 +374,40 @@ public sealed class GameProgressManager : MonoBehaviour
             }
         }
 
+        // Spawn ID harus milik scene yang disimpan. Perjalanan yang tidak lewat portal (cahaya
+        // putih dari ruang Darius, kembali dari battle, Select Day) tidak memperbarui spawn,
+        // sehingga dulu tersimpan mis. "Dungeon 1.2" dengan spawn Forest dan Continue jatuh
+        // keluar map. Bila tidak cocok, pakai spawn point terdekat dari posisi pemain.
+        CurrentData.spawnId = SpawnInScene(sceneName, CurrentData.spawnId,
+            CurrentData.hasPlayerTransform ? CurrentData.playerPosition : (Vector3?)null);
+
         CurrentData.savedAtLocal = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
 
         CaptureInventoryIntoCurrentData();
 
         WriteCurrentSaveToDisk();
+    }
+
+    private const string SecretRoomScene = "Easter";
+
+    private static string SpawnInScene(string sceneName, string spawnId, Vector3? near)
+    {
+        Scene scene = SceneManager.GetSceneByName(sceneName);
+        if (!scene.IsValid() || !scene.isLoaded) return spawnId;
+
+        if (!string.IsNullOrWhiteSpace(spawnId))
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (SceneSpawnPoint point in root.GetComponentsInChildren<SceneSpawnPoint>(true))
+                {
+                    if (point != null && string.Equals(point.SpawnId, spawnId, StringComparison.OrdinalIgnoreCase)) return spawnId;
+                }
+            }
+        }
+
+        SceneSpawnPoint nearest = PersistentPlayerRig.NearestSpawnPoint(scene, near);
+        return nearest != null ? nearest.SpawnId : spawnId;
     }
 
     private void CaptureInventoryIntoCurrentData()

@@ -75,6 +75,10 @@ public class PersistentPlayerRig : MonoBehaviour
 
     private bool isFrozenForBattle;
     public bool IsFrozenForBattle => isFrozenForBattle;
+    /// <summary>Spawn Id terakhir yang dipakai untuk masuk scene (mis. Forest_FromVillage).</summary>
+    public string LastArrivalSpawnId { get; private set; } = string.Empty;
+
+    public bool IsSpawning => !string.IsNullOrWhiteSpace(pendingSpawnId) || teleportCoroutine != null;
 
     public GameObject PlayerObject
     {
@@ -98,12 +102,20 @@ public class PersistentPlayerRig : MonoBehaviour
     {
         if (Instance != null && Instance != this)
         {
+            // Rig dari menu tetap hidup, tetapi kamera mengikuti pengaturan
+            // scene tujuan sebelum rig lokalnya dihapus. Ini juga berlaku
+            // saat ada pending spawn atau kembali dari battle.
+            Instance.UseSceneCameraSettings(this);
+
             /*
              * Jika prefab PersistentPlayerRig lama masih diletakkan di Scene 1,
              * gunakan posisi Player scene tersebut sebagai posisi awal sebelum
              * menghancurkan rig duplikatnya.
              */
             Instance.UseDuplicateRigAsFirstSpawn(this);
+            // Jangan biarkan kamera duplikat menjalankan OnEnable dan
+            // mengambil singleton/target sebelum Destroy di akhir frame.
+            gameObject.SetActive(false);
             Destroy(gameObject);
             return;
         }
@@ -472,6 +484,26 @@ public class PersistentPlayerRig : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Pindahkan pemain dengan kaki tepat di titik (sama seperti Spawn Point).
+    /// RestoreSavedPose menaruh pivot di titik itu; untuk titik di permukaan tanah
+    /// kaki jadi terbenam setengah tinggi badan dan pemain jatuh menembus map.
+    /// </summary>
+    public bool PlaceFeetAt(Vector3 feetPosition, Quaternion rotation)
+    {
+        FindReferencesAutomatically();
+
+        if (playerRoot == null)
+        {
+            return RestoreSavedPose(feetPosition, rotation);
+        }
+
+        return RestoreSavedPose(
+            CalculateTargetPlayerPivot(feetPosition, rotation),
+            rotation
+        );
+    }
+
     public void QueueSpawn(string spawnId)
     {
         if (string.IsNullOrWhiteSpace(spawnId))
@@ -485,6 +517,7 @@ public class PersistentPlayerRig : MonoBehaviour
         }
 
         pendingSpawnId = spawnId.Trim();
+        LastArrivalSpawnId = pendingSpawnId;
 
         if (showDebugLog)
         {
@@ -534,6 +567,15 @@ public class PersistentPlayerRig : MonoBehaviour
                 BattleState.playerPosition,
                 BattleState.playerRotation
             );
+
+            // Rig scene ini baru saja mengembalikan kamera ke sisi awal scene
+            // (UseSceneCameraSettings); pakai lagi sudut sebelum battle.
+            if (BattleState.hasCameraView && OctopathCamera.Instance != null)
+            {
+                OctopathCamera.Instance.RestoreView(BattleState.cameraView);
+            }
+
+            BattleState.hasCameraView = false;
         }
 
         if (string.IsNullOrWhiteSpace(pendingSpawnId))
@@ -552,6 +594,42 @@ public class PersistentPlayerRig : MonoBehaviour
                 pendingSpawnId
             )
         );
+    }
+
+    private void UseSceneCameraSettings(PersistentPlayerRig sceneRig)
+    {
+        OctopathCamera sceneFollow =
+            sceneRig.GetComponentInChildren<OctopathCamera>(true);
+        OctopathCamera persistentFollow =
+            GetComponentInChildren<OctopathCamera>(true);
+
+        if (sceneFollow == null || persistentFollow == null)
+        {
+            return;
+        }
+
+        sceneRig.FindReferencesAutomatically();
+        FindReferencesAutomatically();
+
+        if (sceneRig.mainCamera != null && mainCamera != null)
+        {
+            // Posisi child Main Camera juga merupakan bagian framing,
+            // terpisah dari offset dan rotasi komponen CameraRig.
+            Vector3 relativePosition = sceneFollow.transform.InverseTransformPoint(
+                sceneRig.mainCamera.transform.position);
+            Quaternion relativeRotation = Quaternion.Inverse(sceneFollow.transform.rotation) *
+                sceneRig.mainCamera.transform.rotation;
+
+            persistentFollow.ApplySceneSettings(sceneFollow);
+            mainCamera.CopyFrom(sceneRig.mainCamera);
+            mainCamera.transform.SetPositionAndRotation(
+                persistentFollow.transform.TransformPoint(relativePosition),
+                persistentFollow.transform.rotation * relativeRotation);
+        }
+        else
+        {
+            persistentFollow.ApplySceneSettings(sceneFollow);
+        }
     }
 
     private void UseDuplicateRigAsFirstSpawn(
@@ -729,17 +807,26 @@ public class PersistentPlayerRig : MonoBehaviour
 
         if (spawnPoint == null)
         {
-            Debug.LogError(
+            // Spawn ID milik scene lain (mis. save lama yang menyimpan scene Vault dengan
+            // spawn Forest): jangan biarkan pemain di posisi sembarang di luar map. Pakai
+            // spawn point scene ini yang paling dekat dengan posisi terakhir yang tersimpan.
+            spawnPoint = NearestSpawnPoint(loadedScene, SavedPositionFor(loadedScene.name));
+
+            Debug.LogWarning(
                 $"[PersistentPlayerRig] Spawn Point " +
                 $"'{requestedSpawnId}' tidak ditemukan di " +
-                $"scene '{loadedScene.name}'.",
+                $"scene '{loadedScene.name}'. " +
+                (spawnPoint != null ? $"Memakai '{spawnPoint.SpawnId}'." : "Tidak ada spawn point lain."),
                 this
             );
 
-            pendingSpawnId = string.Empty;
-            teleportCoroutine = null;
+            if (spawnPoint == null)
+            {
+                pendingSpawnId = string.Empty;
+                teleportCoroutine = null;
 
-            yield break;
+                yield break;
+            }
         }
 
         /*
@@ -1054,6 +1141,38 @@ public class PersistentPlayerRig : MonoBehaviour
         }
 
         return null;
+    }
+
+    // Posisi pemain di save untuk scene ini (bila ada), untuk memilih spawn cadangan terdekat.
+    private static Vector3? SavedPositionFor(string sceneName)
+    {
+        GameSaveData data = GameProgressManager.Instance != null ? GameProgressManager.Instance.CurrentData : null;
+        if (data == null || !data.hasPlayerTransform || data.sceneName != sceneName) return null;
+        return data.playerPosition;
+    }
+
+    /// <summary>Spawn point di scene ini yang paling dekat dengan posisi (atau yang pertama bila tidak ada posisi).</summary>
+    public static SceneSpawnPoint NearestSpawnPoint(Scene scene, Vector3? near)
+    {
+        if (!scene.IsValid() || !scene.isLoaded) return null;
+
+        SceneSpawnPoint best = null;
+        float bestDistance = float.MaxValue;
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            foreach (SceneSpawnPoint point in root.GetComponentsInChildren<SceneSpawnPoint>(true))
+            {
+                if (point == null || string.IsNullOrWhiteSpace(point.SpawnId)) continue;
+                float distance = near.HasValue ? (point.transform.position - near.Value).sqrMagnitude : 0f;
+                if (best == null || distance < bestDistance)
+                {
+                    best = point;
+                    bestDistance = distance;
+                }
+            }
+        }
+
+        return best;
     }
 
     private bool[] DisableTeleportBehaviours()

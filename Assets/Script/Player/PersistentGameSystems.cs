@@ -76,6 +76,8 @@ public class PersistentGameSystems : MonoBehaviour
         LoadSceneMode loadSceneMode
     )
     {
+        RemoveDuplicateEventSystems(scene);
+
         if (!showDebugLog)
         {
             return;
@@ -85,6 +87,42 @@ public class PersistentGameSystems : MonoBehaviour
             $"PersistentGameSystems berhasil masuk ke scene: {scene.name}",
             this
         );
+    }
+
+    /*
+     * EventSystem milik sistem persistent ikut ke setiap scene. Scene yang
+     * punya EventSystem sendiri (Battle, Mainmenu) memakai miliknya, dan
+     * yang persistent dimatikan selama scene itu aktif. Jangan dibalik:
+     * Mainmenu menghapus sistem persistent saat dibuka, jadi kalau EventSystem
+     * scene yang dimatikan, menu tidak bisa diklik sama sekali.
+     */
+    private void RemoveDuplicateEventSystems(Scene scene)
+    {
+        UnityEngine.EventSystems.EventSystem own =
+            GetComponentInChildren<UnityEngine.EventSystems.EventSystem>(true);
+
+        if (own == null)
+        {
+            return;
+        }
+
+        bool sceneHasOwn = false;
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            foreach (UnityEngine.EventSystems.EventSystem other in
+                root.GetComponentsInChildren<UnityEngine.EventSystems.EventSystem>(true))
+            {
+                // Salinan PersistentGameSystems di scene gameplay dihancurkan di Awake-nya,
+                // jadi EventSystem di dalamnya tidak dihitung.
+                if (other != own && !other.transform.IsChildOf(transform) && other.GetComponentInParent<PersistentGameSystems>(true) == null)
+                {
+                    other.gameObject.SetActive(true);
+                    sceneHasOwn = true;
+                }
+            }
+        }
+
+        own.gameObject.SetActive(!sceneHasOwn);
     }
 
     private void OnDestroy()

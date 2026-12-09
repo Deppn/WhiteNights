@@ -66,6 +66,9 @@ public class InventoryManager : MonoBehaviour
      */
     public event Action InventoryChanged;
 
+    // Dipanggil setiap item berhasil ditambahkan (AudioDirector: bunyi ambil item).
+    public static event Action<InventoryItemData> ItemAdded;
+
     /*
      * Dipakai oleh GameHUD lama untuk menampilkan pesan.
      */
@@ -217,6 +220,13 @@ public class InventoryManager : MonoBehaviour
         RefreshAfterRestore();
     }
 
+    // Data item menurut itemId (dipakai jurnal quest untuk ikon hadiah).
+    public InventoryItemData FindItemData(string itemId)
+    {
+        if (string.IsNullOrWhiteSpace(itemId)) return null;
+        return BuildItemLookup().TryGetValue(itemId.Trim(), out InventoryItemData item) ? item : null;
+    }
+
     private Dictionary<string, InventoryItemData> BuildItemLookup()
     {
         Dictionary<string, InventoryItemData> lookup =
@@ -359,6 +369,8 @@ public class InventoryManager : MonoBehaviour
             return false;
         }
 
+        ItemAdded?.Invoke(item);
+
         if (item.canStack)
         {
             InventoryEntry existingEntry =
@@ -388,7 +400,7 @@ public class InventoryManager : MonoBehaviour
         InventoryChanged?.Invoke();
 
         Notify(
-            $"Mendapatkan {item.itemName} x{amount}."
+            $"Got {item.itemName} x{amount}."
         );
 
         return true;
@@ -450,7 +462,7 @@ public class InventoryManager : MonoBehaviour
         InventoryChanged?.Invoke();
 
         Notify(
-            $"{item.itemName} digunakan x{amount}."
+            $"Used {item.itemName} x{amount}."
         );
 
         return true;
@@ -710,6 +722,6 @@ public class InventoryManager : MonoBehaviour
             GameHUD.Instance.RefreshInventory();
         }
 
-        Notify("Semua data game berhasil direset.");
+        Notify("All game data has been reset.");
     }
 }

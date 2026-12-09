@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4110414518350492}
   - component: {fileID: 205762059057165024}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: birch_2_autumn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68,7 +68,7 @@ GameObject:
   - component: {fileID: 23008769555361254}
   - component: {fileID: 33095402835375452}
   - component: {fileID: 136942045370787350}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: birch_2_autumn(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

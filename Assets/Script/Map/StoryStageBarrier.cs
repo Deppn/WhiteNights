@@ -8,7 +8,7 @@ public sealed class StoryStageBarrier : MonoBehaviour
     [Min(0)] public int minimumStoryStage = 1;
     public BoxCollider solidCollider;
     [TextArea] public string blockedMessage =
-        "Minyak lentera tidak cukup untuk turun lebih jauh. Kita kembali dulu dan lanjutkan besok.";
+        "Not enough lantern oil to go deeper. Let's head back and continue tomorrow.";
 
     private BoxCollider noticeTrigger;
     private float nextNoticeTime;

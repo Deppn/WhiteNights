@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4849435402980386}
   - component: {fileID: 205690045094918776}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_winter_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -68,7 +68,7 @@ GameObject:
   - component: {fileID: 33692518685841948}
   - component: {fileID: 23867158752425232}
   - component: {fileID: 64232182045218120}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_winter_01(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

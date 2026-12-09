@@ -9,11 +9,10 @@ public sealed class TownRoutePoint : MonoBehaviour
     public bool useFacing = true;
     public UnityEvent onArrived = new UnityEvent();
 #if UNITY_EDITOR
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green; Gizmos.DrawWireSphere(transform.position, 0.16f);
         Gizmos.DrawLine(transform.position, transform.position + transform.forward * 0.65f);
-        UnityEditor.Handles.Label(transform.position + Vector3.up * 0.3f, name + "\n" + label + " | " + waitSeconds + " s");
     }
 #endif
 }

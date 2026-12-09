@@ -30,8 +30,9 @@ public sealed class BattleCameraDirector : MonoBehaviour
     public float idleSpeed = 0.07f;
 
     [Header("Memilih perintah")]
-    [Range(0f, 1f)] public float commandFocus = 0.32f;
-    [Range(0.5f, 1.2f)] public float commandZoom = 0.88f;
+    [Range(0f, 1f)] public float commandFocus = 0.62f;
+    [Range(0.4f, 1.2f)] public float commandZoom = 0.64f;
+    public float commandYaw = -7f;
 
     [Header("Aksi (penyerang)")]
     [Range(0f, 1f)] public float actorFocus = 0.5f;
@@ -178,10 +179,10 @@ public sealed class BattleCameraDirector : MonoBehaviour
     private IEnumerator HitStop()
     {
         hitStopping = true;
-        float previous = Time.timeScale;
         Time.timeScale = 0.05f;
         yield return new WaitForSecondsRealtime(hitStop);
-        Time.timeScale = previous <= 0.06f ? 1f : previous;
+        // Kembali ke kecepatan battle pilihan pemain (x1 / x2).
+        Time.timeScale = BattleSpeed.Active;
         hitStopping = false;
     }
 
@@ -205,7 +206,7 @@ public sealed class BattleCameraDirector : MonoBehaviour
         switch (shot)
         {
             case Shot.Command:
-                weight = commandFocus; zoom = commandZoom;
+                weight = commandFocus; zoom = commandZoom; yawOffset = commandYaw;
                 break;
             case Shot.Action:
                 weight = actorFocus; zoom = special ? specialZoom : actorZoom;

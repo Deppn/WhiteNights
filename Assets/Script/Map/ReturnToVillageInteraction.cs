@@ -7,8 +7,8 @@ public sealed class ReturnToVillageInteraction : ExpeditionInteractable
     public string villageScene = "Village Day";
     public string villageSpawnId = "Village_FromForest";
     public bool requireExpeditionGoal = true;
-    public string returnPrompt = "[F] Pulang ke village";
-    public string lockedMessage = "Selesaikan tujuan di dungeon dulu sebelum pulang.";
+    public string returnPrompt = "[F] Return to the village";
+    public string lockedMessage = "Finish the dungeon objective before heading home.";
 
     public bool CanReturn => !requireExpeditionGoal ||
         ExpeditionFlow.Phase == ExpeditionPhase.GoalReached ||

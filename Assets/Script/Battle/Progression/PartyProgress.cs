@@ -86,21 +86,6 @@ public static class PartyProgress
         new[] { 0, 22, 43, 73, 104, 144, 186, 238, 295, 361, 435, 515, 605, 702, 811, 925, 1060, 1204, 1412, 1620 }
     };
 
-    // Statistik level 1 dan pertumbuhan sampai level 20: HP, ATK, DEF.
-    private static readonly int[][] BaseStats =
-    {
-        new[] { 100, 20, 8 },
-        new[] { 110, 22, 9 },
-        new[] { 120, 20, 12 }
-    };
-
-    private static readonly int[][] Growth =
-    {
-        new[] { 108, 18, 9 },
-        new[] { 126, 27, 9 },
-        new[] { 144, 18, 18 }
-    };
-
     // Level saran per malam (Tabel 3.21): Night I sampai Night VII.
     private static readonly int[] NightLevels = { 1, 3, 6, 8, 11, 14, 15 };
 
@@ -226,8 +211,10 @@ public static class PartyProgress
 
     public static MemberStats StatsAt(PartyMemberId id, int level)
     {
-        int[] start = BaseStats[(int)id];
-        int[] gain = Growth[(int)id];
+        // Angka dasar dan pertumbuhan diatur di aset Resources/PartyStats (Inspector).
+        PartyStatsSettings.Member m = PartyStatsSettings.Current.For(id);
+        int[] start = { m.hp, m.atk, m.def };
+        int[] gain = { m.hpGrowth, m.atkGrowth, m.defGrowth };
         double progress = (Mathf.Clamp(level, 1, MaxLevel) - 1) / 19.0;
 
         return new MemberStats

@@ -23,7 +23,7 @@ public class ChantTypingMinigame :
 
     [SerializeField]
     private string minigameDisplayName =
-        "Litani Gerbang Mimpi";
+        "Dream Gate Litany";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -50,7 +50,7 @@ public class ChantTypingMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Seluruh bait mantra berhasil dilafalkan melalui tulisan.";
+        "Every verse of the chant was typed out.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -166,7 +166,7 @@ public class ChantTypingMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Baca Litani Gerbang Mimpi";
+        "[F] Recite the Dream Gate Litany";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -413,7 +413,7 @@ public class ChantTypingMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -423,7 +423,7 @@ public class ChantTypingMinigame :
             if (!HasRequiredReferences())
             {
                 ShowNotification(
-                    "Referensi UI Chant Typing belum lengkap."
+                    "Chant Typing UI references are incomplete."
                 );
                 return;
             }
@@ -435,7 +435,7 @@ public class ChantTypingMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
             return;
         }
@@ -494,12 +494,12 @@ public class ChantTypingMinigame :
     {
         if (completed)
         {
-            return "Litani Gerbang Mimpi sudah selesai.";
+            return "The Dream Gate Litany is already complete.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk memulai Litani Gerbang Mimpi.";
+            return "Press F to begin the Dream Gate Litany.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -513,13 +513,13 @@ public class ChantTypingMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName}, lalu tekan Use " +
-                "untuk memulai litani.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                "to start the litany.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -529,40 +529,40 @@ public class ChantTypingMinigame :
     {
         if (completed)
         {
-            resultMessage = "Minigame ini sudah selesai.";
+            resultMessage = "This minigame is already complete.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (!HasRequiredReferences())
         {
             resultMessage =
-                "Referensi UI Chant Typing belum lengkap.";
+                "Chant Typing UI references are incomplete.";
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai litani ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this litany.";
             return false;
         }
 
@@ -570,7 +570,7 @@ public class ChantTypingMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -582,7 +582,7 @@ public class ChantTypingMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -595,7 +595,7 @@ public class ChantTypingMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -621,8 +621,8 @@ public class ChantTypingMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Litani segera dimulai.";
+            $"Used {requiredStartItem.itemName}. " +
+            "The litany is starting.";
         return true;
     }
 
@@ -713,7 +713,7 @@ public class ChantTypingMinigame :
             EnableTypingInput();
 
             SetFeedback(
-                "Ketik mantra persis seperti teks di atas.",
+                "Type the chant exactly as shown above.",
                 Color.white
             );
 
@@ -737,7 +737,7 @@ public class ChantTypingMinigame :
                 onAttemptFailed?.Invoke();
 
                 SetFeedback(
-                    $"LITANI GAGAL — AKURASI {Accuracy:0.0}%",
+                    $"LITANY FAILED: ACCURACY {Accuracy:0.0}%",
                     invalidInputColor
                 );
 
@@ -770,7 +770,7 @@ public class ChantTypingMinigame :
 
         if (countdownText != null)
         {
-            countdownText.text = "MULAI!";
+            countdownText.text = "START!";
         }
 
         yield return new WaitForSecondsRealtime(0.45f);
@@ -793,7 +793,7 @@ public class ChantTypingMinigame :
         UpdateHUD();
 
         SetFeedback(
-            "Bersiap membaca litani.",
+            "Get ready to recite the litany.",
             Color.white
         );
     }
@@ -827,9 +827,25 @@ public class ChantTypingMinigame :
         for (int index = 0; index < count; index++)
         {
             selectedPhrases.Add(
-                chantingPhrases[indices[index]].Trim()
+                PlainChant(chantingPhrases[indices[index]])
             );
         }
+    }
+
+    // Tanpa tanda baca: pemain cukup mengetik kata dan spasi. Koma/titik di ujung
+    // kata mengganggu dan hampir tidak pernah dipakai di game mengetik.
+    public static string PlainChant(string phrase)
+    {
+        var builder = new System.Text.StringBuilder();
+        foreach (char character in (phrase ?? string.Empty).Trim())
+        {
+            if (char.IsLetterOrDigit(character) || char.IsWhiteSpace(character) || character == '\'')
+            {
+                builder.Append(character);
+            }
+        }
+
+        return System.Text.RegularExpressions.Regex.Replace(builder.ToString(), @"\s+", " ").Trim();
     }
 
     private void RunGameplayFrame(float deltaTime)
@@ -940,7 +956,7 @@ public class ChantTypingMinigame :
             typingInputField.interactable = false;
 
             SetFeedback(
-                "BAIT BENAR",
+                "VERSE CORRECT",
                 completedCharacterColor
             );
 
@@ -996,7 +1012,7 @@ public class ChantTypingMinigame :
         EnableTypingInput();
 
         SetFeedback(
-            "Bait berikutnya.",
+            "Next verse.",
             Color.white
         );
     }
@@ -1126,7 +1142,7 @@ public class ChantTypingMinigame :
         if (won)
         {
             SetFeedback(
-                $"LITANI SELESAI — {Accuracy:0.0}% AKURASI",
+                $"LITANY COMPLETE: {Accuracy:0.0}% ACCURACY",
                 completedCharacterColor
             );
         }
@@ -1177,7 +1193,7 @@ public class ChantTypingMinigame :
         string resultMessage =
             rewardGranted && rewardItem != null
                 ? completionMessage +
-                    $" Hadiah: {rewardItem.itemName} " +
+                    $" Reward: {rewardItem.itemName} " +
                     $"x{rewardAmount}."
                 : completionMessage;
 
@@ -1218,17 +1234,17 @@ public class ChantTypingMinigame :
             );
 
             progressText.text =
-                $"BAIT {shownIndex} / {selectedPhrases.Count}";
+                $"VERSE {shownIndex} / {selectedPhrases.Count}";
         }
 
         if (timerText != null)
         {
-            timerText.text = $"WAKTU  {remaining:00.0}";
+            timerText.text = $"TIME {remaining:00.0}";
         }
 
         if (accuracyText != null)
         {
-            accuracyText.text = $"AKURASI  {Accuracy:0.0}%";
+            accuracyText.text = $"ACCURACY  {Accuracy:0.0}%";
         }
 
         if (wpmText != null)

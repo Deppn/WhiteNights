@@ -106,7 +106,7 @@ public class ItemPickupPopup : MonoBehaviour
             string.IsNullOrWhiteSpace(continueText.text)
         )
         {
-            continueText.text = "[F] Lanjut";
+            continueText.text = "[F] Continue";
         }
 
         ApplyPopupState(false);
@@ -114,6 +114,13 @@ public class ItemPickupPopup : MonoBehaviour
 
     private void Update()
     {
+        if (!IsOpen && charmsAfterBattle.Count > 0 && CanShowFieldNotice())
+        {
+            var charms = new List<LanternCharm>(charmsAfterBattle);
+            charmsAfterBattle.Clear();
+            foreach (LanternCharm charm in charms) ShowCharm(charm);
+        }
+
         if (!IsOpen)
         {
             bool inventoryIsOpen =
@@ -172,7 +179,7 @@ public class ItemPickupPopup : MonoBehaviour
         popupQueue.Enqueue(
             new PopupEntry
             {
-                title = "Item Diperoleh",
+                title = "Item Obtained",
                 displayName = item.itemName,
                 description = item.description,
                 amountText =
@@ -180,6 +187,58 @@ public class ItemPickupPopup : MonoBehaviour
                         ? "x" + amount
                         : string.Empty,
                 icon = item.icon
+            }
+        );
+
+        bool inventoryIsOpen =
+            InventoryUIController.Instance != null &&
+            InventoryUIController.Instance.IsOpen;
+
+        if (!IsOpen && !inventoryIsOpen)
+        {
+            OpenNextItem();
+        }
+    }
+
+    // Charm Vault yang didapat dari battle. Popup-nya ditunda sampai pemain kembali ke
+    // field (dan cutscene sesudah battle selesai) supaya tidak menimpa layar hasil battle.
+    private static readonly List<LanternCharm> charmsAfterBattle = new List<LanternCharm>();
+
+    public static void QueueCharmAfterBattle(LanternCharm charm)
+    {
+        if (charm != null && !charmsAfterBattle.Contains(charm)) charmsAfterBattle.Add(charm);
+    }
+
+    /// <summary>Lupakan pemberitahuan yang belum tampil (New Game / Continue).</summary>
+    public static void ClearPendingNotices() => charmsAfterBattle.Clear();
+
+    private static bool CanShowFieldNotice()
+    {
+        string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        if (scene == "Mainmenu" || scene == "MainMenu" || BattleManager.instance != null) return false;
+        if (StoryCutsceneDirector.IsAnyCutscenePlaying || GameUiState.IsTransitioning || LoadingScreenVisible()) return false;
+        PersistentPlayerRig rig = PersistentPlayerRig.Instance;
+        return rig == null || !rig.IsSpawning;
+    }
+
+    private static bool LoadingScreenVisible() => MainMenuController.IsTransitioning;
+
+    public void ShowCharm(LanternCharm charm)
+    {
+        if (charm == null)
+        {
+            return;
+        }
+
+        popupQueue.Enqueue(
+            new PopupEntry
+            {
+                title = "New Lantern Charm",
+                displayName = charm.name,
+                description = charm.description +
+                    $"\n\nIvo can Install it in the {charm.frame} Frame during battle. It is always packed in your Lantern Satchel.",
+                amountText = $"{charm.frame} Frame · {charm.power}",
+                icon = charm.Icon
             }
         );
 
@@ -203,12 +262,12 @@ public class ItemPickupPopup : MonoBehaviour
     {
         string finalName =
             string.IsNullOrWhiteSpace(puzzleName)
-                ? "Puzzle Selesai"
+                ? "Puzzle Solved"
                 : puzzleName;
 
         string finalDescription =
             string.IsNullOrWhiteSpace(message)
-                ? "Mekanisme puzzle berhasil diaktifkan."
+                ? "The puzzle mechanism is activated."
                 : message;
 
         Sprite finalIcon = puzzleIcon;
@@ -217,10 +276,10 @@ public class ItemPickupPopup : MonoBehaviour
         if (rewardItem != null)
         {
             finalDescription +=
-                "\n\nHadiah: " + rewardItem.itemName;
+                "\n\nReward: " + rewardItem.itemName;
 
             finalAmountText =
-                "Hadiah x" + Mathf.Max(1, rewardAmount);
+                "Reward x" + Mathf.Max(1, rewardAmount);
 
             if (finalIcon == null)
             {
@@ -231,7 +290,7 @@ public class ItemPickupPopup : MonoBehaviour
         popupQueue.Enqueue(
             new PopupEntry
             {
-                title = "Puzzle Selesai",
+                title = "Puzzle Solved",
                 displayName = finalName,
                 description = finalDescription,
                 amountText = finalAmountText,
@@ -426,6 +485,8 @@ public class ItemPickupPopup : MonoBehaviour
     private bool ConfirmPressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
+
         if (Keyboard.current != null)
         {
             return
@@ -436,6 +497,8 @@ public class ItemPickupPopup : MonoBehaviour
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetMouseButtonDown(0)) return true;
+
         return
             Input.GetKeyDown(KeyCode.F) ||
             Input.GetKeyDown(KeyCode.Return) ||

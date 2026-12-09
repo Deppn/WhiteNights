@@ -15,6 +15,6 @@ MonoBehaviour:
   itemId: OldIronKey
   itemName: Old Iron Key
   description: Tobin's old key. It fits a door that was locked from the inside.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 6698a237c5ddcba419c26ae8de6d8c8d, type: 3}
   canStack: 0
   isQuestItem: 1

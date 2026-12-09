@@ -134,8 +134,8 @@ public sealed class StoryCutsceneStep
     public bool cameraInstant;
 
     [Tooltip(
-        "Jeda setelah kamera berpindah, supaya gerak kameranya sempat " +
-        "terlihat sebelum dialog muncul."
+        "Waktu minimum sejak kamera mulai berpindah sebelum dialog muncul. " +
+        "Gerakan aktor berjalan bersamaan dengan kamera."
     )]
     [Min(0f)]
     public float waitForCameraSeconds;
@@ -227,6 +227,8 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
     [Tooltip("Semua ID ini harus sudah selesai. Bisa berasal dari scene lain. Kosong = tanpa syarat.")]
     public string[] requiredCutsceneIds = new string[0];
     public static bool HasCompletedId(string id) => !string.IsNullOrWhiteSpace(id) && PlayerPrefs.GetInt("CompletedStoryCutscene_" + id.Trim(), 0) == 1;
+    /// <summary>Dipanggil dengan Cutscene Id setiap kali cutscene selesai normal (juga saat di-skip).</summary>
+    public static event System.Action<string> CutsceneCompleted;
     public bool CanPlayNow => CanStartCutscene(out _);
     private bool HasRequiredCutscenes()
     {
@@ -544,14 +546,23 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
             cutsceneRoutine = null;
         }
 
-        bool placed = ApplyAllStepsInstantly();
-        FinishCutscene(placed);
+        // Skip selalu menyelesaikan cutscene. Aktor yang gagal ditempatkan dibiarkan di
+        // tempatnya; sebelumnya satu kegagalan membatalkan cutscene tanpa menandainya
+        // selesai, jadi cerita tertahan (mis. menekan Esc saat pidato Mayor).
+        if (!ApplyAllStepsInstantly())
+        {
+            Debug.LogWarning($"[StoryCutsceneDirector] '{cutsceneId}': sebagian aktor gagal ditempatkan saat Skip; cutscene tetap diselesaikan.", this);
+        }
+
+        FinishCutscene(true);
     }
 
     // Replay final transforms on skip; each arrival event fires at most once.
     // Dialogue, delays and one-shot animation triggers are skipped.
+    // Returns false when an actor could not be placed, but always applies every step.
     private bool ApplyAllStepsInstantly()
     {
+        bool allPlaced = true;
         for (int i = 0; i < steps.Count; i++)
         {
             StoryCutsceneStep step = steps[i];
@@ -566,23 +577,23 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
             if (npcActor != null && releasedActors.Contains(npcActor)) continue;
 
             ApplyVisibilityStep(npcActor, step.visibility);
-            if (!TryApplyArrivalTeleport(step, npcActor, i)) return false;
+            if (!TryApplyArrivalTeleport(step, npcActor, i)) allPlaced = false;
             if (step.routePoints != null)
                 foreach (var via in step.routePoints)
                 {
                     if (via == null) continue;
-                    if (!(step.actor == StoryCutsceneActorSlot.MC ? SnapPlayerToPoint(via) : npcActor != null && npcActor.SnapToPoint(via))) return false;
+                    if (!(step.actor == StoryCutsceneActorSlot.MC ? SnapPlayerToPoint(via) : npcActor != null && npcActor.SnapToPoint(via))) allPlaced = false;
                 }
 
             if (step.destinationPoint != null)
             {
                 if (step.actor == StoryCutsceneActorSlot.MC)
                 {
-                    if (!SnapPlayerToPoint(step.destinationPoint)) return false;
+                    if (!SnapPlayerToPoint(step.destinationPoint)) allPlaced = false;
                 }
                 else
                 {
-                    if (npcActor == null || !npcActor.SnapToPoint(step.destinationPoint)) return false;
+                    if (npcActor == null || !npcActor.SnapToPoint(step.destinationPoint)) allPlaced = false;
                 }
             }
 
@@ -596,7 +607,7 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
         {
             dialoguePresenter.HideLine();
         }
-        return true;
+        return allPlaced;
     }
 
     private bool SnapPlayerToPoint(Transform target)
@@ -808,17 +819,12 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
                 step.visibility
             );
 
-            if (!TryApplyArrivalTeleport(step, npcActor, i))
-            { FinishCutscene(false); yield break; }
+            // Teleport gagal hanya dicatat (TryApplyArrivalTeleport memberi peringatan);
+            // cutscene tetap jalan supaya cerita tidak tertahan.
+            TryApplyArrivalTeleport(step, npcActor, i);
 
             ApplyCameraStep(step);
-
-            if (step.waitForCameraSeconds > 0f)
-            {
-                yield return new WaitForSecondsRealtime(
-                    step.waitForCameraSeconds
-                );
-            }
+            float cameraReadyTime = Time.unscaledTime + step.waitForCameraSeconds;
 
             if (step.routePoints != null)
             {
@@ -827,7 +833,7 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
                     if (via == null) continue;
                     if (step.actor == StoryCutsceneActorSlot.MC) yield return MovePlayerToPoint(via, step.run, step.stepName);
                     else if (npcActor != null) yield return npcActor.MoveToPoint(via, step.run);
-                    if (!StepMoveSucceeded(step, npcActor)) { FinishCutscene(false); yield break; }
+                    RecoverFailedMove(step, npcActor, via, i);
                 }
             }
 
@@ -848,7 +854,15 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
                         step.run
                     );
                 }
-                if (!StepMoveSucceeded(step, npcActor)) { FinishCutscene(false); yield break; }
+                RecoverFailedMove(step, npcActor, step.destinationPoint, i);
+            }
+
+            // Actor movement overlaps the camera transition; only wait for
+            // any remaining camera time before arrival actions and dialogue.
+            float remainingCameraWait = cameraReadyTime - Time.unscaledTime;
+            if (remainingCameraWait > 0f)
+            {
+                yield return new WaitForSecondsRealtime(remainingCameraWait);
             }
 
             ApplyLookDirection(
@@ -1000,6 +1014,21 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
         return step.actor == StoryCutsceneActorSlot.MC ? playerMoveSucceeded : npc != null && npc.LastMoveSucceeded;
     }
 
+    // Gerak aktor gagal (terhalang, kelewat batas waktu, atau NPC tidak ditemukan):
+    // pindahkan langsung ke titiknya lalu lanjutkan. Dulu cutscene dihentikan di sini
+    // tanpa ditandai selesai, sehingga cutscene "hilang" dan cerita tidak bisa maju.
+    private void RecoverFailedMove(StoryCutsceneStep step, StoryNPCActor npc, Transform point, int index)
+    {
+        if (point == null || StepMoveSucceeded(step, npc)) return;
+        if (step.actor != StoryCutsceneActorSlot.MC && npc == null) return;
+
+        bool placed = step.actor == StoryCutsceneActorSlot.MC ? SnapPlayerToPoint(point) : npc.SnapToPoint(point);
+        Debug.LogWarning(
+            $"[StoryCutsceneDirector] '{cutsceneId}', step {index + 1}: gerak ke '{point.name}' gagal; " +
+            (placed ? "aktor dipindahkan langsung" : "aktor dibiarkan di tempat") + ", cutscene dilanjutkan.",
+            this);
+    }
+
     private StoryNPCActor GetNPCActor(
         StoryCutsceneActorSlot actorSlot
     )
@@ -1051,7 +1080,11 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
 
         cameraSideBeforeCutscene =
             camera != null ? camera.Side : CameraSide.Front;
+        freeYawBeforeCutscene = camera != null ? camera.FreeYaw : 0f;
     }
+
+    // Sudut kamera bebas pemain sebelum cutscene (free view), dipulihkan setelahnya.
+    private float freeYawBeforeCutscene;
 
     private void ApplyCameraStep(StoryCutsceneStep step)
     {
@@ -1098,7 +1131,8 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
         }
 
         camera.ClearFocus();
-        camera.SetSide(cameraSideBeforeCutscene);
+        if (camera.IsFree) camera.SetFreeYaw(freeYawBeforeCutscene);
+        else camera.SetSide(cameraSideBeforeCutscene);
     }
 
     private void PlayStepSfx(
@@ -1706,6 +1740,8 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
     private bool AdvancePressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
+
         if (Keyboard.current != null)
         {
             return
@@ -1716,6 +1752,8 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetMouseButtonDown(0)) return true;
+
         return
             Input.GetKeyDown(KeyCode.Space) ||
             Input.GetKeyDown(KeyCode.Return) ||
@@ -1796,6 +1834,7 @@ public sealed class StoryCutsceneDirector : MonoBehaviour
 
         if (returnPartyToTownWhenFinished) PartyTravelController.Instance?.ReturnToTown();
         else if (partyJoinWhenFinished != PartyJoinAfterCutscene.None) JoinPartyAfterCutscene();
+        CutsceneCompleted?.Invoke(cutsceneId?.Trim());
         onCutsceneFinished?.Invoke();
 
         if (GameProgressManager.Instance != null)

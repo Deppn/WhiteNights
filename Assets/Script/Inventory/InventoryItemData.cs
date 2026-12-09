@@ -10,7 +10,7 @@ public class InventoryItemData : ScriptableObject
     [Tooltip("ID harus unik. Contoh: puzzle_old_key")]
     public string itemId;
 
-    public string itemName = "Item Baru";
+    public string itemName = "New Item";
 
     [TextArea(3, 6)]
     public string description;

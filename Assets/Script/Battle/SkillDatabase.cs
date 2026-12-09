@@ -9,8 +9,10 @@ using UnityEngine;
 // kombinasi skill yang beda.
 //
 // Angka skill party mengikuti Tabel 3.3-3.5 proposal versi Lanternworks
-// (harga Glow, tanpa cooldown dan tanpa QTE). Jurus musuh mengikuti
-// Tabel 3.15.
+// (harga Glow, tanpa QTE), ditambah cooldown per skill sesuai kekuatannya.
+// 22 Okt: damage, heal, dan buff party diturunkan ~20-30% (battle terlalu
+// mudah); Wren mendapat skill debuff (Frost Lance, Cinder Mark, Ashen Veil).
+// Jurus musuh mengikuti Tabel 3.15 (tanpa cooldown).
 public static class SkillDatabase
 {
     // Item Id relik Coreflame sesuai asset di Assets/Item. JANGAN pakai
@@ -143,9 +145,20 @@ public static class SkillDatabase
 
     // -------------------
     // Skill party (Tabel 3.3-3.5 proposal, sistem Glow)
-    // Harga dalam Glow menggantikan cooldown. Patokan: 1 Glow ~ 2,2x ATK ke
-    // satu musuh; beberapa hit 2,4x per Glow; area 1,25x per Glow per musuh.
-    // Skill tidak memakai QTE (QTE hanya untuk bertahan dari serangan musuh).
+    // Harga Glow: 1 Glow ~ 2,2x ATK ke satu musuh; beberapa hit 2,4x per
+    // Glow; area 1,25x per Glow per musuh. Skill tidak memakai QTE (QTE hanya
+    // untuk bertahan dari serangan musuh).
+    //
+    // Cooldown (cooldownTurns) dihitung dalam ronde dan berkurang 1 di akhir
+    // tiap ronde, jadi skill tidak bisa di-spam dalam satu giliran meski Glow
+    // masih ada. Makin kuat skill-nya, makin lama jedanya:
+    //   1 = sekali per ronde (skill 1 Glow biasa, Analyze)
+    //   2 = lewati 1 ronde (2 hit, buff/heal ringan, Stoke the Bellows)
+    //   3 = lewati 2 ronde (serangan area, Guard Order, Hold the Line,
+    //       Break Guard, Quench, Double Wick)
+    //   4 = lewati 3 ronde (Rekindle, Last Patrol, Spark Shower)
+    //   5 = lewati 4 ronde (Finishing Blow, Meteor)
+    // Attack dasar tanpa cooldown; Coreflame Resonance sekali per battle.
     // -------------------
     private static SkillData basicAttack;
 
@@ -187,71 +200,71 @@ public static class SkillDatabase
             ),
             Create(
                 "HeavyStrike", "Heavy Strike",
-                "2.2x ATK to one enemy.",
+                "1.3x ATK to one enemy.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 2.2f,
-                glowCost: 1f
+                damageMultiplier: 1.3f,
+                glowCost: 1f, cooldownTurns: 1
             ),
             Create(
                 "DoubleEdge", "Double Edge",
-                "2 hits to one enemy, 2.4x ATK each.",
+                "2 hits to one enemy, 1.1x ATK each.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 2.4f, hitCount: 2,
+                damageMultiplier: 1.1f, hitCount: 2,
                 animationTrigger: "Attack2",
-                glowCost: 2f
+                glowCost: 2f, cooldownTurns: 2
             ),
             Create(
                 "NightWatch", "Night Watch",
-                "Draws single-target attacks to Corin until his next turn. Corin takes 20% less damage.",
+                "Draws single-target attacks to Corin until his next turn. Corin takes 30% less damage.",
                 SkillTargetType.Self, SkillEffectType.NightWatch,
-                statModifierPercent: 20f,
-                glowCost: 1f, requiredLevel: 5
+                statModifierPercent: 30f,
+                glowCost: 1f, cooldownTurns: 2
             ),
             Create(
                 "HoldTheLine", "Hold the Line",
-                "Corin and the lowest-HP ally take 30% less damage until Corin's next turn.",
+                "Corin and the lowest-HP ally take 20% less damage until Corin's next turn.",
                 SkillTargetType.Self, SkillEffectType.HoldTheLine,
-                statModifierPercent: 30f,
-                glowCost: 2f, requiredLevel: 9
+                statModifierPercent: 20f,
+                glowCost: 2f, requiredLevel: 9, cooldownTurns: 3
             ),
             Create(
                 "WatchmansCounter", "Watchman's Counter",
-                "If Corin is attacked before his next turn, he strikes back once for 1.5x ATK.",
+                "If Corin is attacked before his next turn, he strikes back once for 1.2x ATK.",
                 SkillTargetType.Self, SkillEffectType.WatchmansCounter,
-                damageMultiplier: 1.5f,
-                glowCost: 1f, requiredLevel: 14
+                damageMultiplier: 1.2f,
+                glowCost: 1f, requiredLevel: 14, cooldownTurns: 2
             ),
             Create(
                 "BreakGuard", "Break Guard",
-                "2.0x ATK to one enemy and its DEF -40% for 3 rounds.",
+                "1.2x ATK to one enemy and its DEF -25% for 2 rounds.",
                 SkillTargetType.SingleEnemy, SkillEffectType.DebuffDef,
-                damageMultiplier: 2.0f,
-                statModifierPercent: 40f, statModifierDuration: 3,
+                damageMultiplier: 1.2f,
+                statModifierPercent: 25f, statModifierDuration: 2,
                 glowCost: 2f,
-                requiredItemId: RelicDeath
+                requiredItemId: RelicDeath, cooldownTurns: 3
             ),
             Create(
                 "SweepingStaff", "Sweeping Staff",
-                "3.75x ATK to every enemy.",
+                "1.6x ATK to every enemy.",
                 SkillTargetType.AllEnemies, SkillEffectType.Damage,
-                damageMultiplier: 3.75f,
-                glowCost: 3f, requiredLevel: 18
+                damageMultiplier: 1.6f,
+                glowCost: 3f, requiredLevel: 18, cooldownTurns: 3
             ),
             Create(
                 "LastPatrol", "Last Patrol",
                 "Corin's HP cannot drop below 1 until his next turn.",
                 SkillTargetType.Self, SkillEffectType.LastPatrol,
-                glowCost: 2f, requiredQuestId: QuestFourYearsLate
+                glowCost: 2f, requiredQuestId: QuestFourYearsLate, cooldownTurns: 4
             ),
-            // Execute Damage Multiplier dikali di atas damage normal: 8,8x -> 17,6x.
+            // Execute Damage Multiplier dikali di atas damage normal: 4,0x -> 8,0x.
             Create(
                 "FinishingBlow", "Finishing Blow",
-                "8.8x ATK to one enemy, 17.6x if its HP is at or below 30%.",
+                "4.0x ATK to one enemy, 8.0x if its HP is at or below 30%.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 8.8f,
+                damageMultiplier: 4.0f,
                 executeHpThresholdPercent: 30f, executeDamageMultiplier: 2f,
                 glowCost: 4f,
-                requiredItemId: RelicWorld
+                requiredItemId: RelicWorld, cooldownTurns: 5
             )
         };
     }
@@ -271,65 +284,82 @@ public static class SkillDatabase
             ),
             Create(
                 "FrostLance", "Frost Lance",
-                "2.2x ATK to one enemy.",
-                SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 2.2f,
-                glowCost: 1f
+                "1.8x ATK to one enemy and its ATK -20% for 2 rounds.",
+                SkillTargetType.SingleEnemy, SkillEffectType.DebuffAtk,
+                damageMultiplier: 1.8f,
+                statModifierPercent: 20f, statModifierDuration: 2,
+                glowCost: 1f, cooldownTurns: 2
             ),
             Create(
                 "TwinBolt", "Twin Bolt",
-                "2 hits to one enemy, 2.4x ATK each.",
+                "2 hits to one enemy, 2.0x ATK each.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 2.4f, hitCount: 2,
+                damageMultiplier: 2.0f, hitCount: 2,
                 animationTrigger: "Attack2",
-                glowCost: 2f
+                glowCost: 2f, cooldownTurns: 2
+            ),
+            Create(
+                "CinderMark", "Cinder Mark",
+                "1.0x ATK to one enemy and its DEF -20% for 2 rounds.",
+                SkillTargetType.SingleEnemy, SkillEffectType.DebuffDef,
+                damageMultiplier: 1.0f,
+                statModifierPercent: 20f, statModifierDuration: 2,
+                glowCost: 1f, requiredLevel: 3, cooldownTurns: 2
             ),
             Create(
                 "StokeTheBellows", "Stoke the Bellows",
-                "Wren loses 10% of her max HP; the party gains 1 Glow. Once per turn.",
+                "Wren loses 10% of her max HP and the party gains 2 Glow. Once per turn.",
                 SkillTargetType.Self, SkillEffectType.StokeTheBellows,
                 statModifierPercent: 10f,
-                glowCost: 0f, oncePerTurn: true, requiredLevel: 5
+                glowCost: 0f, oncePerTurn: true, requiredLevel: 5, cooldownTurns: 2
             ),
             Create(
                 "Temper", "Temper",
-                "Wren's next damaging skill deals 60% more damage.",
+                "Wren's next damaging skill deals 40% more damage.",
                 SkillTargetType.Self, SkillEffectType.Temper,
-                statModifierPercent: 60f,
-                glowCost: 1f, requiredLevel: 9
+                statModifierPercent: 40f,
+                glowCost: 1f, requiredLevel: 9, cooldownTurns: 2
             ),
             Create(
                 "Quench", "Quench",
-                "1.5x ATK to one enemy and cancels its next action.",
+                "1.3x ATK to one enemy and cancels its next action.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Damage,
-                damageMultiplier: 1.5f,
-                glowCost: 3f, requiredLevel: 14, cancelsNextAction: true
+                damageMultiplier: 1.3f,
+                glowCost: 3f, requiredLevel: 14, cancelsNextAction: true, cooldownTurns: 3
+            ),
+            Create(
+                "AshenVeil", "Ashen Veil",
+                "Every enemy's ATK -15% for 2 rounds.",
+                SkillTargetType.AllEnemies, SkillEffectType.DebuffAtk,
+                damageMultiplier: 0f,
+                statModifierPercent: 15f, statModifierDuration: 2,
+                glowCost: 2f, requiredLevel: 12, cooldownTurns: 3
             ),
             Create(
                 "ChainLightning", "Chain Lightning",
-                "3.75x ATK to every enemy.",
+                "2.6x ATK to every enemy.",
                 SkillTargetType.AllEnemies, SkillEffectType.Damage,
-                damageMultiplier: 3.75f,
+                damageMultiplier: 2.6f,
                 glowCost: 3f,
-                requiredItemId: RelicDeath
+                requiredItemId: RelicDeath, cooldownTurns: 3
             ),
             Create(
                 "SparkShower", "Spark Shower",
-                "3 hits to random enemies, 3.0x ATK each.",
+                "3 hits to random enemies, 2.0x ATK each.",
                 SkillTargetType.RandomEnemies, SkillEffectType.Damage,
-                damageMultiplier: 3.0f, hitCount: 3,
-                glowCost: 4f, requiredQuestId: QuestWellStreet
+                damageMultiplier: 2.0f, hitCount: 3,
+                glowCost: 4f, requiredQuestId: QuestWellStreet, cooldownTurns: 4
             ),
-            // 6,25x -> 10,4x saat HP musuh <= 25%, jadi pengalinya 1,6667.
+            // 4,5x -> 7,5x saat HP musuh <= 25%, jadi pengalinya 1,6667.
             Create(
                 "Meteor", "Meteor",
-                "6.25x ATK to every enemy, 10.4x on enemies at or below 25% HP.",
+                "4.5x ATK to every enemy, 7.5x on enemies at or below 25% HP.",
                 SkillTargetType.AllEnemies, SkillEffectType.Damage,
-                damageMultiplier: 6.25f,
+                damageMultiplier: 4.5f,
                 executeHpThresholdPercent: 25f,
                 executeDamageMultiplier: 1.6667f,
                 glowCost: 5f,
-                requiredItemId: RelicWorld
+                requiredItemId: RelicWorld, cooldownTurns: 5
             )
         };
     }
@@ -342,58 +372,59 @@ public static class SkillDatabase
         {
             Create(
                 "Heal", "Heal",
-                "Heals the lowest-HP ally for 35% of their max HP.",
-                SkillTargetType.LowestHpAlly, SkillEffectType.Heal,
-                healMultiplier: 0.35f,
-                glowCost: 2f
+                "Heals one ally for 28% of their max HP.",
+                SkillTargetType.SingleAlly, SkillEffectType.Heal,
+                healMultiplier: 0.28f,
+                glowCost: 2f, cooldownTurns: 2
             ),
             Create(
                 "TacticalOrder", "Tactical Order",
-                "One ally gets ATK +50% until the end of their next turn.",
+                "One ally gets ATK +30% until the end of their next turn.",
                 SkillTargetType.SingleAlly, SkillEffectType.BuffAtk,
-                statModifierPercent: 50f, statModifierDuration: 2,
-                glowCost: 1f
+                statModifierPercent: 30f, statModifierDuration: 2,
+                glowCost: 1f, cooldownTurns: 2
             ),
             Create(
                 "GuardOrder", "Guard Order",
-                "The whole party takes 25% less damage for 2 rounds.",
+                "The whole party takes 18% less damage for 2 rounds.",
                 SkillTargetType.AllAllies, SkillEffectType.DamageReduction,
-                statModifierPercent: 25f, statModifierDuration: 2,
-                glowCost: 2f
+                statModifierPercent: 18f, statModifierDuration: 2,
+                glowCost: 2f, cooldownTurns: 3
             ),
             Create(
                 "EmergencySupport", "Emergency Support",
-                "Heals every standing ally for 15% of their max HP.",
+                "Heals every standing ally for 12% of their max HP.",
                 SkillTargetType.AllAllies, SkillEffectType.Heal,
-                healMultiplier: 0.15f,
-                glowCost: 2f
+                healMultiplier: 0.12f,
+                glowCost: 2f, cooldownTurns: 2
             ),
             Create(
                 "Analyze", "Analyze",
-                "Shows one enemy's HP, DEF, and its next two intents.",
+                "Finds one enemy's weak point: it takes 30% more damage for 2 rounds. Also shows its HP, DEF, and next two intents.",
                 SkillTargetType.SingleEnemy, SkillEffectType.Analyze,
-                glowCost: 0.5f, requiredLevel: 3
+                statModifierPercent: 30f, statModifierDuration: 2,
+                glowCost: 0.5f, requiredLevel: 3, cooldownTurns: 1
             ),
             Create(
                 "Rekindle", "Rekindle",
                 "Revives one fallen ally with 30% of their max HP.",
                 SkillTargetType.SingleAlly, SkillEffectType.Revive,
                 reviveHpPercent: 30f,
-                glowCost: 3f, requiredLevel: 9
+                glowCost: 3f, requiredLevel: 9, cooldownTurns: 4
             ),
             Create(
                 "DoubleWick", "Double Wick",
                 "Brightens two unlit frames at once (the ones with the most charms).",
                 SkillTargetType.Self, SkillEffectType.DoubleWick,
-                glowCost: 2f, requiredQuestId: QuestOilForCommittee
+                glowCost: 2f, requiredQuestId: QuestOilForCommittee, cooldownTurns: 3
             ),
             Create(
                 "CoreflameResonance", "Coreflame Resonance",
-                "Paid with full Warmth: 4.0x Ivo's ATK to every enemy, " +
+                "Paid with full Warmth: 3.2x Ivo's ATK to every enemy, " +
                 "ignoring DEF, and heals the party for 30% of max HP. " +
                 "Once per battle.",
                 SkillTargetType.AllEnemies, SkillEffectType.CoreflameResonance,
-                damageMultiplier: 4.0f,
+                damageMultiplier: 3.2f,
                 oncePerBattle: true,
                 glowCost: 0f, requiresFullWarmth: true,
                 requiredItemId: RelicWorld

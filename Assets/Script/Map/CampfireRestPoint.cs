@@ -8,7 +8,7 @@ using UnityEngine.Events;
 [DisallowMultipleComponent]
 public sealed class CampfireRestPoint : ExpeditionInteractable
 {
-    public string interactionPrompt = "[F] Istirahat di api unggun";
+    public string interactionPrompt = "[F] Rest at the campfire";
 
     [Tooltip(
         "Opsional: Spawn ID (SceneSpawnPoint) dekat api unggun. Continue akan mulai di sana. " +
@@ -19,7 +19,7 @@ public sealed class CampfireRestPoint : ExpeditionInteractable
     [Tooltip("ON: inventory terbuka setelah menyimpan, untuk mengatur item.")]
     public bool openInventory = true;
 
-    public string restMessage = "Game tersimpan. Party beristirahat di api unggun.";
+    public string restMessage = "Game saved. The party rests at the campfire.";
 
     [Tooltip(
         "Dipanggil saat beristirahat. Api unggun tidak memulihkan HP: HP party " +
@@ -29,6 +29,23 @@ public sealed class CampfireRestPoint : ExpeditionInteractable
     public UnityEvent onRest;
 
     protected override string CurrentPrompt => interactionPrompt;
+
+    // Bunyi api unggun berulang yang terdengar makin keras saat didekati.
+    private void Start()
+    {
+        AudioClip crackle = AudioDirector.Clip("campfire");
+        if (crackle == null || GetComponent<AudioSource>() != null) return;
+
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+        source.clip = crackle;
+        source.loop = true;
+        source.spatialBlend = 1f;
+        source.rolloffMode = AudioRolloffMode.Linear;
+        source.minDistance = 2f;
+        source.maxDistance = 14f;
+        source.volume = 0.6f * GameSettings.SfxVolume;
+        source.Play();
+    }
 
     protected override void Use()
     {

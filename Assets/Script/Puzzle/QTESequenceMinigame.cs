@@ -28,7 +28,7 @@ public class QTESequenceMinigame :
     private string minigameId = "QTE_Scene1_TavernRhythm";
 
     [SerializeField]
-    private string minigameDisplayName = "Ritual Irama Tavern";
+    private string minigameDisplayName = "Forge Rhythm";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -55,7 +55,7 @@ public class QTESequenceMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Seluruh rangkaian QTE berhasil diselesaikan.";
+        "The whole QTE sequence is complete.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -160,7 +160,7 @@ public class QTESequenceMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Mainkan tantangan irama";
+        "[F] Play the rhythm challenge";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -312,7 +312,7 @@ public class QTESequenceMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -322,7 +322,7 @@ public class QTESequenceMinigame :
             if (qteIconsParent == null || qteIconPrefab == null)
             {
                 ShowNotification(
-                    "QTE Icons Parent atau QTE Icon Prefab belum diatur."
+                    "QTE Icons Parent or QTE Icon Prefab is not set."
                 );
                 return;
             }
@@ -334,7 +334,7 @@ public class QTESequenceMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
 
             return;
@@ -378,12 +378,12 @@ public class QTESequenceMinigame :
     {
         if (completed)
         {
-            return "Minigame ini sudah selesai.";
+            return "This minigame is already complete.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk memulai QTE.";
+            return "Press F to start the QTE.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -397,13 +397,13 @@ public class QTESequenceMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName} lalu tekan Use " +
-                "untuk memulai QTE.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                "to start the QTE.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -413,41 +413,41 @@ public class QTESequenceMinigame :
     {
         if (completed)
         {
-            resultMessage = "Minigame ini sudah selesai.";
+            resultMessage = "This minigame is already complete.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (qteIconsParent == null || qteIconPrefab == null)
         {
             resultMessage =
-                "QTE Icons Parent atau QTE Icon Prefab belum diatur.";
+                "QTE Icons Parent or QTE Icon Prefab is not set.";
 
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai minigame ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this minigame.";
 
             return false;
         }
@@ -456,7 +456,7 @@ public class QTESequenceMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -468,7 +468,7 @@ public class QTESequenceMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
 
             return false;
         }
@@ -482,7 +482,7 @@ public class QTESequenceMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
 
             return false;
         }
@@ -504,8 +504,8 @@ public class QTESequenceMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Countdown QTE segera dimulai.";
+            $"Used {requiredStartItem.itemName}. " +
+            "The QTE countdown is starting.";
 
         if (GameProgressManager.Instance != null)
         {
@@ -546,7 +546,7 @@ public class QTESequenceMinigame :
         ApplyMinigameCanvas(true);
 
         SetFeedback(
-            "Bersiaplah menekan W, A, S, atau D.",
+            "Get ready to press W, A, S or D.",
             normalColor
         );
 
@@ -578,7 +578,7 @@ public class QTESequenceMinigame :
                 );
 
                 SetFeedback(
-                    "Ikuti urutan tombol!",
+                    "Follow the key sequence!",
                     normalColor
                 );
 
@@ -604,7 +604,7 @@ public class QTESequenceMinigame :
                     onWrongInput?.Invoke();
 
                     SetFeedback(
-                        "GAGAL! Stage ini akan diulang.",
+                        "FAILED! This stage will restart.",
                         wrongColor
                     );
 
@@ -621,7 +621,7 @@ public class QTESequenceMinigame :
                     onStageCompleted?.Invoke();
 
                     SetFeedback(
-                        $"STAGE {stageIndex + 1} SELESAI",
+                        $"STAGE {stageIndex + 1} CLEAR",
                         correctColor
                     );
 
@@ -659,7 +659,7 @@ public class QTESequenceMinigame :
 
         if (countdownText != null)
         {
-            countdownText.text = "MULAI!";
+            countdownText.text = "START!";
         }
 
         yield return new WaitForSecondsRealtime(0.5f);
@@ -709,7 +709,7 @@ public class QTESequenceMinigame :
                     }
 
                     SetFeedback(
-                        $"SALAH! Seharusnya {GetKeyLetter(requiredKey)}.",
+                        $"WRONG! It was {GetKeyLetter(requiredKey)}.",
                         wrongColor
                     );
 
@@ -736,7 +736,7 @@ public class QTESequenceMinigame :
                     currentInputSuccess = true;
 
                     SetFeedback(
-                        "URUTAN BENAR!",
+                        "CORRECT SEQUENCE!",
                         correctColor
                     );
 
@@ -763,7 +763,7 @@ public class QTESequenceMinigame :
             }
 
             SetFeedback(
-                "WAKTU HABIS!",
+                "TIME'S UP!",
                 wrongColor
             );
         }
@@ -803,13 +803,13 @@ public class QTESequenceMinigame :
         ApplyCompletionState();
 
         string resultMessage =
-            $"{minigameDisplayName} selesai. " +
-            $"Seluruh {Mathf.Max(1, totalStages)} stage berhasil.";
+            $"{minigameDisplayName} complete. " +
+            $"All {Mathf.Max(1, totalStages)} stages cleared.";
 
         if (rewardGranted)
         {
             resultMessage +=
-                $" Mendapatkan {rewardItem.itemName} " +
+                $" Got {rewardItem.itemName} " +
                 $"x{rewardAmount}.";
         }
 
@@ -1019,7 +1019,7 @@ public class QTESequenceMinigame :
         {
             progressText.text =
                 qteNumber <= 0
-                    ? $"Bersiap: {qteTotal} QTE"
+                    ? $"Get ready: {qteTotal} QTE"
                     : $"QTE {qteNumber} / {qteTotal}";
         }
     }

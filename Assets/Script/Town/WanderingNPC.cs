@@ -44,6 +44,11 @@ public sealed class WanderingNPC : MonoBehaviour
     public bool IsReturning => returnPending || returnRunning;
     private bool returnPending, returnRunning, warnedReturn;
     private StoryCutsceneDirector releasedByCutscene;
+
+    // Sedang pulang setelah dilepas cutscene. Cutscene lain yang langsung menyusul
+    // tidak menahannya (dulu aktor cutscene pertama yang tidak dipakai cutscene
+    // kedua berdiri diam sampai cutscene kedua selesai).
+    private bool returningFromCutscene;
     private float retryReturnAt;
     private Coroutine returnRoutine;
 
@@ -122,7 +127,10 @@ public sealed class WanderingNPC : MonoBehaviour
     {
         CancelReturn();
         waypoints = patrol != null ? new List<Transform>(patrol) : new List<Transform>();
-        mode = routeMode; waypointIndex = -1; pingPongStep = 1; hasTarget = false;
+        // Titik harian tanpa titik patroli: jalan-jalan di sekitar titik itu,
+        // bukan menunggu waypoint selamanya (sebelumnya NPC roam tidak pernah bergerak).
+        mode = waypoints.Count > 0 ? routeMode : WanderMode.RandomInRadius;
+        waypointIndex = -1; pingPongStep = 1; hasTarget = false;
         arrivalTargets.Clear();
         if (arrival != null) foreach (var p in arrival) if (p != null) arrivalTargets.Enqueue(p);
         if (destination != null) arrivalTargets.Enqueue(destination);
@@ -185,6 +193,16 @@ public sealed class WanderingNPC : MonoBehaviour
         homePosition = position;
         hasTarget = false;
         idleUntil = Time.time + Random.Range(0f, idleTimeMax);
+    }
+
+    // Arah hadap titik harian; dipakai setelah NPC sampai kembali di titiknya.
+    private Vector3 homeFacing;
+
+    /// <summary>Arah hadap saat tiba kembali di titik rumah (nol = arah jalan terakhir).</summary>
+    public void SetHomeFacing(Vector3 direction)
+    {
+        direction.y = 0f;
+        homeFacing = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.zero;
     }
 
     /// <summary>Menghadap ke posisi tertentu tanpa berpindah.</summary>
@@ -263,6 +281,7 @@ public sealed class WanderingNPC : MonoBehaviour
         if (sharedPaths == null) return;
         returnPending = true; warnedReturn = false; retryReturnAt = Time.time;
         hasTarget = false; arrivalTargets.Clear(); usingArrivalRoute = false;
+        returningFromCutscene = true;
     }
 
     public void ReleaseFromCutscene(StoryCutsceneDirector director)
@@ -278,6 +297,7 @@ public sealed class WanderingNPC : MonoBehaviour
         CancelReturn();
         returnPending = wasReturning;
         releasedByCutscene = null;
+        returningFromCutscene = false;
     }
 
     private void OnDisable() { CancelReturn(); releasedByCutscene = null; }
@@ -314,6 +334,8 @@ public sealed class WanderingNPC : MonoBehaviour
             if (!result.arrived)
             { if (!IsPaused) WarnReturn(result.reason); yield break; }
             returnPending = false; waypointIndex = -1; hasTarget = false;
+            returningFromCutscene = false;
+            if (homeFacing != Vector3.zero) lastDirection = homeFacing;
             idleUntil = Time.time; // Resume patrol, or stay home when today's schedule is stationary.
         }
         finally
@@ -335,7 +357,8 @@ public sealed class WanderingNPC : MonoBehaviour
     {
         return
             PartyDepartureInteraction.Active != null ||
-            (StoryCutsceneDirector.IsAnyCutscenePlaying && StoryCutsceneDirector.ActiveDirector != releasedByCutscene) ||
+            (StoryCutsceneDirector.IsAnyCutscenePlaying && StoryCutsceneDirector.ActiveDirector != releasedByCutscene &&
+             !(returningFromCutscene && (returnPending || returnRunning))) ||
             NPCDialogueInteractable.ActiveConversation != null ||
             TownNPC.ActiveConversation != null;
     }
@@ -348,12 +371,11 @@ public sealed class WanderingNPC : MonoBehaviour
             hasTarget = true; lastDistance = float.MaxValue; lastProgressTime = Time.time; return;
         }
         usingArrivalRoute = false;
-        if (!allowPatrol) { SetIdleAnimation(); return; }
+        if (!allowPatrol || !GameSettings.NpcRoaming) { SetIdleAnimation(); return; }
         switch (mode)
         {
             case WanderMode.RandomInRadius:
-                Vector2 offset = Random.insideUnitCircle * wanderRadius;
-                currentTarget = homePosition + new Vector3(offset.x, 0f, offset.y);
+                if (!TryRandomTarget(out currentTarget)) { WaitForWaypoints(); return; }
                 break;
 
             case WanderMode.WaypointsRandom:
@@ -466,6 +488,8 @@ public sealed class WanderingNPC : MonoBehaviour
     private void WaitForClearPath()
     {
         // Do not fire arrival events or skip the point when blocked by a wall/player.
+        // A random roam target is simply replaced by another one.
+        if (mode == WanderMode.RandomInRadius && activePoint == null && !usingArrivalRoute) hasTarget = false;
         idleUntil = Time.time + 0.5f;
         lastProgressTime = Time.time;
         SetIdleAnimation();
@@ -484,6 +508,30 @@ public sealed class WanderingNPC : MonoBehaviour
         }
         else if (usingArrivalRoute) idleUntil = Time.time;
         SetIdleAnimation();
+    }
+
+    // Titik acak di sekitar rumah yang berlantai sama (tidak naik/turun tangga)
+    // dan bisa dicapai lurus tanpa menabrak dinding; desa tidak punya NavMesh.
+    private bool TryRandomTarget(out Vector3 target)
+    {
+        for (int attempt = 0; attempt < 8; attempt++)
+        {
+            Vector2 offset = Random.insideUnitCircle * wanderRadius;
+            if (offset.magnitude < 0.6f) continue;
+            target = homePosition + new Vector3(offset.x, 0f, offset.y);
+            float ground = SampleGroundHeight(target, float.NaN);
+            if (float.IsNaN(ground) || Mathf.Abs(ground - homePosition.y) > 0.6f) continue;
+            target.y = ground;
+
+            Vector3 from = transform.position + Vector3.up * 0.5f, to = target + Vector3.up * 0.5f;
+            bool blocked = false;
+            foreach (RaycastHit hit in Physics.SphereCastAll(from, obstacleCheckRadius, (to - from).normalized, Vector3.Distance(from, to), obstacleLayers, QueryTriggerInteraction.Ignore))
+                if (hit.transform != transform && !hit.transform.IsChildOf(transform)) { blocked = true; break; }
+            if (!blocked) return true;
+        }
+
+        target = homePosition;
+        return false;
     }
 
     private bool IsPathBlocked(Vector3 direction)

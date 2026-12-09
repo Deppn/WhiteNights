@@ -22,13 +22,13 @@ public sealed class ExpeditionGoal : ExpeditionInteractable
 {
     public ExpeditionGoalMode mode = ExpeditionGoalMode.Interact;
 
-    public string interactionPrompt = "[F] Periksa";
+    public string interactionPrompt = "[F] Inspect";
 
     [Tooltip("Objective di HUD selama scene ini aktif dan tujuan belum tercapai.")]
     [TextArea(1, 3)]
-    public string objectiveText = "Telusuri dungeon dan temukan tujuannya.";
+    public string objectiveText = "Explore the dungeon and find the objective.";
 
-    public string reachedMessage = "Tujuan tercapai. Saatnya kembali ke desa.";
+    public string reachedMessage = "Objective reached. Time to head back to the village.";
 
     public UnityEvent onGoalReached;
 

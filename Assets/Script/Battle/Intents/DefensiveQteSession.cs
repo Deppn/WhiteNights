@@ -43,7 +43,7 @@ public sealed class DefensiveQteSession
 
     public bool IsTiming => Template == QteTemplate.Timing;
 
-    public DefensiveQteSession(QteTemplate template, int length, System.Random random)
+    public DefensiveQteSession(QteTemplate template, int length, System.Random random, float timeScale = 1f)
     {
         random ??= new System.Random();
         Template = template == QteTemplate.Sequence ? QteTemplate.Sequence : QteTemplate.Timing;
@@ -63,6 +63,8 @@ public sealed class DefensiveQteSession
         {
             Duration = SequenceBaseTime + SequenceTimePerKey * count;
         }
+
+        Duration *= Mathf.Clamp(timeScale, 0.2f, 2f);
     }
 
     public void Tick(float deltaTime)

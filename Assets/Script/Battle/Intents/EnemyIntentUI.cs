@@ -11,9 +11,9 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public sealed class EnemyIntentUI : MonoBehaviour
 {
-    private const float ChipHeight = 38f;
-    private const float TopMargin = 270f;
-    private const float SideMargin = 90f;
+    [SerializeField] private float ChipHeight = 38f;
+    [SerializeField] private float TopMargin = 270f;
+    [SerializeField] private float SideMargin = 90f;
 
     private sealed class Chip
     {
@@ -89,7 +89,7 @@ public sealed class EnemyIntentUI : MonoBehaviour
         {
             EnemyBattle enemy = i < count ? enemies[i] : null;
             EnemyAction next = enemy != null ? enemy.NextAction() : default;
-            bool show = !battleOver && enemy != null && !enemy.IsDead && next.IsVisible && view != null;
+            bool show = !battleOver && enemy != null && !enemy.IsDead && !enemy.hideIntent && next.IsVisible && view != null;
 
             if (show && !Place(chips[i], enemy, view))
             {

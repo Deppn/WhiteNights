@@ -73,12 +73,12 @@ public class PuzzleItemSocket :
     private bool showCompletionPopup = true;
 
     [SerializeField]
-    private string puzzleDisplayName = "Puzzle Selesai";
+    private string puzzleDisplayName = "Puzzle Solved";
 
     [TextArea(2, 4)]
     [SerializeField]
     private string completionPopupMessage =
-        "Mekanisme puzzle berhasil diaktifkan.";
+        "The puzzle mechanism is activated.";
 
     [Tooltip(
         "Opsional. Jika kosong dan puzzle memberi hadiah, ikon hadiah dipakai."
@@ -179,7 +179,7 @@ public class PuzzleItemSocket :
             return;
         }
 
-        if (InteractPressedThisFrame())
+        if (InteractionChoice.Pressed(this, "Use an item", name))
         {
             HideInteractionPrompt();
             InventoryUIController.Instance.OpenForUseTarget(this);
@@ -210,7 +210,7 @@ public class PuzzleItemSocket :
     {
         if (solved)
         {
-            return "Puzzle ini sudah selesai.";
+            return "This puzzle is already solved.";
         }
 
         Dictionary<InventoryItemData, int> requirements =
@@ -230,16 +230,16 @@ public class PuzzleItemSocket :
             if (string.IsNullOrEmpty(missingItems))
             {
                 return
-                    $"Semua {requirements.Count} jenis item tersedia. " +
-                    "Pilih salah satunya lalu tekan Use.";
+                    $"All {requirements.Count} items are ready. " +
+                    "Select one, then press Use.";
             }
 
-            return "Masih membutuhkan: " + missingItems + ".";
+            return "Still needed: " + missingItems + ".";
         }
 
         if (requiredItem == null)
         {
-            return "Item puzzle belum diatur.";
+            return "Puzzle items are not set.";
         }
 
         InventoryManager inventory =
@@ -254,12 +254,12 @@ public class PuzzleItemSocket :
         )
         {
             return
-                $"Pilih {requiredItem.itemName}, " +
-                "lalu tekan Use.";
+                $"Select {requiredItem.itemName}, " +
+                "then press Use.";
         }
 
         return
-            $"Tempat ini membutuhkan " +
+            $"This spot needs " +
             $"{requiredItem.itemName}.";
     }
 
@@ -271,7 +271,7 @@ public class PuzzleItemSocket :
         if (solved)
         {
             resultMessage =
-                "Puzzle ini sudah selesai.";
+                "This puzzle is already solved.";
 
             return false;
         }
@@ -291,7 +291,7 @@ public class PuzzleItemSocket :
         if (requiredItem == null)
         {
             resultMessage =
-                "Required Item belum diatur.";
+                "Required Item is not set.";
 
             return false;
         }
@@ -299,7 +299,7 @@ public class PuzzleItemSocket :
         if (selectedItem == null)
         {
             resultMessage =
-                "Pilih item terlebih dahulu.";
+                "Select an item first.";
 
             return false;
         }
@@ -307,8 +307,8 @@ public class PuzzleItemSocket :
         if (selectedItem != requiredItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak cocok " +
-                "dengan tempat ini.";
+                $"{selectedItem.itemName} does not fit " +
+                "here.";
 
             return false;
         }
@@ -319,7 +319,7 @@ public class PuzzleItemSocket :
         if (inventory == null)
         {
             resultMessage =
-                "InventoryManager tidak ditemukan.";
+                "InventoryManager not found.";
 
             return false;
         }
@@ -332,7 +332,7 @@ public class PuzzleItemSocket :
         )
         {
             resultMessage =
-                $"Kamu tidak memiliki cukup " +
+                $"You don't have enough " +
                 $"{requiredItem.itemName}.";
 
             return false;
@@ -349,7 +349,7 @@ public class PuzzleItemSocket :
             if (!removed)
             {
                 resultMessage =
-                    $"Gagal menggunakan " +
+                    $"Could not use " +
                     $"{requiredItem.itemName}.";
 
                 return false;
@@ -374,14 +374,14 @@ public class PuzzleItemSocket :
             );
 
             resultMessage =
-                $"Berhasil menggunakan " +
+                $"Used " +
                 $"{requiredItem.itemName}. " +
-                $"Mendapatkan {rewardQuestItem.itemName}.";
+                $"Got {rewardQuestItem.itemName}.";
         }
         else
         {
             resultMessage =
-                $"Berhasil menggunakan " +
+                $"Used " +
                 $"{requiredItem.itemName}.";
         }
 
@@ -409,7 +409,7 @@ public class PuzzleItemSocket :
         if (selectedItem == null)
         {
             resultMessage =
-                "Pilih salah satu item puzzle terlebih dahulu.";
+                "Select one of the puzzle items first.";
 
             return false;
         }
@@ -417,7 +417,7 @@ public class PuzzleItemSocket :
         if (!requirements.ContainsKey(selectedItem))
         {
             resultMessage =
-                $"{selectedItem.itemName} bukan bagian dari puzzle ini.";
+                $"{selectedItem.itemName} is not part of this puzzle.";
 
             return false;
         }
@@ -428,7 +428,7 @@ public class PuzzleItemSocket :
         if (inventory == null)
         {
             resultMessage =
-                "InventoryManager tidak ditemukan.";
+                "InventoryManager not found.";
 
             return false;
         }
@@ -442,7 +442,7 @@ public class PuzzleItemSocket :
         if (!string.IsNullOrEmpty(missingItems))
         {
             resultMessage =
-                "Item belum lengkap. Masih membutuhkan: " +
+                "Items incomplete. Still needed: " +
                 missingItems + ".";
 
             return false;
@@ -458,7 +458,7 @@ public class PuzzleItemSocket :
                 if (!inventory.RemoveItem(pair.Key, pair.Value))
                 {
                     resultMessage =
-                        $"Gagal menggunakan {pair.Key.itemName}.";
+                        $"Could not use {pair.Key.itemName}.";
 
                     return false;
                 }
@@ -476,7 +476,7 @@ public class PuzzleItemSocket :
         ApplyPuzzleState();
 
         resultMessage =
-            $"Berhasil memasang {requirements.Count} jenis item.";
+            $"Placed all {requirements.Count} items.";
 
         if (rewardQuestItem != null)
         {
@@ -486,7 +486,7 @@ public class PuzzleItemSocket :
             );
 
             resultMessage +=
-                $" Mendapatkan {rewardQuestItem.itemName}.";
+                $" Got {rewardQuestItem.itemName}.";
         }
 
         QueueCompletionPopup();
@@ -733,7 +733,7 @@ public class PuzzleItemSocket :
     private void ShowInteractionPrompt()
     {
         const string message =
-            "[F] Periksa tempat penggunaan item";
+            "[F] Inspect";
 
         if (worldPromptText != null)
         {

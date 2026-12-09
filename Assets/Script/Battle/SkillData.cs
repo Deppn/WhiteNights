@@ -31,7 +31,10 @@ public enum SkillEffectType
     NightWatch = 11,
     HoldTheLine = 12,
     WatchmansCounter = 13,
-    LastPatrol = 14
+    LastPatrol = 14,
+
+    // ATK musuh turun beberapa ronde (Frost Lance, Ashen Veil milik Wren).
+    DebuffAtk = 15
 }
 
 // Pola QTE proposal (subbab 2.2.8): Timing (menekan tombol saat penanda
@@ -136,6 +139,13 @@ public class SkillData : ScriptableObject
     [Range(1, 8)]
     public int qteLength = 4;
 
+    [Tooltip("Tampilan QTE palu Forge Rhythm (ikon W/A/S/D) untuk template Sequence.")]
+    public bool qteForgeStyle = false;
+
+    [Tooltip("Pengali waktu QTE: 1 = normal, 0.5 = waktu tinggal separuh (lebih cepat).")]
+    [Range(0.2f, 2f)]
+    public float qteTimeScale = 1f;
+
     [Header("Jurus Musuh")]
     [Tooltip(
         "Musuh menghabiskan satu aksi bersiap dulu (intent Charging), lalu " +
@@ -166,14 +176,14 @@ public class SkillData : ScriptableObject
 
     [Header("Glow (Lanternworks)")]
     [Tooltip(
-        "Harga skill dalam Glow (kelipatan 0,5). Party berbagi satu " +
+        "Harga skill dalam satuan lama (kelipatan 0,5); di game tampil dikali 2, mis. 1 = 2 Glow. Party berbagi satu " +
         "persediaan Glow; giliran boleh berisi beberapa aksi selama Glow " +
         "cukup, lalu ditutup dengan End Turn."
     )]
     [Min(0f)]
     public float glowCost = 1f;
 
-    [Tooltip("Dipakai tombol Attack (harga 1/2 Glow, ikut bonus Bram's Wristband).")]
+    [Tooltip("Dipakai tombol Attack (harga 1 Glow, ikut bonus Bram's Wristband).")]
     public bool isBasicAttack = false;
 
     [Tooltip("Dibayar dengan Warmth penuh, bukan Glow (Coreflame Resonance).")]
@@ -214,7 +224,7 @@ public class SkillData : ScriptableObject
     // Skill yang menimbulkan damage ke musuh (untuk Temper).
     public bool DealsDamage =>
         effectType == SkillEffectType.Damage ||
-        (effectType == SkillEffectType.DebuffDef && damageMultiplier > 0f);
+        ((effectType == SkillEffectType.DebuffDef || effectType == SkillEffectType.DebuffAtk) && damageMultiplier > 0f);
 
     // Dipakai PlayerBattle/BattleUIController untuk menyaring skill mana
     // yang boleh dipakai/ditampilkan sekarang.

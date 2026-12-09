@@ -109,6 +109,7 @@ public class BattleSetup : MonoBehaviour
                 spawn.position,
                 Quaternion.identity
             );
+            GroundOnFloor(playerObj);
 
             PlayerBattle playerBattle = playerObj.GetComponent<PlayerBattle>();
 
@@ -117,6 +118,32 @@ public class BattleSetup : MonoBehaviour
                 BattleManager.instance.RegisterPartyMember(playerBattle);
             }
         }
+    }
+
+    // Kaki sprite party tepat di lantai. Sprite dari sheet berbeda punya pivot
+    // dan ukuran berbeda, jadi tanpa ini sebagian kaki tenggelam ke lantai
+    // (Ivo, Wren) atau melayang (Corin). Dipanggil sebelum Start, sehingga
+    // posisi pulang PlayerBattle ikut memakai posisi yang sudah menapak.
+    public static void GroundOnFloor(GameObject unit)
+    {
+        SpriteRenderer sprite = unit != null ? unit.GetComponentInChildren<SpriteRenderer>() : null;
+        if (sprite == null || sprite.sprite == null) return;
+
+        Vector3 origin = unit.transform.position + Vector3.up * 1.5f;
+        var hits = new RaycastHit[8];
+        int count = unit.scene.GetPhysicsScene().Raycast(origin, Vector3.down, hits, 6f, ~0, QueryTriggerInteraction.Ignore);
+
+        float floor = float.NegativeInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            if (hits[i].normal.y < 0.5f || hits[i].collider.transform.IsChildOf(unit.transform)) continue;
+            floor = Mathf.Max(floor, hits[i].point.y);
+        }
+
+        if (float.IsNegativeInfinity(floor)) return;
+
+        float lift = floor + 0.02f - sprite.bounds.min.y;
+        if (Mathf.Abs(lift) < 2f) unit.transform.position += Vector3.up * lift;
     }
 
     void SpawnEnemies()
@@ -135,6 +162,10 @@ public class BattleSetup : MonoBehaviour
         }
 
         BattleEncounterData encounter = BattleState.activeEncounter;
+
+        // Musuh makin kuat di malam-malam akhir (EnemyScaling).
+        int enemyLevel = EnemyScaling.LevelFor(encounter, BattleState.activeLevelBonus);
+        int enemyBaseLevel = EnemyScaling.BaseLevelFor(encounter);
 
         System.Collections.Generic.IList<GameObject> prefabsToSpawn =
             encounter != null &&
@@ -177,11 +208,13 @@ public class BattleSetup : MonoBehaviour
                 Quaternion.identity
             );
             BattleFormation.ApplyScale(enemyObj, BattleFormation.Scale(encounter));
+            BattleFormation.Ground(enemyObj);
 
             EnemyBattle enemyBattle = enemyObj.GetComponent<EnemyBattle>();
 
             if (enemyBattle != null)
             {
+                EnemyScaling.Apply(enemyBattle, enemyLevel, enemyBaseLevel);
                 BattleManager.instance.RegisterEnemyMember(enemyBattle);
             }
         }

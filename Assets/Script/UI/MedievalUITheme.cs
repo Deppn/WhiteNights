@@ -155,7 +155,7 @@ public sealed class MedievalUITheme : ScriptableObject
             if (arrow.arrowImage != null) arrow.arrowImage.preserveAspect = true;
         }
         foreach (Button button in root.GetComponentsInChildren<Button>(true)) StyleButton(button);
-        // Turn order chips use the neutral chip sprite tinted per side: party navy,
+        // Turn order chips use the neutral chip sprite tinted per side: party forest green,
         // enemy red, current turn gold (dark ink text), already acted grey.
         foreach (BattleUIController battle in root.GetComponentsInChildren<BattleUIController>(true))
         {
@@ -163,10 +163,12 @@ public sealed class MedievalUITheme : ScriptableObject
             battle.turnOrderIdleColor = Parchment;
             battle.turnOrderEnemyColor = new Color32(255, 236, 226, 255);
             battle.turnOrderDoneColor = new Color(0.68f, 0.68f, 0.7f, 0.85f);
-            battle.turnChipPartyColor = new Color32(92, 118, 204, 255);
-            battle.turnChipEnemyColor = new Color32(186, 70, 64, 255);
-            battle.turnChipActiveColor = new Color32(255, 206, 98, 255);
-            battle.turnChipDoneColor = new Color(0.32f, 0.32f, 0.38f, 0.75f);
+            // Warna diredam (chip segi delapan putih, dikalikan warna ini): hijau hutan
+            // party (bukan navy), merah tua musuh, emas lembut untuk giliran sekarang.
+            battle.turnChipPartyColor = new Color32(52, 86, 62, 240);
+            battle.turnChipEnemyColor = new Color32(110, 46, 44, 240);
+            battle.turnChipActiveColor = new Color32(222, 186, 116, 255);
+            battle.turnChipDoneColor = new Color(0.26f, 0.24f, 0.22f, 0.7f);
         }
         foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(true))
         {

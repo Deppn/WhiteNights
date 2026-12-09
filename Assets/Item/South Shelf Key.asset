@@ -15,6 +15,6 @@ MonoBehaviour:
   itemId: SouthShelfKey
   itemName: South Shelf Key
   description: A key from the pump room. Opens the South Shelf in the Shelf Junction.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 30119771e40e6a045b7c05d784ea3aa7, type: 3}
   canStack: 0
   isQuestItem: 1

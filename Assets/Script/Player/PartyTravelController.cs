@@ -101,7 +101,7 @@ public sealed class PartyTravelController : MonoBehaviour
         SceneManager.sceneLoaded += SceneLoaded;
     }
     private void OnDestroy() { SceneManager.sceneLoaded -= SceneLoaded; if (Instance == this) Instance = null; }
-    private void SceneLoaded(Scene scene, LoadSceneMode mode) { resetTrail = true; leader = null; leaderBody = null; leaderAnimator = null; RefreshTownActors(); }
+    private void SceneLoaded(Scene scene, LoadSceneMode mode) { standIns.Clear(); resetTrail = true; leader = null; leaderBody = null; leaderAnimator = null; RefreshTownActors(); }
     private static StoryCutsceneActorSlot SlotForId(string id)
     {
         id = id != null ? id.Trim().ToLowerInvariant() : "";
@@ -145,10 +145,29 @@ public sealed class PartyTravelController : MonoBehaviour
     }
     private void SnapToTrail(StoryCutsceneActorSlot slot)
     {
+        if (HasStandIn(slot)) return;
         var actor = ActorFor(slot); int place = members.IndexOf(slot) + 1;
         if (leader == null || actor == null || place == 0) return;
-        // Position only: the actor may still be inactive here, so leave the animator alone.
-        actor.transform.position = TrailTarget(place) + Vector3.up * actor.navigation.ForActor(actor.transform).footOffset;
+        // Baru diaktifkan: sprite animator belum diganti di frame ini, jadi tinggi kaki
+        // dihitung dari sprite yang salah dan pendamping tampak muncul dari bawah lantai.
+        // Animator dievaluasi dulu, lalu kaki ditempelkan ke lantai sungguhan.
+        if (actor.gameObject.activeInHierarchy)
+            foreach (var animator in actor.GetComponentsInChildren<Animator>()) if (animator.isActiveAndEnabled) animator.Update(0f);
+        var settings = actor.navigation.ForActor(actor.transform);
+        Vector3 position = TrailTarget(place) + Vector3.up * settings.footOffset;
+        if (CutsceneNavigation.TryGround(actor.transform, position, settings, out var grounded)) position = grounded;
+        actor.transform.position = position;
+    }
+
+    // Pendamping yang baru muncul disembunyikan sebentar sampai posisinya tetap.
+    private int settleFrames;
+    private void SetVisible(bool visible)
+    {
+        foreach (var actor in new[] { wren, corin })
+        {
+            if (actor == null) continue;
+            foreach (var sprite in actor.GetComponentsInChildren<SpriteRenderer>(true)) sprite.forceRenderingOff = !visible;
+        }
     }
     private Vector3 TrailTarget(int place) => trail.Sample(Mathf.Max(0, trail.Distance - spacing * place)) + Vector3.up * heightOffset;
     private void TakeOverFrom(StoryNPCActor actor, StoryNPCActor source)
@@ -173,8 +192,41 @@ public sealed class PartyTravelController : MonoBehaviour
     public StoryNPCActor GetActor(StoryCutsceneActorSlot slot)
     {
         if (!IsMember(slot) || IsInHiddenScene) return null;
+        // Versi yang ditaruh di scene memerankan pendamping sampai cutscene kedatangan selesai.
+        if (standIns.TryGetValue(slot, out var standIn) && standIn != null) return standIn;
         EnsureActor(slot);
         return ActorFor(slot);
+    }
+
+    // -------------------
+    // Stand-in: Wren/Corin yang sudah ditaruh di scene (mis. di Forest saat gerobak tiba)
+    // -------------------
+    private readonly Dictionary<StoryCutsceneActorSlot, StoryNPCActor> standIns = new Dictionary<StoryCutsceneActorSlot, StoryNPCActor>();
+
+    public bool HasStandIn(StoryCutsceneActorSlot slot) => standIns.ContainsKey(slot);
+
+    /// <summary>Versi perjalanan disembunyikan; versi scene ini yang dipakai cutscene.</summary>
+    public void RegisterStandIn(StoryCutsceneActorSlot slot, StoryNPCActor standIn)
+    {
+        if (standIn == null || !IsMember(slot)) return;
+        standIns[slot] = standIn;
+        SetActive(ActorFor(slot), false);
+    }
+
+    /// <summary>Versi perjalanan mengambil alih dari tempat versi scene berdiri, lalu menyusul ke belakang MC.</summary>
+    public void ReleaseStandIn(StoryCutsceneActorSlot slot)
+    {
+        if (!standIns.TryGetValue(slot, out var standIn)) return;
+        standIns.Remove(slot);
+        if (!IsMember(slot) || IsInHiddenScene) return;
+
+        EnsureActor(slot);
+        var actor = ActorFor(slot);
+        SetActive(actor, true);
+        TakeOverFrom(actor, standIn);
+        actor?.SetTravelAnimation(Vector3.zero, 0f);
+        SetVisible(true);
+        regroup = true; regroupAt = -1f;
     }
     private void EnsureActor(StoryCutsceneActorSlot slot)
     {
@@ -208,7 +260,8 @@ public sealed class PartyTravelController : MonoBehaviour
     {
         if (day != QuestManager.CurrentDay || generation != QuestManager.Generation || (IsTravelling && PlayerPrefs.GetInt(JoinedDayKey, -1) != day))
         { ReturnToTown(); day = QuestManager.CurrentDay; generation = QuestManager.Generation; }
-        bool hidden = IsInHiddenScene || (PersistentPlayerRig.Instance != null && PersistentPlayerRig.Instance.IsFrozenForBattle);
+        var rig = PersistentPlayerRig.Instance;
+        bool hidden = IsInHiddenScene || (rig != null && (rig.IsFrozenForBattle || rig.IsSpawning));
         if (hidden)
         {
             SetActive(wren, false); SetActive(corin, false);
@@ -223,18 +276,42 @@ public sealed class PartyTravelController : MonoBehaviour
         if (leader == null) return;
         Vector3 leaderFeet = leader.position - Vector3.up * CutsceneNavigation.RootToFeetOffset(leader);
         if (leaderBody != null) { leaderFeet.x = leaderBody.position.x; leaderFeet.z = leaderBody.position.z; }
-        if (resetTrail || Vector3.Distance(lastLeader, leader.position) > teleportDistance)
+        // Spawn offsets/controller skin can leave Ivo's feet above the floor until
+        // the next movement tick. Never preserve that height in the party trail.
+        if (CutsceneNavigation.TryGround(null, leaderFeet, GroundCheck, out var groundedFeet)) leaderFeet = groundedFeet;
+        bool repositionParty = resetTrail || Vector3.Distance(lastLeader, leader.position) > teleportDistance;
+        if (repositionParty)
         { if (!TryLineUpBehind(leaderFeet)) trail.Reset(leaderFeet); resetTrail = false; }
         Vector3 leaderStep = leader.position - lastLeader; leaderStep.y = 0f;
         bool leaderMoving = Time.deltaTime > 0f && leaderStep.magnitude / Time.deltaTime > 0.3f;
         // Record before recruiting too, so companions can join behind Ivo on known safe ground.
         trail.Record(leaderFeet, spacing * 3f + 2f); lastLeader = leader.position;
-        SetActive(wren, IsMember(StoryCutsceneActorSlot.FemaleFriend));
-        SetActive(corin, IsMember(StoryCutsceneActorSlot.MaleFriend));
+        SetActive(wren, IsMember(StoryCutsceneActorSlot.FemaleFriend) && !HasStandIn(StoryCutsceneActorSlot.FemaleFriend));
+        SetActive(corin, IsMember(StoryCutsceneActorSlot.MaleFriend) && !HasStandIn(StoryCutsceneActorSlot.MaleFriend));
         if (!IsTravelling) return;
         foreach (var slot in members) EnsureActor(slot);
         // The director has exclusive control of the actors while staging the scene.
         if (StoryCutsceneDirector.IsAnyCutscenePlaying) { regroup = true; regroupAt = -1f; return; }
+        if (repositionParty)
+        {
+            // A scene change is a teleport, not a catch-up walk from the old scene.
+            regroup = false; regroupAt = -1f; regroupWalking = false;
+            foreach (var slot in members)
+            {
+                ActorFor(slot)?.SetTravelAnimation(Vector3.zero, 0f);
+                SnapToTrail(slot);
+            }
+            settleFrames = 2;
+            SetVisible(false);
+            return;
+        }
+
+        if (settleFrames > 0)
+        {
+            foreach (var slot in members) SnapToTrail(slot);
+            if (--settleFrames == 0) SetVisible(true);
+            return;
+        }
         if (regroup)
         {
             // A short breath after the scene, then they walk into line behind Ivo.
@@ -253,6 +330,7 @@ public sealed class PartyTravelController : MonoBehaviour
         bool allInLine = true;
         for (int i = 0; i < members.Count; i++)
         {
+            if (HasStandIn(members[i])) continue;
             var actor = ActorFor(members[i]);
             if (actor != null && MoveFollower(actor, TrailTarget(i + 1), step, teleportDistance) > 0.05f) allInLine = false;
         }
@@ -334,6 +412,9 @@ public sealed class PartyTravelController : MonoBehaviour
         // While walking the trail target moves slower than maxStep, so they stay glued to it.
         // After a cutscene they catch up at maxStep; too far away means teleport.
         Vector3 next = Vector3.Distance(current, position) > snapDistance ? position : Vector3.MoveTowards(current, position, maxStep);
+        // Keep feet planted even at zero delta time or when an idle frame changes
+        // sprite bounds; interpolate the follow distance, never the foot correction.
+        next.y = position.y;
         Vector3 movement = next - current;
         actor.transform.position = next;
         movement.y = 0f; // Sprite-height corrections must not trigger a walking animation.

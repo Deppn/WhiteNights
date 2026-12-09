@@ -15,13 +15,13 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class BattleResultsUI : MonoBehaviour
 {
-    private const float FillDelay = 0.5f;
-    private const float FillDuration = 1.2f;
-    private const float RowHeight = 100f;
-    private const float RowGap = 10f;
-    private const float PanelHeight = 96f + 3f * (RowHeight + RowGap);
-    private const float PanelY = -70f;
-    private const float CharmHeight = 64f;
+    [SerializeField] private float FillDelay = 0.5f;
+    [SerializeField] private float FillDuration = 1.2f;
+    [SerializeField] private float RowHeight = 100f;
+    [SerializeField] private float RowGap = 10f;
+    private float PanelHeight => 96f + 3f * (RowHeight + RowGap);
+    [SerializeField] private float PanelY = -70f;
+    [SerializeField] private float CharmHeight = 64f;
 
     private sealed class Row
     {
@@ -37,11 +37,11 @@ public sealed class BattleResultsUI : MonoBehaviour
         public Image fill;
     }
 
-    private static readonly Color Warm = new Color(0.96f, 0.93f, 0.84f);
-    private static readonly Color Gold = new Color(1f, 0.82f, 0.4f);
-    private static readonly Color GoldBright = new Color(1f, 0.9f, 0.55f);
-    private static readonly Color Muted = new Color(0.71f, 0.67f, 0.6f);
-    private static readonly Color Down = new Color(0.55f, 0.52f, 0.5f);
+    [SerializeField] private Color Warm = new Color(0.96f, 0.93f, 0.84f);
+    [SerializeField] private Color Gold = new Color(1f, 0.82f, 0.4f);
+    [SerializeField] private Color GoldBright = new Color(1f, 0.9f, 0.55f);
+    [SerializeField] private Color Muted = new Color(0.71f, 0.67f, 0.6f);
+    [SerializeField] private Color Down = new Color(0.55f, 0.52f, 0.5f);
 
     private BattleUIController controller;
     private RectTransform panel;

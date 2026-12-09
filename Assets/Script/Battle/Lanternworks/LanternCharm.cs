@@ -88,6 +88,19 @@ public sealed class LanternCharm
     public string description;
 
     public bool FromBattle => string.IsNullOrEmpty(questId);
+
+    // Ikon charm dari Resources/CharmIcons/Charm_<id> (juga dipakai Quest Journal).
+    private UnityEngine.Sprite icon;
+    private bool iconLoaded;
+
+    public UnityEngine.Sprite Icon
+    {
+        get
+        {
+            if (!iconLoaded) { icon = UnityEngine.Resources.Load<UnityEngine.Sprite>("CharmIcons/Charm_" + id); iconLoaded = true; }
+            return icon;
+        }
+    }
 }
 
 // Field string berisi id charm Vault; di Inspector tampil sebagai dropdown.
@@ -108,7 +121,7 @@ public static class LanternFrameInfo
 
     private static readonly string[] Flares =
     {
-        "+1 Glow",
+        "+2 Glow",
         "every enemy's DEF -10% this round",
         "heal the lowest-HP ally for 10%",
         "refund half of the last skill's cost"
@@ -126,7 +139,7 @@ public static class LanternFrameInfo
     {
         switch (bonus)
         {
-            case SlotBonus.Glow: return "+½ Glow";
+            case SlotBonus.Glow: return "+1 Glow";
             case SlotBonus.Spark: return "Spark";
             case SlotBonus.Ignite: return "Ignite all";
             default: return "-";
@@ -180,11 +193,11 @@ public static class LanternCharmCatalog
         return new List<LanternCharm>
         {
             Make("LunchboxCharm", "Lunchbox Charm", "Q_D1_MaraLunchbox", null, LanternFrame.Base, CharmPower.Kindle,
-                CharmEffect.LunchboxGlow, 1, "+½ Glow and Spark this charm."),
+                CharmEffect.LunchboxGlow, 1, "+1 Glow and Spark this charm."),
             Make("SunsetPoem", "Sunset Poem", null, "Night III · Shelf Junction battle", LanternFrame.Lens, CharmPower.Pulse,
                 CharmEffect.SparkFrame, 2, "Spark every charm in this frame."),
             Make("FestivalFlag", "Festival Flag", null, "Night II · Reception Hall, 1st battle", LanternFrame.Base, CharmPower.Pulse,
-                CharmEffect.FlagGlow, 2, "+½ Glow, +½ more if this charm has a Flame or Blaze."),
+                CharmEffect.FlagGlow, 2, "+1 Glow, +1 more if this charm has a Flame or Blaze."),
             Make("GossipNotebook", "Gossip Notebook", "Q_D2_LotteIntel", null, LanternFrame.Lens, CharmPower.Kindle,
                 CharmEffect.RevealEnemies, 2, "Shows the next two intents of every enemy. Spark this charm."),
             Make("PostStamp", "Post Stamp", null, "Night V · Windhaven Shelves, 3rd battle", LanternFrame.Reflector, CharmPower.Vigil,
@@ -196,17 +209,17 @@ public static class LanternCharmCatalog
             Make("LuckyHorseshoe", "Lucky Horseshoe", "Q_D4_HalmShoe", null, LanternFrame.Shield, CharmPower.Steady,
                 CharmEffect.FreeDefend, 2, "The first Defend each round costs no Glow and Sparks this charm."),
             Make("HildesNote", "Hilde's Thank-You Note", null, "Night IV · Wet Room, 2nd battle", LanternFrame.Shield, CharmPower.Echo,
-                CharmEffect.GuardedHitGlow, 2, "A defending ally is hit: +½ Glow and Ignite this charm (once per round)."),
+                CharmEffect.GuardedHitGlow, 2, "A defending ally is hit: +1 Glow and Ignite this charm (once per round)."),
             Make("OilFlask", "Oil Flask", null, "Night I · Tutorial battle", LanternFrame.Base, CharmPower.Steady,
-                CharmEffect.CapacityUp, 1, "Glow capacity +1, +½ more per Blaze in the lantern."),
+                CharmEffect.CapacityUp, 1, "Glow capacity +2, +1 more per Blaze in the lantern."),
             Make("TobinsLock", "Tobin's Lock", "Q_D5_TobinDoor", null, LanternFrame.Reflector, CharmPower.Pulse,
                 CharmEffect.RefundLastSkill, 2, "Refunds half the cost of the last skill used. Spark this charm."),
             Make("PaperLantern", "Paper Lantern", null, "Night IV · Wet Room, 3rd battle", LanternFrame.Shield, CharmPower.Pulse,
                 CharmEffect.HealLowestAlly, 3, "Heals the lowest-HP ally for 10% of max HP, +5% per Flame in this frame (Blaze = 3, max 30%)."),
             Make("FennsOldMedal", "Fenn's Old Medal", "Q_D6_FennLetter", null, LanternFrame.Reflector, CharmPower.Echo,
-                CharmEffect.AllyFallGlow, 2, "Once per battle: an ally falls, +2 Glow and Ignite every Spark in the lantern.", oncePerBattle: true),
+                CharmEffect.AllyFallGlow, 2, "Once per battle: an ally falls, +4 Glow and Ignite every Spark in the lantern.", oncePerBattle: true),
             Make("FestivalLantern", "Festival Lantern", null, "Night VI · Furnace Room battle", LanternFrame.Base, CharmPower.Kindle,
-                CharmEffect.LanternHarvest, 4, "+½ Glow per Flame and +1 Glow per Blaze in the lantern.")
+                CharmEffect.LanternHarvest, 4, "+1 Glow per Flame and +2 Glow per Blaze in the lantern.")
         };
     }
 

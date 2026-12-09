@@ -32,6 +32,8 @@ public sealed class TownNPCDaySpot
     public List<Transform> patrolPoints = new List<Transform>();
     public WanderMode patrolMode = WanderMode.WaypointsPingPong;
     public bool usePointFacing = true;
+    [Tooltip("Opsional: titik ini hanya dipakai pada hari From Day, setelah cutscene ini selesai. NPC berjalan ke sini begitu cutscene selesai, mis. Wren dan Corin menunggu di gerobak setelah N1_08_Invite.")]
+    public string afterCutscene;
 }
 
 [DefaultExecutionOrder(800)]
@@ -152,9 +154,14 @@ public sealed class TownNPC : MonoBehaviour
     private string FirstTalkKey =>
         "TownNPC_FirstTalkDay_" + QuestManager.Generation + "_" + npcId;
 
+    /// <summary>Nama tampilan dari JSON (mis. "Mara"), untuk label di atas kepala.</summary>
+    public string DisplayName => entry != null && !string.IsNullOrWhiteSpace(entry.name) ? entry.name : name;
+
     private void Awake()
     {
         wanderer = GetComponent<WanderingNPC>();
+        // Nama dan tanda !/? di atas kepala (menggantikan objek penanda lama).
+        if (GetComponent<NPCOverhead>() == null) gameObject.AddComponent<NPCOverhead>();
 
         if (catalogOverride != null)
         {
@@ -168,6 +175,7 @@ public sealed class TownNPC : MonoBehaviour
         nearestFrame = -1;
         StoryProgressManager.StoryStageChanged += OnStoryStageChanged;
         QuestManager.QuestChanged += OnQuestChanged;
+        StoryCutsceneDirector.CutsceneCompleted += OnCutsceneCompleted;
 
         ResolveEntry();
         RefreshPresence();
@@ -180,6 +188,7 @@ public sealed class TownNPC : MonoBehaviour
         nearestFrame = -1;
         StoryProgressManager.StoryStageChanged -= OnStoryStageChanged;
         QuestManager.QuestChanged -= OnQuestChanged;
+        StoryCutsceneDirector.CutsceneCompleted -= OnCutsceneCompleted;
 
         if (talking)
         {
@@ -198,6 +207,43 @@ public sealed class TownNPC : MonoBehaviour
     private void OnQuestChanged(string questId)
     {
         RefreshMarkers();
+    }
+
+    // Titik harian yang menunggu cutscene ini: berjalan ke sana, bukan berpindah tiba-tiba.
+    private void OnCutsceneCompleted(string cutsceneId)
+    {
+        if (!present) return;
+        foreach (TownNPCDaySpot spot in daySpots)
+        {
+            if (spot != null && string.Equals(spot.afterCutscene?.Trim(), cutsceneId, System.StringComparison.Ordinal))
+            {
+                ApplyDaySpot(QuestManager.CurrentDay, true);
+                return;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Titik harian yang berlaku: From Day tertinggi yang sudah tercapai. Titik dengan
+    /// After Cutscene hanya berlaku pada hari From Day setelah cutscene itu selesai, dan
+    /// mengalahkan titik biasa pada hari yang sama.
+    /// </summary>
+    public static TownNPCDaySpot PickDaySpot(List<TownNPCDaySpot> spots, int day, System.Func<string, bool> completed)
+    {
+        TownNPCDaySpot best = null;
+        foreach (TownNPCDaySpot spot in spots)
+        {
+            if (spot?.point == null || spot.fromDay > day) continue;
+            bool conditional = !string.IsNullOrWhiteSpace(spot.afterCutscene);
+            if (conditional && (spot.fromDay != day || !completed(spot.afterCutscene.Trim()))) continue;
+            if (best == null || spot.fromDay > best.fromDay ||
+                (spot.fromDay == best.fromDay && conditional && string.IsNullOrWhiteSpace(best.afterCutscene)))
+            {
+                best = spot;
+            }
+        }
+
+        return best;
     }
 
     private void ResolveEntry()
@@ -292,20 +338,22 @@ public sealed class TownNPC : MonoBehaviour
         }
     }
 
-    private void ApplyDaySpot(int day)
+    private void ApplyDaySpot(int day, bool walk = false)
     {
-        TownNPCDaySpot best = null;
-
-        foreach (TownNPCDaySpot spot in daySpots)
-        {
-            if (spot?.point != null && spot.fromDay <= day && (best == null || spot.fromDay > best.fromDay))
-            {
-                best = spot;
-            }
-        }
+        TownNPCDaySpot best = PickDaySpot(daySpots, day, StoryCutsceneDirector.HasCompletedId);
 
         if (best == null || best == appliedSpot) return;
         appliedSpot = best;
+
+        // Masih di scene: jalan ke titik baru lewat jaringan jalan desa.
+        if (walk && wanderer != null && wanderer.returnAfterCutscene)
+        {
+            wanderer.SetHome(best.point.position);
+            wanderer.SetHomeFacing(best.usePointFacing ? best.point.forward : Vector3.zero);
+            wanderer.SetDailyRoute(best.patrolPoints, best.patrolMode, null, null);
+            wanderer.ReturnToWanderingArea();
+            return;
+        }
 
         CharacterController controller = GetComponent<CharacterController>();
         bool controllerWasEnabled = controller != null && controller.enabled;
@@ -319,6 +367,7 @@ public sealed class TownNPC : MonoBehaviour
         if (wanderer != null)
         {
             wanderer.SetHome(best.point.position);
+            wanderer.SetHomeFacing(best.usePointFacing ? best.point.forward : Vector3.zero);
             wanderer.SetDailyRoute(best.patrolPoints, best.patrolMode, best.arrivalPoint != null ? best.arrivalRoute : null,
                 best.arrivalPoint != null ? best.point : null);
             if (best.usePointFacing) wanderer.FaceTowards(transform.position + best.point.forward);
@@ -361,7 +410,7 @@ public sealed class TownNPC : MonoBehaviour
             promptShown = true;
         }
 
-        if (InteractPressedThisFrame())
+        if (InteractionChoice.Pressed(this, interactionPrompt, DisplayName))
         {
             StartConversation();
         }
@@ -901,6 +950,10 @@ public sealed class TownNPC : MonoBehaviour
         return null;
     }
 
+    /// <summary>Penanda quest untuk minimap (FieldHUD): ada quest baru / siap dilaporkan.</summary>
+    public bool QuestAvailable { get; private set; }
+    public bool QuestReady { get; private set; }
+
     public void RefreshMarkers()
     {
         bool available = false;
@@ -926,14 +979,19 @@ public sealed class TownNPC : MonoBehaviour
             ready |= IsTargetOfActiveQuest();
         }
 
+        QuestReady = ready;
+        QuestAvailable = available && !ready;
+
+        // Tanda lama di scene tidak selalu menghadap kamera dan tidak ada di
+        // semua NPC; NPCOverhead yang menampilkan tanda sekarang.
         if (questReadyMarker != null)
         {
-            questReadyMarker.SetActive(ready);
+            questReadyMarker.SetActive(false);
         }
 
         if (questAvailableMarker != null)
         {
-            questAvailableMarker.SetActive(available && !ready);
+            questAvailableMarker.SetActive(false);
         }
     }
 
@@ -1050,6 +1108,8 @@ public sealed class TownNPC : MonoBehaviour
     private static bool AdvancePressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
+
         if (
             Keyboard.current != null &&
             (
@@ -1063,6 +1123,8 @@ public sealed class TownNPC : MonoBehaviour
         }
 #endif
 #if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetMouseButtonDown(0)) return true;
+
         if (
             Input.GetKeyDown(KeyCode.F) ||
             Input.GetKeyDown(KeyCode.Space) ||
@@ -1076,38 +1138,6 @@ public sealed class TownNPC : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    private static GUIStyle labelStyle;
-    private static GUIStyle warningStyle;
-
-    // Nama dan peran NPC tampil di atas kepalanya di Scene view, supaya
-    // prefab bernama NPC_1, NPC_2 tetap mudah dikenali di scene.
-    private void OnDrawGizmos()
-    {
-        if (labelStyle == null)
-        {
-            labelStyle = new GUIStyle(UnityEditor.EditorStyles.boldLabel) { alignment = TextAnchor.LowerCenter };
-            labelStyle.normal.textColor = new Color(1f, 0.86f, 0.45f);
-            warningStyle = new GUIStyle(labelStyle);
-            warningStyle.normal.textColor = new Color(1f, 0.45f, 0.4f);
-        }
-
-        Vector3 labelPosition = transform.position + Vector3.up * 2.6f;
-        TownNPCEntry data = string.IsNullOrWhiteSpace(npcId) ? null : QuestManager.Catalog.Find(npcId);
-
-        if (string.IsNullOrWhiteSpace(npcId))
-        {
-            UnityEditor.Handles.Label(labelPosition, "npcId belum diisi", warningStyle);
-        }
-        else if (data == null)
-        {
-            UnityEditor.Handles.Label(labelPosition, "npcId '" + npcId + "' tidak ada di JSON", warningStyle);
-        }
-        else
-        {
-            UnityEditor.Handles.Label(labelPosition, data.name + "\n" + data.role, labelStyle);
-        }
-    }
-
     private void OnDrawGizmosSelected()
     {
         UnityEditor.Handles.color = new Color(1f, 0.85f, 0.3f, 0.9f);
@@ -1131,7 +1161,6 @@ public sealed class TownNPC : MonoBehaviour
             UnityEditor.Handles.color = new Color(0.55f, 0.8f, 1f, 0.9f);
             UnityEditor.Handles.DrawDottedLine(transform.position, spot.point.position, 4f);
             UnityEditor.Handles.DrawWireDisc(spot.point.position, Vector3.up, 0.3f);
-            UnityEditor.Handles.Label(spot.point.position + Vector3.up * 0.4f, "Hari " + spot.fromDay + "+  " + spot.note);
         }
     }
 #endif

@@ -111,7 +111,8 @@ Sistem battle versi proposal Lanternworks (`Assets/Script/Battle/Lanternworks/`)
 - **Glow**: persediaan energi bersama party (`BattleLantern`, dibuat otomatis di objek
   BattleManager). Tiap ronde +2 Glow (+1 kalau Ivo pingsan), sisa disimpan sampai kapasitas 6.
   Attack dan Defend ½ Glow, skill sesuai `SkillData.glowCost` (lihat `SkillDatabase`). Skill
-  tidak lagi memakai cooldown maupun QTE. Coreflame Resonance dibayar dengan Warmth penuh
+  tidak memakai QTE, tetapi punya cooldown sesuai kekuatannya (bagian "Cooldown skill" di
+  bawah). Coreflame Resonance dibayar dengan Warmth penuh
   (+1 tiap 1 Glow yang dipakai, penuh di 12).
 - **Giliran**: karakter boleh beraksi berkali-kali selama Glow cukup, lalu menekan **End Turn**.
   Giliran berakhir sendiri kalau Glow tidak cukup ("Out of Glow").
@@ -200,17 +201,17 @@ Tabel 3.3–3.6 proposal (`SkillDatabase`). Skill yang belum terbuka tidak muncu
 
 | Karakter | Skill | Glow | Terbuka | Efek |
 |---|---|---|---|---|
-| Ivo | Analyze | ½ | Lv 3 | Label HP/DEF di atas satu musuh; intent musuh itu menampilkan dua aksi berikutnya |
+| Ivo | Analyze | ½ | Lv 3 | Label HP/DEF di atas satu musuh; intent musuh itu menampilkan dua aksi berikutnya; titik lemah: damage ke musuh itu +30% selama 2 ronde (31 Okt) |
 | Ivo | Rekindle | 3 | Lv 9 | Membangunkan satu sekutu yang pingsan dengan 30% HP; hanya bisa dipakai kalau ada yang pingsan |
 | Ivo | Double Wick | 2 | Oil for the Committee | Brighten dua frame yang belum menyala ronde ini sekaligus (yang charm-nya paling banyak) |
 | Wren | Stoke the Bellows | 0 | Lv 5 | Wren −10% HP maks., tim +1 Glow; sekali per giliran; tidak bisa membuat Wren pingsan |
 | Wren | Temper | 1 | Lv 9 | Skill damage Wren berikutnya +60% (Attack biasa tidak memakainya) |
 | Wren | Quench | 3 | Lv 14 | 1,5× ATK dan membatalkan aksi berikutnya musuh itu (intent "Quenched"); aksi bersiap yang batal harus diulang |
 | Wren | Spark Shower | 4 | Well Street | 3 hit 3,0× ATK, tiap hit ke musuh acak |
-| Corin | Night Watch | 1 | Lv 5 | Serangan satu sasaran diarahkan ke Corin sampai gilirannya lagi; Corin −20% damage |
+| Corin | Night Watch | 1 | Lv 1 (sejak 30 Okt; dulu Lv 5) | Serangan satu sasaran diarahkan ke Corin sampai gilirannya lagi; Corin −30% damage (31 Okt; dulu −20%) |
 | Corin | Hold the Line | 2 | Lv 9 | Corin dan sekutu ber-HP terendah −30% damage sampai giliran Corin berikutnya (≈1 ronde) |
 | Corin | Watchman's Counter | 1 | Lv 14 | Jika diserang sebelum gilirannya lagi, Corin membalas sekali 1,5× ATK |
-| Corin | Sweeping Staff | 3 | Lv 18 | 3,75× ATK ke seluruh musuh |
+| Corin | Sweeping Staff | 3 | Lv 18 | 2,6× ATK ke seluruh musuh |
 | Corin | Last Patrol | 2 | Four Years Late | HP Corin tidak bisa turun di bawah 1 sampai gilirannya lagi |
 
 - Semua pengurangan damage (Defend, Guard Order, Hold the Line, Night Watch, QTE) dikalikan, maksimal −60%.
@@ -290,7 +291,9 @@ Sistem level proposal (subbab 3.1.2.2.1 dan 3.1.2.2.4), di `Assets/Script/Battle
 - **HP tetap**: HP disimpan persis seperti akhir battle yang dimenangkan.
   - Naik level hanya menaikkan HP maksimum. Karakter ber-HP 0 memulai battle berikutnya dalam keadaan pingsan; kalau Ivo, lenteranya meredup.
   - Kalah lalu Retry memakai HP sebelum battle.
-  - HP hanya pulih lewat **Rest** di kasur rumah Ivo (`SleepInteraction`, sebelum ekspedisi, bila ada yang terluka). Tidur ganti hari dan api unggun tidak memulihkan HP.
+  - Kalah lalu **Retreat to Village** (tombol baru 21 Okt, `BattleManager.RetreatToVillage`): pulang ke rumah Ivo dengan HP penuh, malam belum selesai (`ExpeditionFlow.Retreat`), lalu bisa berangkat lagi. Mencegah buntu saat HP habis di tengah ekspedisi.
+  - HP pulih penuh lewat **Rest** di kasur rumah Ivo (`SleepInteraction`, sebelum ekspedisi, bila ada yang terluka). Tidur ganti hari dan api unggun tidak memulihkan HP.
+  - Menang battle **tidak** memulihkan HP (Second Wind dihapus 21 Okt atas permintaan pengguna). Yang gugur tetap gugur sampai Rekindle atau Rest.
   - Jaga-jaga: kalau seluruh tim ber-HP 0 saat battle dimulai, HP dipulihkan supaya tidak langsung Game Over.
 - **EXP quest** diberikan ke satu karakter lewat `reward.expTo` di `Resources/Story/NoctisAlba_TownNPCs.json`, dengan nilai Tabel 3.72. Hang the Lanterns memakai `"All"`.
 - **Milestone Ivo**: Lv 7 Base Frame 4 slot, Lv 12 kapasitas Glow 7, Lv 16 Brighten ½ Glow, Lv 20 kapasitas 8 dan +1 Glow di awal battle.
@@ -298,6 +301,25 @@ Sistem level proposal (subbab 3.1.2.2.1 dan 3.1.2.2.4), di `Assets/Script/Battle
 - **Tes tanpa Play mode**:
   - `test-leveling`: 36 cek.
   - `capture-leveling-ui`: render ke `Artifacts/Leveling/results.png`.
+
+## Ukuran sprite party di battle
+
+Sprite party berasal dari sheet berbeda, dengan ukuran piksel dan Pixels Per Unit berbeda:
+
+| Karakter | Sumber sprite | Penanganan |
+|---|---|---|
+| Ivo | Octopath II, 64 PPU | Acuan tinggi 1,17 m |
+| Wren | `female.png` | Idle memakai salinan 32 PPU |
+| Corin | Octopath I, 64 PPU | Spritenya hanya 33 px, jadi diperbesar |
+
+- **Corin**: `Male.prefab` diberi skala root 2,25, sehingga tingginya 1,16 m, sama dengan Ivo. Sebelumnya 0,52 m. Piksel Corin tetap lebih kasar karena sprite aslinya beresolusi rendah.
+- **Wren**: klip `battle attack` dan satu frame `battle skill` memakai potongan langsung dari `female.png` (64 PPU), jadi Wren menyusut setengah saat menyerang. Frame-frame itu sekarang diganti salinan 32 PPU di `Assets/Character/Sprite/Female/Battle/*_32ppu.asset`.
+- **Kaki menapak lantai**: `BattleSetup.GroundOnFloor` meletakkan bagian bawah sprite tepat di lantai saat spawn. Sebelumnya kaki Ivo dan Wren tenggelam 0,1–0,2 m (terpotong lantai) dan Corin melayang.
+- **Alat**:
+  - Ukur ulang: bridge `report-battle-sprites`. Mengukur tinggi piksel terlihat per prefab dan per klip, plus tinggi di layar.
+  - Perbaiki otomatis: `normalize-battle-sprites`. Memperbesar anggota party yang tingginya di bawah 85% Ivo dan menyamakan PPU frame dengan idle.
+  - Render: `capture-battle-party`, hasilnya di `Artifacts/BattleSprites`.
+- **Musuh tidak diubah.** Semua musuh 1,6–3,4 m di battle.
 
 ## Formasi musuh (battle builder)
 
@@ -316,3 +338,274 @@ encounter boleh berisi lebih dari 3 musuh.
 
 Semua encounter yang ada sudah disusun otomatis (render di `Artifacts/BattleFormation/`).
 `Enemy.prefab` dan `Keroco.prefab` lama masih melayang ~0,6 m karena sprite-nya di root.
+
+**Batas tinggi musuh** (`BattleFormationBuilder.EnemyHeightToParty` / `BossHeightToParty`, 22 Okt):
+- Musuh biasa paling tinggi 1,3x tinggi party (Ivo 1,17 m), bos (`EnemyBattle.HasPhases`) 2,1x.
+- Contoh skala: Keroco 0,40, Snowolf 0,58, Heavenwing 0,49, Dream Dragon 0,66.
+- Susun ulang semua encounter: bridge `rearrange-formations`.
+
+## Arena battle (Vault dan Forest)
+
+`Battle Arenas` di Battle.unity dibangun `BattleArenaBuilder` (bridge `setup-battle-arena`;
+render cek `capture-battle-arena` ke `Artifacts/BattleArena/`). `BattleArena` memilih arena saat
+battle dimuat dari `BattleState.returnScene`:
+
+| Asal battle | Arena | Isi |
+|---|---|---|
+| Dungeon 1.1 – 5.1 | **Vault** | Aula batu PolygonDungeon: dinding dua tingkat, pilar, gerbang besar, panji merah, anglo, lilin, obor, karpet ke gerbang, rak buku, peti, tong |
+| Forest, Village | **Forest** | Terrain lapangan (rumput, serasah, tanah), pohon Fantasy Forest mengelilingi lapangan, semak, batu, jamur, bunga, pagar, lentera; skybox Forest |
+| lainnya | Vault (cadangan) | |
+
+- **Suasana ikut area asal:** `BattleState.fieldMood` mencatat warna kabut dan ambient scene field saat battle dimulai. Warna kabut arena dan obor Vault ikut bergeser, misalnya ungu di Dungeon 5.1 dan hijau-biru di 2.1.
+- **Post-processing ringan per arena:** Volume global berisi bloom (threshold 1,05), vignette, dan sedikit kontras/saturasi.
+- **Lantai:** collider lantai berada di tinggi yang sama dengan ruangan lama, jadi titik muncul party/musuh dan kamera battle tidak berubah.
+- **Ruangan lama:** `Room 5` disimpan nonaktif sebagai cadangan.
+
+## Musuh makin kuat, muncul lagi, dan lebih banyak (mode sadis)
+
+- **Level musuh** (`EnemyScaling`, dipanggil `BattleSetup`).
+  - Statistik prefab musuh = level 1.
+  - Di battle, statistik dinaikkan ke level encounter: level saran malam itu (1, 3, 6, 8, 11, 14, 15) ditambah `levelBonus` (elite +2).
+  - Kenaikan per level: HP +8%, ATK +12%, DEF +6%. ATK sengaja naik jauh lebih cepat daripada DEF party.
+    - Contoh Shadow Warden: Lv 1 100/15/5, Lv 14 204/38/9.
+    - Contoh Snowolf Lv 14: Freezing Howl ±88 damage ke Ivo (separuh HP-nya) tanpa Defend/QTE.
+  - **Encounter dengan `recommendedLevel` terisi** (hanya Dream Dragon, Lv 15) dianggap sudah disetel untuk level itu, jadi statistiknya tidak diskalakan lagi. Yang bisa menaikkannya hanya `levelBonus`.
+  - HUD musuh menampilkan "Lv". Prefab lama bernama "Enemy" tampil sebagai Shadow Warden.
+  - Encounter cerita Elite (N3_E1, N5_K5) mendapat `levelBonus` +1.
+- **Fury**: mulai ronde 5, damage semua musuh naik 10% per ronde, maksimal x2.
+  - Ada notifikasi dan label "Fury +X%" di atas musuh.
+  - Bos berfase (Dream Dragon) tidak terkena Fury karena sudah punya Enrage/Frenzy sendiri.
+- **Simbol di field makin agresif tiap malam** (`RoamingEnemy.ApplyNightAggression`).
+  - Jarak lihat 5 m + 0,4 m per malam.
+  - Kecepatan kejar 3,4 + 0,15 per malam; Malam VI 4,15, hampir secepat MC berlari (4,5).
+  - Tidak cepat menyerah.
+  - **Elite**: +1,5 m jarak lihat dan +0,5 kecepatan, jadi lebih cepat dari MC berlari. Tebas duluan dengan R.
+  - **Tertangkap saat dikejar = Ambushed**, kecuali MC sedang menghadap simbol itu.
+- **Muncul lagi tiap pindah area** (`AreaVisit`).
+  - Simbol biasa yang kalah hilang selama kunjungan itu.
+  - Pindah scene lalu kembali memulai kunjungan baru, dan semua simbol muncul lagi.
+  - **Simbol cerita tetap hilang permanen.** Termasuk di sini simbol yang:
+    - encounter-nya menaikkan Story Stage atau memutar cutscene,
+    - bos,
+    - tidak berkeliling,
+    - punya `disableWhenCleared`.
+  - Charm Vault hanya didapat saat menang pertama kali.
+- **Zona musuh** (`EnemySpawnZone` + `FieldEncounterTable`).
+  - **Pemasangan**: bridge `setup-field-enemies` (menu Tools > Expedition > Dungeon > Pasang Zona Musuh). Satu zona per ruangan, di root `EnemyZones`.
+    - Ruang bos (U), rahasia (EX, N), ruang kecil, dan ruang penghubung antar-scene tidak diberi zona.
+  - **Aktif** mulai Malam II.
+  - **Jumlah**: 0,0075 simbol/m² di Malam II, +0,0014 per malam. Batasnya 2/3/5 menurut luas ruangan, dikurangi simbol yang sudah dipasang manual. Sisa pecahan menjadi peluang tambahan per kunjungan.
+    - Rata-rata per scene pada malam pertama area itu dikunjungi: 2.1 ±10,5, 3.1 ±11, 4.1 ±12,4, 5.1 ±11,7.
+    - Laporan dan simulasi penempatan: `report-field-enemies`.
+  - **Encounter acak**: 17 kelompok di `Assets/Battle/Encounters/Field/FieldEncounterTable.asset`, tiap baris punya rentang malam dan bobot.
+    - Malam II sudah ada 3 Shadow Warden dan Snowolf.
+    - Mulai Malam IV: Monarch.
+    - Mulai Malam V: Tyrannodrake dan Snowolf x2 + Warden.
+    - Malam VI–VII: 4 Shadow Warden, Tyrannodrake + Heavenwing, Monarch + Snowolf.
+  - **Elite** mulai Malam III (35%): merah, besar, cepat, musuhnya +2 level.
+  - Susunan acak tetap sama selama satu kunjungan.
+- **Flee** (kiri atas, hanya simbol biasa).
+  - Peluang: 45% +15% per percobaan gagal, ±5% per selisih level, +25% First Strike / -15% Ambushed di ronde 1. Batas 20–95%.
+  - Gagal = giliran karakter itu habis.
+- **Speed x1/x2** (kiri atas atau Tab), hanya selama battle. QTE tetap memakai waktu nyata.
+- **Tuning cepat**:
+  - `EnemyScaling` (per level), `BattleManager.Fury*` dan `FleeBaseChance`.
+  - Density/elite di komponen zona atau `SceneSetupDifficulty`.
+- **Tes**: `test-field` (27 cek) dan `capture-pause-menu` (`Artifacts/PauseMenu`). Render formasi: `arrange-formations` (`Artifacts/BattleFormation/Field *.png`).
+
+## Cooldown skill
+
+Diminta 21 Okt: setiap skill punya cooldown tergantung seberapa kuat skill itu. Angkanya ada di
+`SkillDatabase` (`cooldownTurns`).
+
+- **Cara kerja**: setelah dipakai, angka cooldown berkurang 1 di akhir tiap ronde
+  (`PlayerBattle.TickCooldowns`). Selama masih ada sisa, skill tidak bisa dipakai lagi, termasuk
+  di giliran yang sama meskipun Glow masih ada. Cooldown direset di awal setiap battle.
+  - 1 = sekali per ronde.
+  - 2 = lewati 1 ronde.
+  - 3 = lewati 2 ronde, dan seterusnya.
+- **Tampilan**: tombol skill menulis `CD n` selama skill istirahat. Deskripsi skill menulis
+  `(2 Glow · Cooldown 3)`, ditambah "Ready in n rounds" kalau sedang istirahat. Kartu tutorial
+  Glow juga menjelaskannya.
+- **Attack dasar** (Slash, Firebolt, Attack) tanpa cooldown. **Coreflame Resonance** tetap sekali
+  per battle dan butuh Warmth penuh.
+
+| Karakter | Skill | Glow | Cooldown |
+|---|---|---|---|
+| Ivo | Analyze | ½ | 1 |
+| Ivo | Tactical Order | 1 | 2 |
+| Ivo | Heal | 2 | 2 |
+| Ivo | Emergency Support | 2 | 2 |
+| Ivo | Guard Order | 2 | 3 |
+| Ivo | Double Wick | 2 | 3 |
+| Ivo | Rekindle | 3 | 4 |
+| Wren | Frost Lance | 1 | 2 |
+| Wren | Cinder Mark | 1 | 2 |
+| Wren | Ashen Veil | 2 | 3 |
+| Wren | Stoke the Bellows | 0 | 2 |
+| Wren | Temper | 1 | 2 |
+| Wren | Twin Bolt | 2 | 2 |
+| Wren | Quench | 3 | 3 |
+| Wren | Chain Lightning | 3 | 3 |
+| Wren | Spark Shower | 4 | 4 |
+| Wren | Meteor | 5 | 5 |
+| Corin | Heavy Strike | 1 | 1 |
+| Corin | Night Watch | 1 | 2 |
+| Corin | Watchman's Counter | 1 | 2 |
+| Corin | Double Edge | 2 | 2 |
+| Corin | Hold the Line | 2 | 3 |
+| Corin | Break Guard | 2 | 3 |
+| Corin | Sweeping Staff | 3 | 3 |
+| Corin | Last Patrol | 2 | 4 |
+| Corin | Finishing Blow | 4 | 5 |
+
+Patokannya: skill 1 Glow biasa = 1; dua serangan, buff/heal ringan = 2; serangan area, pertahanan
+party, Quench, dan Double Wick = 3; revive, kebal 1 HP, dan Spark Shower = 4; Finishing Blow dan
+Meteor = 5. Tes: `test-skills` (cek cooldown ditambahkan) dan `test-lanternworks`.
+
+## Nerf party, debuff Wren, menu di samping karakter (22 Okt)
+
+**Nerf ~20-30%** (`SkillDatabase`; tes `test-skills` ikut diperbarui)
+
+| Karakter | Skill | Dulu | Sekarang |
+|---|---|---|---|
+| Corin | Heavy Strike | 2,2× | 1,8× |
+| Corin | Double Edge | 2 × 2,4× | 2 × 1,7× |
+| Corin | Break Guard | 2,0×, DEF -40% 3 ronde | 1,6×, DEF -25% 2 ronde |
+| Corin | Sweeping Staff | 3,75× semua | 2,6× semua |
+| Corin | Finishing Blow | 8,8× (17,6× eksekusi) | 6,0× (12,0×) |
+| Corin | Hold the Line | -30% | -20% |
+| Corin | Watchman's Counter | 1,5× | 1,2× |
+| Wren | Twin Bolt | 2 × 2,4× | 2 × 1,7× |
+| Wren | Temper | +60% | +40% |
+| Wren | Quench | 1,5× | 1,3× |
+| Wren | Chain Lightning | 3,75× | 2,6× |
+| Wren | Spark Shower | 3 × 3,0× | 3 × 2,0× |
+| Wren | Meteor | 6,25× (10,4×) | 4,5× (7,5×) |
+| Ivo | Heal | 35% HP terendah | 28%, pilih sekutu |
+| Ivo | Tactical Order | ATK +50% | +30% |
+| Ivo | Guard Order | -25% | -18% |
+| Ivo | Emergency Support | 15% | 12% |
+| Ivo | Coreflame Resonance | 4,0× | 3,2× |
+
+**Debuff Wren** (efek baru `DebuffAtk`: `EnemyBattle.CurrentAtk`, tidak saling menimpa seperti debuff DEF)
+- **Frost Lance:** 1,6×, ATK musuh -20% selama 2 ronde (cooldown 2).
+- **Cinder Mark** (Lv 3): 1,0×, DEF musuh -20% selama 2 ronde.
+- **Ashen Veil** (Lv 12): ATK semua musuh -15% selama 2 ronde, tanpa damage.
+
+**Menu perintah ala Octopath** (`BattleUIController.FollowActor`)
+- Panel Attack/Skill/Defend, daftar skill, dan panel Brighten/Install muncul di kanan barisan party, sejajar karakter yang giliran.
+  - Panel dijaga di bawah urutan giliran dan di atas kartu HP.
+- Kamera mendekat ke karakter itu (`commandFocus` 0,62, `commandZoom` 0,64, yaw -7°). Saat memilih sasaran, kamera mundur.
+- Meter Glow tetap di kanan-bawah.
+
+**Memilih sasaran langsung di arena**
+- Klik sprite musuh, atau sekutu untuk Heal, Tactical Order, dan Rekindle. Klik pada nama di HUD tetap bisa.
+- ←/→ (A/D) untuk ganti sasaran, Enter untuk memilih, klik kanan atau Backspace untuk kembali. Esc tetap membuka Pause.
+
+**Tinggi musuh** (`BattleFormation.Ground`, dipanggil saat spawn dan di render cek)
+- Musuh darat: titik terbawah sprite tepat di lantai.
+- Musuh terbang melayang: Heavenwing 1,25 m, Forest Moth 1,3 m, Cateracta 0,9 m, Dream Dragon 0,8 m.
+
+**QTE bertahan** (`DefensiveQteUI`): keycap besar berisi huruf W/A/S/D dengan panah kecil.
+- Tombol sekarang berdenyut emas, yang sudah benar hijau, yang gagal merah.
+- QTE panah di minigame dan ikon prompt juga diberi lencana huruf tombol.
+
+## Petunjuk tombol, charm latihan, QTE di tengah (23 Okt)
+
+**Gelembung petunjuk** (`BattleCoach`, dibuat oleh `BattleUIController` setelah tombol skill siap)
+- Saat memilih perintah, gelembung dengan panah muncul di kanan tombol yang belum pernah ditekan, dan tombolnya berdenyut pelan. Urutannya: Attack, Install, Brighten, Skill, End Turn.
+- Tombol yang tidak aktif atau tersembunyi dilewati.
+- Tersimpan per New Game di PlayerPrefs `BattleCoach_<Generation>_<id>`. Gelembung tidak tampil selama halaman Guide terbuka.
+
+**Charm latihan** (`Lanternworks.StarterCharms`): Lunchbox Charm, Festival Flag, Oil Flask.
+- Masuk tas hanya saat tas masih kosong, supaya pemain baru bisa mencoba Install lalu Brighten.
+- Tidak masuk koleksi. Begitu charm pertama didapat, tas memakai charm pilihan pemain.
+
+**QTE bertahan:** bar timing sekarang berada di tengah panel (lebar 560).
+
+**Bahasa:** seluruh teks UI battle dan field memakai bahasa Inggris. Dialog cerita juga bahasa Inggris.
+
+
+## Peran party: Wren penyerang, Corin penjaga (31 Okt, playtest)
+
+**Masalah:** Corin memberi damage paling besar, padahal ia penjaga. Skill serangannya setara Wren (Double Edge 2 × 1,7× sama persis dengan Twin Bolt), ATK-nya sama dengan Ivo, dan sejak 30 Okt ia bergerak paling awal. Sementara itu, satu pukulan musuh Lv 1 hanya ±7% HP, jadi peran penjaga tidak terasa perlu.
+
+| Bagian | Dulu | Sekarang |
+|---|---|---|
+| Corin HP/ATK/DEF Lv 1 (+pertumbuhan s.d. Lv 20) | 120/20/12 (+144/+18/+18) | 130/16/14 (+160/+14/+20) |
+| Wren ATK Lv 1 (+pertumbuhan) | 22 (+27) | 24 (+30) |
+| Corin Heavy Strike | 1,8× | 1,3× |
+| Corin Double Edge | 2 × 1,7× | 2 × 1,1× |
+| Corin Break Guard | 1,6× | 1,2× (DEF -25% tetap) |
+| Corin Sweeping Staff | 2,6× semua | 1,6× semua |
+| Corin Finishing Blow | 6,0× (12,0×) | 4,0× (8,0×) |
+| Corin Night Watch | −20% damage | −30% damage |
+| Wren Frost Lance | 1,6× | 1,8× |
+| Wren Twin Bolt | 2 × 1,7× | 2 × 2,0× |
+| Ivo Analyze | hanya info (HP, DEF, 2 intent) | + **titik lemah**: musuh menerima damage +30% selama 2 ronde |
+| Serangan musuh | ATK × pengali − DEF | ATK × pengali × **1,5** − DEF (`EnemyBattle.DamageScale`) |
+
+- Pada Lv 10, skill 2-hit Wren memberi ±152 damage mentah, sedangkan Corin ±51.
+- Tes: `test-skills` (titik lemah Analyze, peran Wren/Corin, pengali musuh, Night Watch −30%), `test-leveling` (stat baru).
+- **Proposal:** Tabel 3.4, 3.5, 3.9, dan 3.10 masih memakai angka lama.
+- Tes bridge (`test-*`) kini mematikan cheat One Hit sementara. Cheat itu tersimpan di PlayerPrefs editor setelah dipakai di menu Select Day, dan membuat tes damage gagal.
+
+## Penjelasan Glow dan Lanternworks, popup tidak bertumpuk (31 Okt)
+
+- **Battle Guide** (`BattleTutorial`):
+  - Halaman Glow ditulis ulang (id `glow2`, jadi muncul lagi untuk pemain lama). Isinya: +2 Glow tiap ronde (+1 saat Ivo tumbang), sisa terbawa sampai batas meter (6 di awal), Afterglow maks. 2 ke battle berikutnya, daftar harga (Attack/Defend ½, Brighten 1, Install ½ to 2, skill 1 to 5), dan End Turn untuk menyimpan Glow.
+  - Lanternworks dipecah menjadi:
+    - **Install** dan **Brighten**: muncul di giliran pertama Ivo.
+    - **Spark, Flame, Blaze** dan **Charm Powers** (Kindle/Pulse/Echo/Steady/Vigil): muncul begitu lentera pertama kali punya token.
+  - `ShowFrom(id)` membuka panduan di halaman tertentu.
+- **Meter Glow:**
+  - Baris baru "Next round: +2 Glow (Blaze +½, Ivo down)" (`BattleLantern.NextRoundIncomeHalves`).
+  - Token ditulis sebagai urutan "Spark > Flame > Blaze".
+  - Kotak "?" di samping judul GLOW membuka panduan Glow. Kotak ini sengaja bukan Button, karena `MedievalUITheme.Apply` mengganti sprite Button dengan bingkai berukir.
+- **Papan lentera:** legenda di bawah: kotak pucat = Spark, kotak oranye = Flame, BLAZE = 3 Flame (+½ Glow tiap ronde), nama emas = Pulse (menyala saat Brighten).
+- **Popup** (`BattlePopup`):
+  - Dulu label di titik yang sama tampil bersamaan, misalnya "Installed ..." dengan efek Kindle charm itu, atau rangkaian slot Brighten.
+  - Sekarang popup baru di karakter yang sama naik satu baris (0,42 m) dan muncul 0,22 detik setelah yang sebelumnya.
+  - Label teks tampil 1,6 detik (angka tetap 0,95 detik).
+- **Pratinjau:** `capture-battle-ui` kini juga merender `guide_install`, `guide_brighten`, `guide_tokens`, `guide_powers`.
+- **Tes:** `test-lanternworks` menambah 2 cek baris "Next round".
+
+## Token dan pip Glow berbentuk api (1 Nov)
+
+- **Sprite:** `Assets/UI/WhiteNights/Source~/make_tokens.py` membuat `wn_token_*` dari ikon Wenrexa di E:\WHITE.
+  - Spark = kepala api Torch (krem pucat), Flame = Fire 2 (oranye), Blaze = Fire 1 (merah besar).
+  - Glow = nyala lilin emas (Drop Water, lubangnya diisi).
+  - Slot kosong memakai `wn_token_flame_empty` dan pip Glow kosong `wn_token_glow_empty` (siluet redup).
+- **Tema:** `build-ui-theme` mendaftarkan kunci `token_spark`, `token_flame`, `token_blaze`, `token_glow`, `token_flame_empty`, dan `token_glow_empty`.
+- **Papan lentera** (`LanternBoardUI`):
+  - Kotak token diganti api 21 px, dan Blaze memakai ikon api besar di samping tulisan BLAZE.
+  - Api terisi dari kiri: Flame dulu (menuju Blaze), lalu Spark, sisanya api kosong. Dulu slot 1 khusus Spark, jadi Flame tampak mulai dari tengah.
+  - Api yang menyala bergoyang pelan (`Flicker`, pivot di dasar).
+  - Legenda ikut memakai ikon api.
+- **Meter Glow:** pip kotak diganti nyala lilin.
+  - ½ Glow = nyala terisi separuh dari bawah (fill vertikal).
+  - Nyala yang terisi ikut bergoyang.
+  - Bila tema belum punya sprite api, kedua tampilan kembali ke kotak lama.
+- **Guide:** halaman "Spark, Flame, Blaze" memakai ikon api, dan teksnya menyebut "flame" alih-alih "square".
+- **Pratinjau:** `capture-lanternworks-ui` membuat satu charm Base menjadi Blaze supaya ketiga bentuk token terlihat.
+
+## Select Day dan VFX serangan field (1 Nov)
+
+- **Cahaya Litany hari 1 tertinggal:** Select Day hari 2 ke atas membuat LootGlow minigame Litany (`ChantTyping_Scene1_OneLevel`) di alun-alun tetap bersinar, karena minigame itu belum ditandai selesai.
+  - `DayJump.StoryFlags` kini menandai `CompletedMinigame_` untuk Litany (hari 1), Odell Safe (3), Bram Drums (4), dan Tobin Door (5).
+- **VFX tebasan kosong di field:** dulu titiknya dari pusat sprite + 0,35 sampai 0,6 m, jadi efeknya setinggi kepala atau mencuat di atas kepala.
+  - `FieldStrike.SwingPoint(bounds, facing, reach, camera)` kini menaruhnya di setengah tinggi sprite MC.
+  - Saat menyamping, efek berjarak 0,85 × Reach di sisi MC. Saat maju atau ke kamera, efek hanya 0,3 m ke depan (Placement menggeser 0,4 m ke kamera), jadi tergambar di depan badan.
+  - Pratinjau: bridge `capture-field-strike` (`FieldStrikePreview`) merender `Artifacts/FieldStrike/strike_*.png` untuk empat arah hadap.
+- **Potret battle dicerminkan:** potret di kartu HP dan chip giliran (party dan musuh) kini menghadap kanan, ke arah nama.
+  - `BattleUIController.Portrait` memakai pivot tengah dan `localScale.x = -1`, jadi posisinya tetap sama.
+- **VFX tebasan field diatur di Inspector:** pilih aset `Assets/Resources/FieldAttack_MC`, bagian "VFX Tebasan".
+  - `Custom Hit Vfx`: kosong = efek hit Attack dari BattleVfxLibrary; bila diisi, prefab di sini yang dipakai.
+  - `Vfx Scale`, `Vfx Height`, `Vfx Side Distance`, `Vfx Forward Distance`, `Vfx Screen Offset` (X kanan, Y atas, Z ke kamera).
+  - `Vfx On Miss` dan `Vfx On Enemy` mengatur kapan efek muncul.
+  - Perubahan berlaku langsung saat Play. Komponen `FieldStrike` juga menampilkan aset ini di field `Attack Set`.
+- **Jangkauan serangan field 2 m ke segala arah** (`FieldAttackSet.hitRange`, header "Jangkauan Serangan").
+  - Simbol terdekat dalam jarak itu kena dari arah mana pun, dan yang di depan didahulukan.
+  - Dulu ke depan sampai 2,8 m (bidikan otomatis) tetapi ke samping/belakang hanya 1,4 m.
+  - Field `reach`, `radius`, `aimRange`, `aimAngle`, `closeRange` di `FieldStrike` dihapus.

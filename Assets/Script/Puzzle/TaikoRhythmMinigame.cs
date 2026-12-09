@@ -56,7 +56,7 @@ public class TaikoRhythmMinigame :
 
     [SerializeField]
     private string minigameDisplayName =
-        "Echoes of the Tavern";
+        "Festival Drums";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -83,7 +83,7 @@ public class TaikoRhythmMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Irama tavern berhasil dimainkan sampai selesai.";
+        "You played the tavern rhythm to the end.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -199,7 +199,7 @@ public class TaikoRhythmMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Mainkan drum tavern";
+        "[F] Play the tavern drum";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -263,6 +263,7 @@ public class TaikoRhythmMinigame :
     private bool previousCursorVisible;
 
     public bool IsSongRunning => isSongRunning;
+    public bool IsPlaying => isPlaying;
 
     public float CurrentSongTime
     {
@@ -432,7 +433,7 @@ public class TaikoRhythmMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -442,7 +443,7 @@ public class TaikoRhythmMinigame :
             if (!HasRequiredRhythmReferences())
             {
                 ShowNotification(
-                    "Audio atau UI rhythm game belum dihubungkan lengkap."
+                    "Rhythm game audio or UI is not fully connected."
                 );
                 return;
             }
@@ -454,7 +455,7 @@ public class TaikoRhythmMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
 
             return;
@@ -504,12 +505,12 @@ public class TaikoRhythmMinigame :
     {
         if (completed)
         {
-            return "Minigame rhythm ini sudah selesai.";
+            return "This rhythm minigame is already complete.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk memainkan rhythm game.";
+            return "Press F to play the rhythm game.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -523,13 +524,13 @@ public class TaikoRhythmMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName}, lalu tekan Use " +
-                "untuk memainkan rhythm game.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                "to play the rhythm game.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -539,41 +540,41 @@ public class TaikoRhythmMinigame :
     {
         if (completed)
         {
-            resultMessage = "Minigame rhythm ini sudah selesai.";
+            resultMessage = "This rhythm minigame is already complete.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (!HasRequiredRhythmReferences())
         {
             resultMessage =
-                "Audio atau UI rhythm game belum dihubungkan lengkap.";
+                "Rhythm game audio or UI is not fully connected.";
 
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai rhythm game ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this rhythm game.";
 
             return false;
         }
@@ -582,7 +583,7 @@ public class TaikoRhythmMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -594,7 +595,7 @@ public class TaikoRhythmMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
 
             return false;
         }
@@ -608,7 +609,7 @@ public class TaikoRhythmMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
 
             return false;
         }
@@ -635,8 +636,8 @@ public class TaikoRhythmMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Rhythm game segera dimulai.";
+            $"Used {requiredStartItem.itemName}. " +
+            "The rhythm game is starting.";
 
         return true;
     }
@@ -717,8 +718,8 @@ public class TaikoRhythmMinigame :
             if (!passed)
             {
                 SetFeedback(
-                    $"AKURASI {Accuracy:0.0}% — MINIMAL " +
-                    $"{minimumAccuracy:0}%\nLAGU DIULANG",
+                    $"ACCURACY {Accuracy:0.0}%, MINIMUM " +
+                    $"{minimumAccuracy:0}%\nSONG RESTARTS",
                     new Color(1f, 0.35f, 0.35f)
                 );
 
@@ -754,7 +755,7 @@ public class TaikoRhythmMinigame :
 
         if (countdownText != null)
         {
-            countdownText.text = "MULAI!";
+            countdownText.text = "START!";
         }
 
         yield return new WaitForSecondsRealtime(0.45f);
@@ -774,7 +775,7 @@ public class TaikoRhythmMinigame :
         earnedAccuracyPoints = 0;
 
         SetFeedback(
-            "F/J = DON (Merah)    D/K = KA (Biru)",
+            "F/J = DON (Red)    D/K = KA (Blue)",
             Color.white
         );
 
@@ -906,7 +907,7 @@ public class TaikoRhythmMinigame :
             combo = 0;
 
             SetFeedback(
-                "TERLALU CEPAT / TIDAK ADA NOTE",
+                "TOO EARLY / NO NOTE",
                 new Color(1f, 0.65f, 0.25f)
             );
 
@@ -917,7 +918,7 @@ public class TaikoRhythmMinigame :
 
         if (targetNote.NoteType != inputType)
         {
-            RegisterMiss(targetNote, "SALAH WARNA");
+            RegisterMiss(targetNote, "WRONG COLOR");
             return;
         }
 
@@ -947,7 +948,7 @@ public class TaikoRhythmMinigame :
         }
         else
         {
-            RegisterMiss(targetNote, "TERLAMBAT");
+            RegisterMiss(targetNote, "LATE");
         }
     }
 
@@ -1079,7 +1080,7 @@ public class TaikoRhythmMinigame :
 
         if (accuracyText != null)
         {
-            accuracyText.text = $"AKURASI  {Accuracy:0.0}%";
+            accuracyText.text = $"ACCURACY  {Accuracy:0.0}%";
         }
 
         float currentTime =
@@ -1148,13 +1149,13 @@ public class TaikoRhythmMinigame :
         ApplyCompletionState();
 
         string resultMessage =
-            $"{minigameDisplayName} selesai dengan " +
-            $"akurasi {Accuracy:0.0}% dan max combo {maxCombo}.";
+            $"{minigameDisplayName} complete with " +
+            $"{Accuracy:0.0}% accuracy and a max combo of {maxCombo}.";
 
         if (rewardGranted)
         {
             resultMessage +=
-                $" Mendapatkan {rewardItem.itemName} " +
+                $" Got {rewardItem.itemName} " +
                 $"x{rewardAmount}.";
         }
 

@@ -71,7 +71,7 @@ public class HiddenClueReveal : MonoBehaviour
     [TextArea(2, 3)]
     [SerializeField]
     private string firstRevealMessage =
-        "Sebuah simbol tersembunyi muncul di bawah cahaya.";
+        "A hidden symbol appears under the light.";
 
     private bool playerInRange;
     private bool hasBeenRevealed;

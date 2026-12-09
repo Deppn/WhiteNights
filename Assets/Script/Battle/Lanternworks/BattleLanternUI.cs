@@ -8,7 +8,8 @@ using UnityEngine.UI;
 // Semuanya dibuat saat runtime dengan menyalin gaya tombol/panel buatan
 // Tools > Battle > Buat Battle Canvas, jadi scene Battle tidak perlu dibangun
 // ulang:
-//   - Glow Meter di atas panel perintah (pip Glow, Warmth, isi frame)
+//   - Glow Meter di atas panel perintah (pip Glow berbentuk nyala, Warmth, Glow ronde berikutnya,
+//     isi frame, urutan token Spark > Flame > Blaze, tombol "?" ke panduan Glow)
 //   - tombol Brighten, Install (khusus Ivo), dan End Turn di panel perintah
 //   - panel Lanternworks (salinan panel skill) untuk memilih frame/charm
 [DisallowMultipleComponent]
@@ -26,6 +27,8 @@ public sealed class BattleLanternUI : MonoBehaviour
     private readonly List<Image> pipFills = new List<Image>();
     private readonly List<GameObject> pips = new List<GameObject>();
     private TMP_Text glowText;
+    private bool flamePips;
+    private TMP_Text incomeText;
     private TMP_Text frameText;
     private TMP_Text tokenText;
     private LanternBoardUI board;
@@ -40,6 +43,11 @@ public sealed class BattleLanternUI : MonoBehaviour
     private Button lanternBackButton;
     private readonly List<BattleUIController.SkillButtonSlot> lanternSlots = new List<BattleUIController.SkillButtonSlot>();
     private PanelKind openPanel = PanelKind.None;
+
+    // Halaman panel Brighten/Install (satchel bisa berisi 3 charm town + charm Vault).
+    private int lanternPage;
+    private Button lanternPrev;
+    private Button lanternNext;
 
     private static readonly Color PipOn = new Color(1f, 0.82f, 0.4f, 1f);
     private static readonly Color PipOff = new Color(0.16f, 0.15f, 0.2f, 0.95f);
@@ -64,7 +72,8 @@ public sealed class BattleLanternUI : MonoBehaviour
 
         if (glowMeter != null)
         {
-            board = gameObject.AddComponent<LanternBoardUI>();
+            board = GetComponent<LanternBoardUI>();
+            if (board == null) board = gameObject.AddComponent<LanternBoardUI>();
             board.Init(glowMeter.parent, glowText != null ? glowText.font : null);
         }
 
@@ -90,6 +99,12 @@ public sealed class BattleLanternUI : MonoBehaviour
         if (brightenButton != null) brightenButton.onClick.AddListener(() => OpenLanternPanel(PanelKind.Brighten));
         if (installButton != null) installButton.onClick.AddListener(() => OpenLanternPanel(PanelKind.Install));
         if (endTurnButton != null) endTurnButton.onClick.AddListener(OnEndTurnClicked);
+
+        // Speed x1/x2 dan Flee di kiri atas layar.
+        if (GetComponent<BattleQuickBar>() == null)
+        {
+            gameObject.AddComponent<BattleQuickBar>().Init(template);
+        }
     }
 
     private static Button CloneButton(Button template, string name, string label, string iconKey, Button iconSource)
@@ -191,6 +206,46 @@ public sealed class BattleLanternUI : MonoBehaviour
                 lanternBackButton.onClick.AddListener(CloseLanternPanel);
             }
         }
+
+        lanternPrev = PageButton("SkillPrevButton", new Vector2(0f, 1f), new Vector2(16f, -10f), -1);
+        lanternNext = PageButton("SkillNextButton", new Vector2(1f, 1f), new Vector2(-16f, -10f), 1);
+    }
+
+    // Tombol halaman: pakai salinan dari panel skill bila ikut tersalin, atau buat dari tombol Back.
+    private Button PageButton(string name, Vector2 corner, Vector2 offset, int step)
+    {
+        Transform existing = lanternPanel.transform.Find(name);
+        GameObject copy = existing != null ? existing.gameObject
+            : lanternBackButton != null ? Instantiate(lanternBackButton.gameObject, lanternPanel.transform) : null;
+        if (copy == null) return null;
+        copy.name = name;
+
+        if (existing == null)
+        {
+            TMP_Text label = copy.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = string.Empty;
+            if (copy.transform.Find("Icon") is RectTransform icon)
+            {
+                icon.anchorMin = icon.anchorMax = icon.pivot = new Vector2(0.5f, 0.5f);
+                icon.anchoredPosition = Vector2.zero;
+                icon.localScale = new Vector3(step < 0 ? 1f : -1f, 1f, 1f);
+            }
+
+            var rect = (RectTransform)copy.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = corner;
+            rect.anchoredPosition = offset;
+            rect.sizeDelta = new Vector2(52f, 34f);
+        }
+
+        Button button = copy.GetComponent<Button>();
+        button.onClick = new Button.ButtonClickedEvent();
+        button.onClick.AddListener(() =>
+        {
+            lanternPage += step;
+            BattleManager manager = BattleManager.instance;
+            if (manager != null) FillLanternSlots(manager.Lantern);
+        });
+        return button;
     }
 
     private void BuildGlowMeter()
@@ -207,7 +262,8 @@ public sealed class BattleLanternUI : MonoBehaviour
         glowMeter.SetParent(command.parent, false);
         glowMeter.anchorMin = glowMeter.anchorMax = new Vector2(1f, 0f);
         glowMeter.pivot = new Vector2(1f, 0f);
-        glowMeter.sizeDelta = new Vector2(Mathf.Max(300f, command.rect.width), 128f);
+        // Lebar cukup untuk kapasitas maksimum (Lv 20 + Oil Flask + Blaze) dan teks Glow + Warmth.
+        glowMeter.sizeDelta = new Vector2(Mathf.Max(MeterWidth, command.rect.width), 158f);
 
         Image background = root.GetComponent<Image>();
         if (panelImage != null)
@@ -227,53 +283,137 @@ public sealed class BattleLanternUI : MonoBehaviour
 
         TMP_Text title = MakeText("GlowTitle", glowMeter, font, "GLOW", 18, FontStyles.Bold, PipOn);
         Place(title.rectTransform, 18f, -12f, 70f, 26f);
+        BuildHelpButton(font);
 
         glowText = MakeText("GlowValue", glowMeter, font, string.Empty, 18, FontStyles.Normal, new Color(0.96f, 0.93f, 0.84f));
         glowText.alignment = TextAlignmentOptions.Right;
         Place(glowText.rectTransform, 96f, -12f, glowMeter.sizeDelta.x - 114f, 26f);
 
-        Sprite pipSprite = FindSprite("ui_chip_fill", "ui_slot", "ui_bar_fill");
-        for (int i = 0; i < 8; i++)
+        // Pip Glow = nyala lilin emas (token_glow); ½ Glow mengisi separuh nyala dari bawah.
+        // Bila tema belum punya sprite api, kembali ke chip persegi yang diisi menyamping.
+        pipFlame = FindSprite("token_glow");
+        Sprite flameEmpty = FindSprite("token_glow_empty");
+        pipBackSprite = pipFlame != null ? flameEmpty : FindSprite("ui_chip_fill", "ui_slot", "ui_bar_fill");
+        flamePips = pipFlame != null;
+        EnsurePips(8);
+
+        // Glow yang masuk di awal ronde berikutnya: dasar pemasukan + Blaze.
+        incomeText = MakeText("NextRound", glowMeter, font, string.Empty, 15, FontStyles.Normal, new Color(0.96f, 0.88f, 0.62f));
+        Place(incomeText.rectTransform, 18f, -76f, glowMeter.sizeDelta.x - 36f, 24f);
+        incomeText.textWrappingMode = TextWrappingModes.NoWrap;
+        incomeText.overflowMode = TextOverflowModes.Ellipsis;
+
+        frameText = MakeText("Frames", glowMeter, font, string.Empty, 15, FontStyles.Normal, new Color(0.71f, 0.67f, 0.6f));
+        Place(frameText.rectTransform, 18f, -100f, glowMeter.sizeDelta.x - 36f, 24f);
+        frameText.textWrappingMode = TextWrappingModes.NoWrap;
+        frameText.overflowMode = TextOverflowModes.Ellipsis;
+
+        tokenText = MakeText("Tokens", glowMeter, font, string.Empty, 15, FontStyles.Normal, new Color(0.71f, 0.67f, 0.6f));
+        Place(tokenText.rectTransform, 18f, -124f, glowMeter.sizeDelta.x - 36f, 24f);
+        tokenText.textWrappingMode = TextWrappingModes.NoWrap;
+        tokenText.overflowMode = TextOverflowModes.Ellipsis;
+    }
+
+    private const float MeterWidth = 440f;
+    private Sprite pipFlame;
+    private Sprite pipBackSprite;
+    private int pipLayoutCount = -1;
+
+    // Satu nyala = 2 Glow. Nyala dibuat sesuai kapasitas, jadi kapasitas berapa pun tetap tampil.
+    private void EnsurePips(int count)
+    {
+        Sprite flame = pipFlame;
+        Sprite pipSprite = pipBackSprite;
+        for (int i = pips.Count; i < count; i++)
         {
             GameObject pip = new GameObject("Pip" + i, typeof(RectTransform), typeof(Image));
             RectTransform rect = pip.GetComponent<RectTransform>();
             rect.SetParent(glowMeter, false);
-            Place(rect, 18f + i * 33f, -42f, 28f, 22f);
+            Place(rect, 0f, 0f, 30f, 30f);
+            // Pivot di dasar supaya goyangan nyala memanjang ke atas.
+            if (flame != null) rect.pivot = new Vector2(0.5f, 0f);
 
             Image back = pip.GetComponent<Image>();
             back.sprite = pipSprite;
-            back.type = pipSprite != null ? Image.Type.Sliced : Image.Type.Simple;
-            back.color = PipOff;
+            back.type = pipSprite != null && pipSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            back.color = flame != null ? Color.white : PipOff;
 
             GameObject fillObject = new GameObject("Fill", typeof(RectTransform), typeof(Image));
             RectTransform fillRect = fillObject.GetComponent<RectTransform>();
             fillRect.SetParent(rect, false);
             fillRect.anchorMin = Vector2.zero;
             fillRect.anchorMax = Vector2.one;
-            fillRect.offsetMin = new Vector2(2f, 2f);
-            fillRect.offsetMax = new Vector2(-2f, -2f);
+            fillRect.offsetMin = flame != null ? Vector2.zero : new Vector2(2f, 2f);
+            fillRect.offsetMax = flame != null ? Vector2.zero : new Vector2(-2f, -2f);
 
             Image fill = fillObject.GetComponent<Image>();
-            fill.sprite = pipSprite != null ? pipSprite : WhiteSprite();
-            fill.color = PipOn;
+            fill.sprite = flame != null ? flame : pipSprite != null ? pipSprite : WhiteSprite();
+            fill.color = flame != null ? Color.white : PipOn;
             fill.type = Image.Type.Filled;
-            fill.fillMethod = Image.FillMethod.Horizontal;
+            fill.fillMethod = flame != null ? Image.FillMethod.Vertical : Image.FillMethod.Horizontal;
             fill.fillOrigin = 0;
             fill.fillAmount = 0f;
 
             pips.Add(pip);
             pipFills.Add(fill);
         }
+    }
 
-        frameText = MakeText("Frames", glowMeter, font, string.Empty, 15, FontStyles.Normal, new Color(0.71f, 0.67f, 0.6f));
-        Place(frameText.rectTransform, 18f, -72f, glowMeter.sizeDelta.x - 36f, 24f);
-        frameText.textWrappingMode = TextWrappingModes.NoWrap;
-        frameText.overflowMode = TextOverflowModes.Ellipsis;
+    // Nyala dibagi rata sepanjang lebar panel; makin banyak nyala, makin rapat dan sedikit mengecil.
+    private void LayoutPips(int count)
+    {
+        if (count == pipLayoutCount) return;
+        pipLayoutCount = count;
 
-        tokenText = MakeText("Tokens", glowMeter, font, string.Empty, 15, FontStyles.Normal, new Color(0.71f, 0.67f, 0.6f));
-        Place(tokenText.rectTransform, 18f, -96f, glowMeter.sizeDelta.x - 36f, 24f);
-        tokenText.textWrappingMode = TextWrappingModes.NoWrap;
-        tokenText.overflowMode = TextOverflowModes.Ellipsis;
+        float usable = glowMeter.sizeDelta.x - 32f;
+        float step = count > 0 ? Mathf.Min(33f, usable / count) : 33f;
+        float size = Mathf.Clamp(step - 3f, 18f, 30f);
+        for (int i = 0; i < pips.Count; i++)
+        {
+            RectTransform rect = (RectTransform)pips[i].transform;
+            if (flamePips)
+            {
+                rect.sizeDelta = new Vector2(size, size);
+                rect.anchoredPosition = new Vector2(16f + i * step + step / 2f, -70f);
+            }
+            else
+            {
+                rect.sizeDelta = new Vector2(size - 2f, 22f);
+                rect.pivot = new Vector2(0f, 1f);
+                rect.anchoredPosition = new Vector2(16f + i * step, -42f);
+            }
+        }
+    }
+
+    // Kotak "?" kecil di samping judul GLOW: panduan dibuka di halaman Glow.
+    // Sengaja bukan Button: MedievalUITheme.Apply mengganti sprite semua Button
+    // dengan bingkai tombol berukir, yang menutupi tanda tanya sekecil ini.
+    private void BuildHelpButton(TMP_FontAsset font)
+    {
+        GameObject help = new GameObject("GlowHelp", typeof(RectTransform), typeof(Image), typeof(EventTrigger));
+        RectTransform rect = help.GetComponent<RectTransform>();
+        rect.SetParent(glowMeter, false);
+        Place(rect, 82f, -11f, 26f, 26f);
+
+        Image image = help.GetComponent<Image>();
+        Sprite sprite = FindSprite("ui_slot");
+        image.sprite = sprite;
+        image.type = sprite != null && sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+        image.color = sprite != null ? Color.white : new Color(0.12f, 0.1f, 0.08f, 0.95f);
+
+        TMP_Text mark = MakeText("Mark", rect, font, "?", 17, FontStyles.Bold, PipOn);
+        mark.alignment = TextAlignmentOptions.Center;
+        mark.rectTransform.anchorMin = Vector2.zero;
+        mark.rectTransform.anchorMax = Vector2.one;
+        mark.rectTransform.offsetMin = mark.rectTransform.offsetMax = Vector2.zero;
+
+        var click = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
+        click.callback.AddListener(_ =>
+        {
+            BattleTutorial tutorial = FindAnyObjectByType<BattleTutorial>();
+            if (tutorial != null) tutorial.ShowFrom("glow2");
+        });
+        help.GetComponent<EventTrigger>().triggers.Add(click);
     }
 
     // -------------------
@@ -292,42 +432,13 @@ public sealed class BattleLanternUI : MonoBehaviour
             return;
         }
 
-        RectTransform anchor = null;
-        foreach (GameObject panel in new[] { lanternPanel, controller.skillPanel, controller.commandPanel })
-        {
-            if (panel != null && panel.activeInHierarchy)
-            {
-                anchor = panel.transform as RectTransform;
-                break;
-            }
-        }
-
         BattleManager manager = BattleManager.instance;
         bool show = previewActor != null || (manager != null && !manager.IsBattleEnded);
         glowMeter.gameObject.SetActive(show);
 
-        if (anchor == null)
-        {
-            RectTransform command = controller.commandPanel.transform as RectTransform;
-            glowMeter.anchoredPosition = new Vector2(command.anchoredPosition.x, command.anchoredPosition.y);
-            return;
-        }
-
-        float bottom = anchor.anchoredPosition.y - anchor.rect.height * anchor.pivot.y;
-
-        // Di atas panel perintah; di samping kiri panel yang tinggi (skill,
-        // Brighten/Install) supaya tidak menimpa HUD musuh di kanan-atas.
-        if (anchor.gameObject == controller.commandPanel)
-        {
-            glowMeter.anchoredPosition = new Vector2(anchor.anchoredPosition.x, bottom + anchor.rect.height + 10f);
-        }
-        else
-        {
-            glowMeter.anchoredPosition = new Vector2(
-                anchor.anchoredPosition.x - anchor.rect.width - 12f,
-                bottom + anchor.rect.height - glowMeter.rect.height
-            );
-        }
+        // Panel perintah/skill kini muncul di samping karakter, jadi meter Glow
+        // tetap di kanan-bawah (tempat asal panel perintah).
+        glowMeter.anchoredPosition = controller.CommandHome;
 
         if (board != null)
         {
@@ -346,17 +457,25 @@ public sealed class BattleLanternUI : MonoBehaviour
         }
 
         int capacityWhole = Mathf.CeilToInt(lantern.CapacityHalves / 2f);
+        if (capacityWhole > pips.Count)
+        {
+            EnsurePips(capacityWhole);
+            pipLayoutCount = -1;
+        }
+        LayoutPips(capacityWhole);
         for (int i = 0; i < pips.Count; i++)
         {
             pips[i].SetActive(i < capacityWhole);
             int halves = Mathf.Clamp(lantern.GlowHalves - i * 2, 0, 2);
             pipFills[i].fillAmount = halves / 2f;
+            if (flamePips) pips[i].transform.localScale = halves > 0 ? LanternBoardUI.Flicker(i * 1.7f) : Vector3.one;
         }
 
         string warmth = HasWarmthSkill(manager)
             ? $"   <color=#E39A5B>Warmth {lantern.Warmth}/{BattleLantern.WarmthFull}</color>"
             : string.Empty;
         glowText.text = $"{Lanternworks.FormatGlow(lantern.GlowHalves)} / {Lanternworks.FormatGlow(lantern.CapacityHalves)}{warmth}";
+        if (incomeText != null) incomeText.text = IncomeSummary(lantern);
         frameText.text = FrameSummary(lantern);
         if (tokenText != null) tokenText.text = TokenSummary(lantern);
 
@@ -370,16 +489,23 @@ public sealed class BattleLanternUI : MonoBehaviour
         RefreshCommandButtons(manager, lantern);
     }
 
+    // Urutan token: Spark dinyalakan (Ignite) jadi Flame, 3 Flame satu charm jadi Blaze.
     private static string TokenSummary(BattleLantern lantern)
     {
-        int blazes = lantern.BlazeCount;
-        string income = blazes > 0
-            ? $"  <color=#F2A65A>(+{Lanternworks.FormatGlow(blazes * BattleLantern.BlazeIncomeHalves)}/round)</color>"
-            : string.Empty;
+        return $"<color=#F6E7A8>Spark {lantern.SparkCount}</color>  >  " +
+               $"<color=#F2A65A>Flame {lantern.FlameCount}</color>  >  " +
+               $"<color=#E8746C>Blaze {lantern.BlazeCount}</color>";
+    }
 
-        return $"<color=#F6E7A8>Spark {lantern.SparkCount}</color>  ·  " +
-               $"<color=#F2A65A>Flame {lantern.FlameCount}</color>  ·  " +
-               $"<color=#E8746C>Blaze {blazes}</color>{income}";
+    // "Next round: +2 Glow (Blaze +½)": rencana untuk giliran berikutnya.
+    private static string IncomeSummary(BattleLantern lantern)
+    {
+        int blazes = lantern.BlazeCount;
+        var parts = new List<string>();
+        if (blazes > 0) parts.Add($"Blaze +{Lanternworks.FormatGlow(blazes * BattleLantern.BlazeIncomeHalves)}");
+        if (!lantern.BearerStanding) parts.Add("Ivo down");
+        string detail = parts.Count > 0 ? $"  <color=#B5AC98>({string.Join(", ", parts)})</color>" : string.Empty;
+        return $"Next round: +{Lanternworks.FormatGlow(lantern.NextRoundIncomeHalves)} Glow{detail}";
     }
 
     private static bool HasWarmthSkill(BattleManager manager)
@@ -467,6 +593,7 @@ public sealed class BattleLanternUI : MonoBehaviour
 
         controller.HideCommandPanels();
         openPanel = kind;
+        lanternPage = 0;
         lanternPanel.SetActive(true);
 
         if (lanternHeader != null)
@@ -479,7 +606,7 @@ public sealed class BattleLanternUI : MonoBehaviour
 
     private void FillLanternSlots(BattleLantern lantern)
     {
-        var entries = new List<(string label, string status, string description, bool enabled, System.Action action)>();
+        var entries = new List<(string label, string status, string description, bool enabled, System.Action action, Sprite icon)>();
 
         if (openPanel == PanelKind.Brighten)
         {
@@ -518,7 +645,8 @@ public sealed class BattleLanternUI : MonoBehaviour
                     lit ? "Lit" : Lanternworks.FormatGlow(lantern.BrightenCost) + " Glow",
                     body,
                     lantern.CanBrighten(frame) && affordable,
-                    () => BattleManager.instance?.Brighten(captured)
+                    () => BattleManager.instance?.Brighten(captured),
+                    (Sprite)null
                 ));
             }
         }
@@ -537,7 +665,7 @@ public sealed class BattleLanternUI : MonoBehaviour
                 string note = installed ? string.Empty
                     : !frameOpen ? $"The {charm.frame} Frame is not open yet."
                     : !canInstall ? $"The {charm.frame} Frame is full of charms that cost as much or more."
-                    : replaced != null ? $"Frame full: replaces {replaced.name} (back to the satchel); its tokens stay."
+                    : replaced != null ? $"Frame full: replaces {replaced.name} (back to the satchel), and its tokens stay."
                     : !affordable ? "Not enough Glow."
                     : string.Empty;
                 if (canInstall && !affordable && replaced != null) note += " Not enough Glow.";
@@ -549,15 +677,30 @@ public sealed class BattleLanternUI : MonoBehaviour
                     $"<color=#F2D48A>{charm.frame} Frame · {charm.power} ({PowerHint(charm.power)})</color>\n{charm.description}" +
                     (note.Length == 0 ? string.Empty : $"\n<color=#B5AC98>{note}</color>"),
                     canInstall && affordable,
-                    () => BattleManager.instance?.InstallCharm(captured)
+                    () => BattleManager.instance?.InstallCharm(captured),
+                    charm.Icon
                 ));
             }
 
             if (entries.Count == 0)
             {
-                entries.Add(("Empty Satchel", string.Empty, "No charms packed tonight. Win battles in the Vault or finish side quests in town to earn them.", false, null));
+                entries.Add(("Empty Satchel", string.Empty, "No charms packed tonight. Win battles in the Vault or finish side quests in town to earn them.", false, null, (Sprite)null));
             }
         }
+
+        // Paging: entri dibagi per jumlah slot panel.
+        int perPage = Mathf.Max(1, lanternSlots.Count);
+        int pages = Mathf.Max(1, Mathf.CeilToInt(entries.Count / (float)perPage));
+        lanternPage = Mathf.Clamp(lanternPage, 0, pages - 1);
+        if (lanternHeader != null)
+        {
+            string name = openPanel == PanelKind.Brighten ? "Brighten" : "Install";
+            lanternHeader.text = pages > 1 ? $"{name} {lanternPage + 1}/{pages}" : name;
+        }
+
+        if (lanternPrev != null) { lanternPrev.gameObject.SetActive(pages > 1); lanternPrev.interactable = lanternPage > 0; }
+        if (lanternNext != null) { lanternNext.gameObject.SetActive(pages > 1); lanternNext.interactable = lanternPage < pages - 1; }
+        entries = entries.GetRange(lanternPage * perPage, Mathf.Min(perPage, entries.Count - lanternPage * perPage));
 
         for (int i = 0; i < lanternSlots.Count; i++)
         {
@@ -571,6 +714,7 @@ public sealed class BattleLanternUI : MonoBehaviour
             }
 
             var entry = entries[i];
+            SetSlotIcon(slot, entry.icon);
             if (slot.label != null) slot.label.text = entry.label;
             if (slot.statusLabel != null) slot.statusLabel.text = entry.status;
             slot.button.interactable = entry.enabled;
@@ -598,6 +742,41 @@ public sealed class BattleLanternUI : MonoBehaviour
         if (entries.Count > 0)
         {
             ShowDescription(entries[0].label, entries[0].description);
+        }
+    }
+
+    // Ikon charm di kiri tombol panel Install; label digeser agar tidak tertimpa.
+    private static void SetSlotIcon(BattleUIController.SkillButtonSlot slot, Sprite icon)
+    {
+        Transform existing = slot.button.transform.Find("CharmIcon");
+        Image image = existing != null ? existing.GetComponent<Image>() : null;
+        if (image == null && icon != null)
+        {
+            var go = new GameObject("CharmIcon", typeof(RectTransform), typeof(Image));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(slot.button.transform, false);
+            rect.anchorMin = new Vector2(0f, 0.5f);
+            rect.anchorMax = new Vector2(0f, 0.5f);
+            rect.pivot = new Vector2(0f, 0.5f);
+            rect.anchoredPosition = new Vector2(8f, 0f);
+            float size = Mathf.Max(24f, ((RectTransform)slot.button.transform).rect.height - 10f);
+            rect.sizeDelta = new Vector2(size, size);
+            image = go.GetComponent<Image>();
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+        }
+
+        if (image != null)
+        {
+            image.sprite = icon;
+            image.gameObject.SetActive(icon != null);
+        }
+
+        if (slot.label != null)
+        {
+            float pad = icon != null && image != null ? image.rectTransform.sizeDelta.x + 12f : 0f;
+            Vector4 margin = slot.label.margin;
+            slot.label.margin = new Vector4(pad, margin.y, margin.z, margin.w);
         }
     }
 
@@ -630,6 +809,8 @@ public sealed class BattleLanternUI : MonoBehaviour
         if (lanternPanel != null) lanternPanel.SetActive(false);
         if (backToCommands) controller.ReturnToCommandPanel();
     }
+
+    public GameObject Panel => lanternPanel;
 
     public void HidePanel()
     {

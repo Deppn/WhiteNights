@@ -122,7 +122,7 @@ public class MinigameUnlockGate : MonoBehaviour
 
     [SerializeField]
     private string unlockNotification =
-        "Sebuah minigame baru telah terbuka.";
+        "A new minigame is unlocked.";
 
     [Header("Event Opsional")]
     [SerializeField]

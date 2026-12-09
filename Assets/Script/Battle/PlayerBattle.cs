@@ -46,11 +46,11 @@ public class PlayerBattle : MonoBehaviour
 
     // Defend: damage masuk -30% sampai giliran karakter ini berikutnya.
     // Digabung (dikali) dengan Guard Order, total pengurangan maks. 60%.
-    public const float DefendMultiplier = 0.7f;
-    public const float MinDamageTaken = 0.4f;
+    public static float DefendMultiplier => BattleRules.Current.defendMultiplier;
+    public static float MinDamageTaken => BattleRules.Current.minDamageTaken;
 
     // QTE bertahan yang berhasil: damage serangan itu -50% (ikut batas 60%).
-    public const float QteGuardMultiplier = 0.5f;
+    public static float QteGuardMultiplier => BattleRules.Current.qteGuardMultiplier;
     private bool isDefending;
 
     // Efek skill yang berlaku sampai giliran karakter ini berikutnya
@@ -517,6 +517,13 @@ public class PlayerBattle : MonoBehaviour
             return;
         }
 
+        // Cheat Invincible (Tester Controls): party tidak menerima damage.
+        if (BattleCheats.Invincible)
+        {
+            BattleHitReaction.For(this).Label("Invincible", new Color(0.7f, 0.9f, 1f));
+            return;
+        }
+
         int finalDamage = Mathf.Max(
             1,
             Mathf.RoundToInt(damage * DamageTakenMultiplierWith(extraMultiplier))
@@ -535,6 +542,12 @@ public class PlayerBattle : MonoBehaviour
     public void LoseHp(int amount)
     {
         if (isDead || !hasOwnHp || amount <= 0)
+        {
+            return;
+        }
+
+        // Cheat Invincible (Tester Controls) juga berlaku untuk minigame battle.
+        if (BattleCheats.Invincible)
         {
             return;
         }
@@ -564,6 +577,7 @@ public class PlayerBattle : MonoBehaviour
             isDead = true;
             isDefending = false;
             Debug.Log($"{characterName} Dead");
+            ShowKnockedOut(true);
 
             if (BattleManager.instance != null)
             {
@@ -584,6 +598,49 @@ public class PlayerBattle : MonoBehaviour
         BattleHitReaction.For(this).Heal(currentHP - before);
     }
 
+    // Animasi KO sederhana (seperti musuh): sprite memudar keabuan, sedikit
+    // merunduk, dan animasinya berhenti; Revive mengembalikannya.
+    private Coroutine knockOutRoutine;
+
+    private void ShowKnockedOut(bool down)
+    {
+        if (!isActiveAndEnabled) return;
+        if (knockOutRoutine != null) StopCoroutine(knockOutRoutine);
+        knockOutRoutine = StartCoroutine(KnockOutRoutine(down));
+        if (down) BattleHitReaction.For(this).Label("Down", new Color(0.7f, 0.7f, 0.75f));
+    }
+
+    private System.Collections.IEnumerator KnockOutRoutine(bool down)
+    {
+        SpriteRenderer[] sprites = GetComponentsInChildren<SpriteRenderer>(true);
+        Color[] from = new Color[sprites.Length];
+        for (int i = 0; i < sprites.Length; i++) from[i] = sprites[i].color;
+        Color target = down ? new Color(0.5f, 0.5f, 0.56f, 0.6f) : Color.white;
+        Transform visual = animator != null ? animator.transform : null;
+        Vector3 baseScale = visual != null ? visual.localScale : Vector3.one;
+        float fromSquash = visual != null ? visual.localScale.y / Mathf.Max(0.0001f, Mathf.Abs(visual.localScale.x)) : 1f;
+        float toSquash = down ? 0.86f : 1f;
+
+        if (!down && animator != null) animator.speed = 1f;
+
+        const float duration = 0.45f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            for (int i = 0; i < sprites.Length; i++) if (sprites[i] != null) sprites[i].color = Color.Lerp(from[i], target, k);
+            if (visual != null)
+            {
+                float squash = Mathf.Lerp(fromSquash, toSquash, k);
+                visual.localScale = new Vector3(baseScale.x, Mathf.Abs(baseScale.x) * squash * Mathf.Sign(baseScale.y), baseScale.z);
+            }
+            yield return null;
+        }
+
+        for (int i = 0; i < sprites.Length; i++) if (sprites[i] != null) sprites[i].color = target;
+        if (down && animator != null) animator.speed = 0f;
+        knockOutRoutine = null;
+    }
+
     public void Revive(float hpPercent)
     {
         if (!isDead)
@@ -597,6 +654,7 @@ public class PlayerBattle : MonoBehaviour
             Mathf.RoundToInt(maxHP * hpPercent / 100f)
         );
         BattleHitReaction.For(this).Label("Rekindled!", new Color(1f, 0.9f, 0.5f));
+        ShowKnockedOut(false);
 
         if (BattleManager.instance != null)
         {
@@ -683,7 +741,7 @@ public class PlayerBattle : MonoBehaviour
             ? Mathf.Max(1, skill.hitCount)
             : 1;
 
-        // Temper: skill damage berikutnya (bukan Attack biasa) +60%.
+        // Temper: skill damage berikutnya (bukan Attack biasa) +40%.
         float bonus = 1f;
         if (tempered && skill.DealsDamage && !skill.isBasicAttack)
         {
@@ -735,6 +793,7 @@ public class PlayerBattle : MonoBehaviour
         {
             case SkillEffectType.Damage:
             case SkillEffectType.DebuffDef:
+            case SkillEffectType.DebuffAtk:
             case SkillEffectType.Analyze:
                 result.AddRange(damageTargets);
                 break;
@@ -819,6 +878,7 @@ public class PlayerBattle : MonoBehaviour
                 break;
 
             case SkillEffectType.DebuffDef:
+            case SkillEffectType.DebuffAtk:
                 ExecuteDebuffDef(skill, enemyTargets, bonus);
                 break;
 
@@ -918,7 +978,8 @@ public class PlayerBattle : MonoBehaviour
     {
         if (
             skill.effectType != SkillEffectType.Damage &&
-            skill.effectType != SkillEffectType.DebuffDef
+            skill.effectType != SkillEffectType.DebuffDef &&
+            skill.effectType != SkillEffectType.DebuffAtk
         )
         {
             return null;
@@ -1087,10 +1148,10 @@ public class PlayerBattle : MonoBehaviour
                 targets[i].TakeDamage(Mathf.Max(1, Mathf.RoundToInt(damage * bonus)));
             }
 
-            targets[i].ApplyDefDebuff(
-                skill.statModifierPercent,
-                skill.statModifierDuration
-            );
+            if (skill.effectType == SkillEffectType.DebuffAtk)
+                targets[i].ApplyAtkDebuff(skill.statModifierPercent, skill.statModifierDuration);
+            else
+                targets[i].ApplyDefDebuff(skill.statModifierPercent, skill.statModifierDuration);
         }
     }
 
@@ -1132,6 +1193,12 @@ public class PlayerBattle : MonoBehaviour
                 $"HP {target.CurrentHP}/{target.maxHP}  DEF {target.CurrentDef}",
                 new Color(0.85f, 0.9f, 1f)
             );
+
+            // Titik lemah: damage party ke musuh ini naik beberapa ronde.
+            if (skill.statModifierPercent > 0f)
+            {
+                target.ApplyExposed(skill.statModifierPercent, Mathf.Max(1, skill.statModifierDuration));
+            }
         }
     }
 

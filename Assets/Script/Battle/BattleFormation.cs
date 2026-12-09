@@ -50,6 +50,46 @@ public static class BattleFormation
         if (!float.IsNaN(before) && !float.IsNaN(after)) enemy.transform.position += Vector3.up * (before - after);
     }
 
+    // Musuh terbang melayang setinggi ini di atas lantai (meter); yang lain menapak.
+    static readonly System.Collections.Generic.Dictionary<string, float> Hover =
+        new System.Collections.Generic.Dictionary<string, float>
+        {
+            { "Heavenwing", 1.25f }, { "Forest Moth", 1.3f }, { "Cateracta", 0.9f }
+        };
+
+    public static float HoverHeight(EnemyBattle enemy)
+    {
+        if (enemy == null) return 0f;
+        if (enemy.HasPhases) return 0.8f; // Dream Dragon: sayap terbuka, kaki menggantung
+        return Hover.TryGetValue(enemy.characterName, out float height) ? height : 0f;
+    }
+
+    /// <summary>
+    /// Titik terbawah sprite tepat di lantai (raycast), atau melayang setinggi
+    /// HoverHeight untuk musuh terbang. Dipanggil setelah ApplyScale.
+    /// </summary>
+    public static void Ground(GameObject enemy)
+    {
+        float feet = FeetHeight(enemy);
+        if (float.IsNaN(feet)) return;
+
+        Vector3 at = enemy.transform.position;
+        Physics.SyncTransforms();
+        var hits = new RaycastHit[8];
+        int count = enemy.scene.GetPhysicsScene().Raycast(new Vector3(at.x, feet + 3f, at.z), Vector3.down, hits, 12f,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        float floor = float.NegativeInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            if (hits[i].normal.y < 0.5f || hits[i].collider.transform.IsChildOf(enemy.transform)) continue;
+            floor = Mathf.Max(floor, hits[i].point.y);
+        }
+
+        if (float.IsNegativeInfinity(floor)) return;
+        float lift = floor + 0.02f + HoverHeight(enemy.GetComponent<EnemyBattle>()) - feet;
+        if (Mathf.Abs(lift) < 4f) enemy.transform.position += Vector3.up * lift;
+    }
+
     static float FeetHeight(GameObject enemy)
     {
         float min = float.NaN;

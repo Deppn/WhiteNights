@@ -110,9 +110,29 @@ public static class Lanternworks
             return true;
         }
 
+        if (IsCheatOwned(charm.id))
+        {
+            return true;
+        }
+
         return charm.FromBattle
             ? IsFound(charm)
             : QuestManager.GetState(charm.questId) == TownQuestState.Completed;
+    }
+
+    // Cheat Tester Controls: charm tertentu dianggap dimiliki tanpa quest atau battle.
+    private static string CheatKey(string charmId) => "Lanternworks_Cheat_" + charmId;
+
+    public static bool IsCheatOwned(string charmId) =>
+        !string.IsNullOrEmpty(charmId) && PlayerPrefs.GetInt(CheatKey(charmId), 0) == 1;
+
+    public static void SetCheatOwned(string charmId, bool owned)
+    {
+        if (string.IsNullOrEmpty(charmId)) return;
+        if (owned) PlayerPrefs.SetInt(CheatKey(charmId), 1);
+        else PlayerPrefs.DeleteKey(CheatKey(charmId));
+        PlayerPrefs.Save();
+        Changed?.Invoke();
     }
 
     // Charm battle yang sudah ditemukan. Kuncinya ikut Generation, jadi
@@ -124,9 +144,9 @@ public static class Lanternworks
         charm != null && PlayerPrefs.GetInt(FoundKey(charm), 0) == 1;
 
     // Hadiah battle (BattleEncounterData.rewardCharmId), hanya saat pertama
-    // kali menang. Charm-nya dimiliki permanen dan langsung masuk satchel
-    // malam itu sebagai bonus di luar jatah 3. Mengembalikan charm yang baru
-    // ditemukan, atau null.
+    // kali menang. Charm battle dimiliki permanen dan SELALU ikut di satchel,
+    // di luar 3 charm desa yang dibawa dari town (mulai battle berikutnya
+    // malam itu juga). Mengembalikan charm yang baru ditemukan, atau null.
     public static LanternCharm GrantBattleCharm(string charmId)
     {
         LanternCharm charm = LanternCharmCatalog.Find(charmId);
@@ -137,15 +157,6 @@ public static class Lanternworks
         }
 
         PlayerPrefs.SetInt(FoundKey(charm), 1);
-
-        RunState run = Run;
-        run.satchelChosen = true;
-
-        if (!run.satchel.Contains(charm.id))
-        {
-            run.satchel.Add(charm.id);
-        }
-
         Save();
         return charm;
     }
@@ -162,6 +173,12 @@ public static class Lanternworks
         if (found) PlayerPrefs.SetInt(FoundKey(charm), 1);
         else PlayerPrefs.DeleteKey(FoundKey(charm));
     }
+
+    // Charm desa (hadiah quest) yang bisa dipilih untuk dibawa dari town, maks 3.
+    public static List<LanternCharm> OwnedTownCharms() => OwnedCharms().FindAll(c => !c.FromBattle);
+
+    // Charm battle yang sudah ditemukan: selalu dibawa, tidak memakai jatah 3.
+    public static List<LanternCharm> FoundBattleCharms() => OwnedCharms().FindAll(c => c.FromBattle);
 
     public static List<LanternCharm> OwnedCharms()
     {
@@ -227,7 +244,7 @@ public static class Lanternworks
     }
 
     public static bool NeedsSatchelChoice =>
-        !Run.satchelChosen && OwnedCharms().Count > SatchelSize;
+        !Run.satchelChosen && OwnedTownCharms().Count > SatchelSize;
 
     public static void ChooseSatchel(IEnumerable<string> charmIds)
     {
@@ -238,7 +255,7 @@ public static class Lanternworks
         {
             LanternCharm charm = LanternCharmCatalog.Find(id);
 
-            if (charm != null && IsOwned(charm) && !run.satchel.Contains(id) &&
+            if (charm != null && !charm.FromBattle && IsOwned(charm) && !run.satchel.Contains(id) &&
                 run.satchel.Count < SatchelSize)
             {
                 run.satchel.Add(id);
@@ -250,25 +267,34 @@ public static class Lanternworks
         Save();
     }
 
-    // Dipanggil saat berangkat dan saat battle mulai. Kalau pemain belum
+    // Bekal latihan pemain baru (SatchelCharms): tiga charm Base, frame yang sudah terbuka.
+    public static readonly string[] StarterCharms = { "LunchboxCharm", "FestivalFlag", "OilFlask" };
+
+    // Dipanggil saat berangkat dan saat battle mulai. run.satchel hanya
+    // berisi charm desa yang dibawa dari town (maks 3); charm battle yang
+    // sudah ditemukan ditambahkan oleh SatchelCharms. Kalau pemain belum
     // memilih (koleksi <= 3, atau scene dungeon dites langsung), satchel
-    // diisi charm yang dimiliki. Satchel yang diisi otomatis juga ditambah
-    // charm yang baru dimiliki (sampai 3), jadi satchel kosong dari battle
-    // sebelum charm pertama (mis. tutorial) tidak terkunci kosong.
+    // diisi charm desa yang dimiliki. Satchel yang diisi otomatis juga
+    // ditambah charm yang baru dimiliki (sampai 3).
     public static void EnsureSatchel()
     {
         RunState run = Run;
 
+        // Simpanan lama menaruh charm battle di run.satchel; sekarang charm
+        // battle selalu ikut tanpa memakai jatah 3.
+        bool changed = run.satchel.RemoveAll(id => LanternCharmCatalog.Find(id)?.FromBattle ?? false) > 0;
+
         if (run.pickedByPlayer)
         {
+            if (changed) Save();
             return;
         }
 
-        bool changed = !run.satchelChosen;
+        changed |= !run.satchelChosen;
         run.satchelChosen = true;
 
         // Charm yang frame-nya sudah terbuka didahulukan (urutan katalog tetap).
-        List<LanternCharm> owned = OwnedCharms();
+        List<LanternCharm> owned = OwnedTownCharms();
         var ordered = owned.FindAll(c => IsFrameUnlocked(c.frame));
         ordered.AddRange(owned.FindAll(c => !IsFrameUnlocked(c.frame)));
 
@@ -292,6 +318,8 @@ public static class Lanternworks
         }
     }
 
+    // Charm yang bisa dipasang malam ini: 3 charm desa dari town, ditambah
+    // semua charm battle yang sudah ditemukan.
     public static List<LanternCharm> SatchelCharms()
     {
         var list = new List<LanternCharm>();
@@ -300,9 +328,25 @@ public static class Lanternworks
         {
             LanternCharm charm = LanternCharmCatalog.Find(id);
 
-            if (charm != null)
+            if (charm != null && !list.Contains(charm))
             {
                 list.Add(charm);
+            }
+        }
+
+        foreach (LanternCharm charm in FoundBattleCharms())
+        {
+            if (!list.Contains(charm)) list.Add(charm);
+        }
+
+        // Pemain baru (belum punya charm): 3 charm Base bawaan untuk mencoba Install
+        // dan Brighten; tidak masuk koleksi dan hilang begitu charm pertama didapat.
+        if (list.Count == 0)
+        {
+            foreach (string id in StarterCharms)
+            {
+                LanternCharm charm = LanternCharmCatalog.Find(id);
+                if (charm != null) list.Add(charm);
             }
         }
 
@@ -333,16 +377,7 @@ public static class Lanternworks
         Changed?.Invoke();
     }
 
-    public static string FormatGlow(int halves)
-    {
-        int whole = halves / 2;
-        bool half = halves % 2 != 0;
-
-        if (whole == 0 && half)
-        {
-            return "½";
-        }
-
-        return half ? whole + "½" : whole.ToString();
-    }
+    // Saran pembimbing: Glow tampil sebagai bilangan bulat. Satuan internal (halves)
+    // kini sama dengan angka yang dilihat pemain: 1 half = 1 Glow.
+    public static string FormatGlow(int halves) => halves.ToString();
 }

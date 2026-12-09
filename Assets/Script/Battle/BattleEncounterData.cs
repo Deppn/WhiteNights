@@ -48,6 +48,39 @@ public class BattleEncounterData : ScriptableObject
     [Min(0)]
     public int recommendedLevel = 0;
 
+    [Header("Kesulitan")]
+    [Tooltip(
+        "Tambahan level musuh di atas level saran (EnemyScaling). Statistik " +
+        "prefab = level 1; tiap level menambah HP 6%, ATK 8%, DEF 4%. " +
+        "Pakai 1-3 untuk encounter elite."
+    )]
+    [Range(0, 5)]
+    public int levelBonus = 0;
+
+    [Tooltip(
+        "ON: party boleh kabur (Flee) dari battle ini bila dimulai dari simbol " +
+        "musuh biasa. Battle cerita, bos, dan encounter yang menaikkan Story " +
+        "Stage atau memutar cutscene tidak pernah bisa ditinggalkan."
+    )]
+    public bool allowFlee = true;
+
+    // Encounter penting cerita: tidak muncul lagi dan tidak bisa ditinggal kabur.
+    public bool IsStoryBattle =>
+        storyStageAfterVictory > 0 ||
+        !string.IsNullOrWhiteSpace(cutsceneAfterVictory) ||
+        HasBoss();
+
+    private bool HasBoss()
+    {
+        foreach (GameObject prefab in enemyPrefabs)
+        {
+            EnemyBattle enemy = prefab != null ? prefab.GetComponent<EnemyBattle>() : null;
+            if (enemy != null && enemy.HasPhases) return true;
+        }
+
+        return false;
+    }
+
     [Header("Hadiah")]
     [Tooltip(
         "Lantern Charm Vault yang didapat saat battle ini PERTAMA KALI " +

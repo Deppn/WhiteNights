@@ -18,23 +18,23 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class BattleLantern : MonoBehaviour
 {
-    public const int IncomeHalves = 4;
-    public const int DimmedIncomeHalves = 2;
-    public const int BaseCapacityHalves = 12;
-    public const int AttackCostHalves = 1;
-    public const int DefendCostHalves = 1;
-    public const int BrightenCostHalves = 2;
-    public const int FlamesPerBlaze = 3;
-    public const int BlazeIncomeHalves = 1;
-    public const int WarmthFull = 12;
-    public const float ChainStepDelay = 0.4f;
+    public static int IncomeHalves => BattleRules.Current.incomeHalves;
+    public static int DimmedIncomeHalves => BattleRules.Current.dimmedIncomeHalves;
+    public static int BaseCapacityHalves => BattleRules.Current.baseCapacityHalves;
+    public static int AttackCostHalves => BattleRules.Current.attackCostHalves;
+    public static int DefendCostHalves => BattleRules.Current.defendCostHalves;
+    public static int BrightenCostHalves => BattleRules.Current.brightenCostHalves;
+    public static int FlamesPerBlaze => BattleRules.Current.flamesPerBlaze;
+    public static int BlazeIncomeHalves => BattleRules.Current.blazeIncomeHalves;
+    public static int WarmthFull => BattleRules.Current.warmthFull;
+    public static float ChainStepDelay => BattleRules.Current.chainStepDelay;
 
     // Milestone level Ivo (proposal subbab 3.1.2.2.3): Base Frame +1 slot,
     // kapasitas 7, Brighten 1/2 Glow, lalu kapasitas 8 dan +1 Glow tiap battle.
-    public const int ExtraSlotLevel = 7;
-    public const int CapacityLevel = 12;
-    public const int CheapBrightenLevel = 16;
-    public const int MasterLevel = 20;
+    public static int ExtraSlotLevel => BattleRules.Current.extraSlotLevel;
+    public static int CapacityLevel => BattleRules.Current.capacityLevel;
+    public static int CheapBrightenLevel => BattleRules.Current.cheapBrightenLevel;
+    public static int MasterLevel => BattleRules.Current.masterLevel;
 
     // Urutan di list = urutan slot dalam frame-nya (atas ke bawah).
     private readonly List<LanternCharm> installed = new List<LanternCharm>();
@@ -128,6 +128,9 @@ public sealed class BattleLantern : MonoBehaviour
 
     public int Heat(LanternCharm charm) => installed.Contains(charm) ? TokensOf(charm).Heat : 0;
 
+    /// <summary>Glow yang didapat di awal ronde berikutnya (pemasukan dasar + Blaze), untuk meter Glow.</summary>
+    public int NextRoundIncomeHalves => (BearerStanding ? IncomeHalves : DimmedIncomeHalves) + BlazeCount * BlazeIncomeHalves;
+
     public int SparkCount => Count(t => t.sparks);
     public int FlameCount => Count(t => t.flames);
     public int BlazeCount => Count(t => t.blaze ? 1 : 0);
@@ -172,7 +175,7 @@ public sealed class BattleLantern : MonoBehaviour
         {
             state.flames = 0;
             state.blaze = true;
-            Say(charm.name + ": BLAZE! (+½ Glow every round)", Lantern);
+            Say(charm.name + ": BLAZE! (+1 Glow every round)", Lantern);
         }
 
         return true;
@@ -248,7 +251,7 @@ public sealed class BattleLantern : MonoBehaviour
         if (ivoLevel >= MasterLevel)
         {
             Gain(2);
-            Say("Lamplighter Lv " + MasterLevel + ": +1 Glow", Lantern);
+            Say("Lamplighter Lv " + MasterLevel + ": +2 Glow", Lantern);
         }
 
         foreach (LanternCharm charm in new List<LanternCharm>(installed))
@@ -358,6 +361,8 @@ public sealed class BattleLantern : MonoBehaviour
         GlowHalves = Mathf.Max(0, GlowHalves - halves);
         spentHalves += halves;
         warmthSpentHalves += halves;
+        // Cheat Infinite Glow (Tester Controls): Glow selalu kembali penuh.
+        if (BattleCheats.InfiniteGlow) GlowHalves = CapacityHalves;
         NotifyChanged();
     }
 
@@ -598,7 +603,7 @@ public sealed class BattleLantern : MonoBehaviour
         {
             case SlotBonus.Glow:
                 Gain(1);
-                Say("Slot " + (slot + 1) + ": +½ Glow", Lantern);
+                Say("Slot " + (slot + 1) + ": +1 Glow", Lantern);
                 return true;
 
             case SlotBonus.Spark:
@@ -682,7 +687,7 @@ public sealed class BattleLantern : MonoBehaviour
         {
             case CharmEffect.LunchboxGlow:
                 Gain(1);
-                Say(charm.name + ": +½ Glow" + (Spark(charm) ? " · Spark" : string.Empty), Lantern);
+                Say(charm.name + ": +1 Glow" + (Spark(charm) ? " · Spark" : string.Empty), Lantern);
                 break;
 
             case CharmEffect.FlagGlow:
@@ -720,7 +725,7 @@ public sealed class BattleLantern : MonoBehaviour
 
             case CharmEffect.GuardedHitGlow:
                 Gain(1);
-                Say(charm.name + ": +½ Glow" + (Ignite(charm) ? " · Ignite" : string.Empty), Lantern);
+                Say(charm.name + ": +1 Glow" + (Ignite(charm) ? " · Ignite" : string.Empty), Lantern);
                 break;
 
             case CharmEffect.HealLowestAlly:
@@ -741,7 +746,7 @@ public sealed class BattleLantern : MonoBehaviour
             case CharmEffect.AllyFallGlow:
                 Gain(4);
                 int ignited = IgniteAll(installed);
-                Say(charm.name + ": +2 Glow · Ignite x" + ignited, Lantern);
+                Say(charm.name + ": +4 Glow · Ignite x" + ignited, Lantern);
                 break;
 
             case CharmEffect.StampVictory:

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9187917d220f0a47b8e9c7f896524a4, type: 3}
+  m_Name: FieldHudTheme
+  m_EditorClassIdentifier: Assembly-CSharp::FieldHudTheme
+  ringGold: {fileID: 21300000, guid: 5a65999eac93d1b459222c6370186863, type: 3}
+  ringThin: {fileID: 21300000, guid: 3dbf115a335528548a39fb5036660445, type: 3}
+  circleMask: {fileID: 21300000, guid: ea48a0632f930e4449fbe4a993e6072d, type: 3}
+  disc: {fileID: 21300000, guid: ea48a0632f930e4449fbe4a993e6072d, type: 3}
+  playerArrow: {fileID: 21300000, guid: 13b418421b6aa214281cb3f31b07bf88, type: 3}
+  northMarker: {fileID: 21300000, guid: 0bd401146016688419c79a81202d44de, type: 3}
+  markerQuest: {fileID: 21300000, guid: 79299bb0838cffd44944e219304b9d5f, type: 3}
+  markerReady: {fileID: 21300000, guid: 87b5fdaa85efa574f8461803c52ce36e, type: 3}
+  markerEnemy: {fileID: 21300000, guid: a2ab1570c0085484aa0f466e855b9284, type: 3}
+  markerElite: {fileID: 21300000, guid: 3942ed5f05f6e1a448b0b2a5d6864383, type: 3}
+  markerExit: {fileID: 21300000, guid: 67fb0e516453e934cb8391cb3394b924, type: 3}
+  markerGoal: {fileID: 21300000, guid: 670f29044c586d04188f445df4c9a94a, type: 3}
+  markerRest: {fileID: 21300000, guid: 67fb0e516453e934cb8391cb3394b924, type: 3}
+  barHealth: {fileID: 21300000, guid: e772c527441537749b7281f2e0ce58a7, type: 3}
+  barBack: {fileID: 21300000, guid: 94eb90f6c080f6b4c820d779667cde38, type: 3}
+  portraits:
+  - {fileID: 222517706, guid: 179ab7b527a494e43aa39d7140976d2c, type: 3}
+  - {fileID: 21300000, guid: 6cfb9908fb7dfa64f97a78ea3ba6a939, type: 2}
+  - {fileID: -335779909, guid: 2606bef4885754d44ac7a05b80a5eca2, type: 3}

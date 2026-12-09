@@ -47,7 +47,7 @@ public sealed class PlayerMarker : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         Gizmos.color = approacher != null ? new Color(1f, 0.5f, 0.2f, 0.9f) : new Color(0.3f, 0.8f, 1f, 0.9f);
         Gizmos.DrawWireSphere(transform.position + Vector3.up * 0.1f, 0.2f);

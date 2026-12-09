@@ -18,11 +18,13 @@ MonoBehaviour:
   - {fileID: 6549248599394475016, guid: 6d309f768de1dce488ff75c356aeb4c8, type: 3}
   - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
   formation:
-  - {x: 3.015276, y: 0, z: 3.4311218}
-  - {x: 0.6224251, y: 0, z: 3.88974}
-  - {x: 0.8891411, y: 0, z: 0.5105591}
-  formationScale: 0.55
+  - {x: 3.1575909, y: 0, z: 3.427887}
+  - {x: 1.43923, y: 0, z: 3.8711853}
+  - {x: 0.054332733, y: 0, z: 0.529541}
+  formationScale: 0.4
   recommendedLevel: 0
+  levelBonus: 0
+  allowFlee: 1
   rewardCharmId: FestivalLantern
   storyStageAfterVictory: 0
   cutsceneAfterVictory: 

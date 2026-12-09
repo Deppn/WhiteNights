@@ -9,8 +9,8 @@ EditorBuildSettings:
     path: Assets/Scenes/Mainmenu.unity
     guid: f3c5b0b71c65ed349bfd02d3e50fb588
   - enabled: 1
-    path: Assets/Scenes/Battle.unity
-    guid: 74e6d9ff7ce4ce54795779d7e86093fe
+    path: Assets/Scenes/Village Day.unity
+    guid: 7f87a013fc407644aa30ffd0d902c983
   - enabled: 1
     path: Assets/Scenes/Forest.unity
     guid: e1928419cd94a9041bb6b3edeffc2ded
@@ -20,9 +20,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dungeon 1.2.unity
     guid: f81bde07b280f644e8689888f784cab5
-  - enabled: 1
-    path: Assets/Scenes/Village Day.unity
-    guid: 7f87a013fc407644aa30ffd0d902c983
   - enabled: 1
     path: Assets/Scenes/Dungeon 2.1.unity
     guid: 309cd4c09e1965b48833cb3aa5d26cda
@@ -35,5 +32,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dungeon 5.1.unity
     guid: 03ffd7ae7afc22345afbd2917d95eb7d
+  - enabled: 1
+    path: Assets/Scenes/VIllage Night.unity
+    guid: 6378c9bccdc53ab4986ae70d03bc521c
+  - enabled: 1
+    path: Assets/Scenes/Battle.unity
+    guid: 74e6d9ff7ce4ce54795779d7e86093fe
+  - enabled: 1
+    path: Assets/Scenes/Easter.unity
+    guid: ca93b9cd629be984ea1dce82d8067339
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

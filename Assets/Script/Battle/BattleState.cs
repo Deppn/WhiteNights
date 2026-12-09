@@ -19,6 +19,8 @@ public static class BattleState
     public static BattleAdvantage activeAdvantage;
 
     public static string returnScene;
+    // Kabut dan ambient area asal, untuk warna arena battle (BattleArena).
+    public static BattleArena.FieldMood fieldMood;
     public static Vector3 playerPosition;
     public static Quaternion playerRotation = Quaternion.identity;
 
@@ -28,11 +30,21 @@ public static class BattleState
     // supaya tidak salah pakai default Vector3.zero sebagai sentinel.
     public static bool hasPendingReturnPosition;
 
+    // Sudut kamera field saat battle dimulai; dipulihkan bersama posisi kembali.
+    public static OctopathCamera.View cameraView;
+    public static bool hasCameraView;
+
     public static HashSet<string> clearedTriggers = new HashSet<string>();
 
     public static string currentTriggerID;
 
     public static bool battleStarting = false;
+
+    // ON bila battle ini boleh ditinggal kabur (simbol musuh biasa di field).
+    public static bool canFlee;
+
+    // Tambahan level musuh dari simbol di field (elite EnemySpawnZone).
+    public static int activeLevelBonus;
 
     // Skenario musuh untuk battle yang akan dimuat (battle1/2/3/boss, dst).
     // Diisi oleh BattleTrigger/StoryBattleTrigger sebelum LoadScene, lalu
@@ -83,6 +95,36 @@ public static class BattleState
         return true;
     }
 
+    /// <summary>
+    /// Kosongkan status battle di memori saat sesi baru dimulai dari main menu.
+    /// clearedTriggers hidup selama aplikasi berjalan: tanpa ini, New Game atau
+    /// Select Day setelah bermain menganggap battle cerita sudah dimenangkan,
+    /// sehingga battle dan cutscene sesudahnya tidak pernah muncul. Battle yang
+    /// memang sudah dimenangkan tetap terbaca dari PlayerPrefs (IsTriggerCleared).
+    /// </summary>
+    public static void ResetSession()
+    {
+        clearedTriggers.Clear();
+        currentTriggerID = null;
+        returnScene = null;
+        pendingEncounter = null;
+        activeEncounter = null;
+        pendingCutsceneId = null;
+        hasPendingReturnPosition = false;
+        hasCameraView = false;
+        battleStarting = false;
+        canFlee = false;
+        activeLevelBonus = 0;
+        activeAdvantage = BattleAdvantage.Normal;
+        AreaVisit.ResetSession();
+        ItemPickupPopup.ClearPendingNotices();
+    }
+
+    /// <summary>Scene pertarungan (bukan titik lanjut untuk Continue).</summary>
+    public static bool IsBattleScene(string sceneName) =>
+        sceneName == "Battle" || sceneName == "BattleScene" ||
+        (BattleManager.instance != null && BattleManager.instance.gameObject.scene.name == sceneName);
+
     // Dipakai bersama oleh BattleTrigger (collider) dan StoryBattleTrigger (story stage)
     // supaya logika pindah ke scene battle tidak duplikat di dua tempat.
     public static void BeginBattle(
@@ -91,21 +133,38 @@ public static class BattleState
         Vector3 returnPosition,
         Quaternion returnRotation,
         BattleEncounterData encounter = null,
-        BattleAdvantage advantage = BattleAdvantage.Normal
+        BattleAdvantage advantage = BattleAdvantage.Normal,
+        bool fleeable = false,
+        int levelBonus = 0
     )
     {
         if (battleStarting) return;
 
+        // Sedang pindah lantai/scene (fade portal, cahaya putih): battle di tengah
+        // perpindahan bertabrakan dengan scene tujuan dan titik spawn yang sudah
+        // diantrekan, lalu pemain kembali dari battle ke posisi tanpa lantai.
+        if (ScenePortal.IsAnyTravelInProgress || WhiteGlareTravel.IsTraveling) return;
+
+        // Tas/jurnal yang masih terbuka ikut terbawa ke scene battle dan menutupi tombolnya.
+        GameUiState.CloseMenus();
+
         battleStarting = true;
         activeAdvantage = advantage;
+        canFlee = fleeable && (encounter == null || (encounter.allowFlee && !encounter.IsStoryBattle));
+        activeLevelBonus = levelBonus;
+        AreaVisit.NoteBattleScene(battleSceneName);
         returnScene = SceneManager.GetActiveScene().name;
+        fieldMood = BattleArena.FieldMood.Capture();
         playerPosition = returnPosition;
         playerRotation = returnRotation;
         hasPendingReturnPosition = true;
+        hasCameraView = OctopathCamera.Instance != null;
+        if (hasCameraView) cameraView = OctopathCamera.Instance.CaptureView();
         currentTriggerID = triggerID;
         pendingEncounter = encounter;
 
-        SceneManager.LoadScene(battleSceneName);
+        // Layar field pecah menjadi kepingan bercahaya, scene battle dimuat di baliknya.
+        if (!BattleTransition.Play(battleSceneName)) SceneManager.LoadScene(battleSceneName);
     }
 
     // clearedTriggers cuma hidup selama aplikasi berjalan. Dipanggil dari
@@ -117,6 +176,7 @@ public static class BattleState
         if (string.IsNullOrEmpty(triggerID)) return;
 
         clearedTriggers.Add(triggerID);
+        AreaVisit.MarkDefeated(triggerID);
 
         PlayerPrefs.SetInt("ClearedBattleTrigger_" + triggerID, 1);
         PlayerPrefs.Save();

@@ -36,7 +36,7 @@ public class InspectableObject : MonoBehaviour, IInspectable
     private string playerTag = "Player";
 
     [SerializeField]
-    private string inspectPrompt = "[F] Amati";
+    private string inspectPrompt = "[F] Examine";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -100,7 +100,7 @@ public class InspectableObject : MonoBehaviour, IInspectable
 
         ShowWorldPrompt();
 
-        if (InteractPressedThisFrame())
+        if (InteractionChoice.Pressed(this, inspectPrompt, name))
         {
             PerformInspect();
         }

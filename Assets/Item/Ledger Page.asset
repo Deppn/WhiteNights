@@ -15,6 +15,6 @@ MonoBehaviour:
   itemId: LedgerPage
   itemName: Ledger Page
   description: A page torn from the station's big ledger.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: bb5888b4c068b234ba23e50eaaea0487, type: 3}
   canStack: 0
   isQuestItem: 1

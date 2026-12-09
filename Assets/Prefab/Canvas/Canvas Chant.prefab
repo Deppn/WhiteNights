@@ -66,10 +66,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ketik mantra di sini...
+  m_text: Type the chant here...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -100,8 +100,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 2
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -223,10 +223,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ketik mantra persis seperti teks di atas.
+  m_text: Type the chant exactly as shown above.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -257,8 +257,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -484,8 +484,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u200B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -516,8 +516,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -619,10 +619,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: WAKTU 75.0
+  m_text: TIME 75.0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -653,8 +653,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -758,8 +758,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  m_sharedMaterial: {fileID: -324033036642027818, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  m_sharedMaterial: {fileID: -936007804672138558, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -895,8 +895,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: WPM 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -927,8 +927,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1030,10 +1030,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cahaya menuntun langkahku pulang.
+  m_text: The light guides my steps home.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  m_sharedMaterial: {fileID: -324033036642027818, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  m_sharedMaterial: {fileID: -936007804672138558, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1064,8 +1064,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1940,10 +1940,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BAIT 1 / 8
+  m_text: VERSE 1 / 8
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1974,8 +1974,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2077,10 +2077,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Chant Typing
+  m_text: Dream Gate Litany
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  m_sharedMaterial: {fileID: -324033036642027818, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  m_sharedMaterial: {fileID: -936007804672138558, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2111,8 +2111,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2214,10 +2214,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: AKURASI 100.0%
+  m_text: ACCURACY 100.0%
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2248,8 +2248,8 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
-  m_VerticalAlignment: 256
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b06fde7fdddda443a3eacbd6a06868c, type: 3}
+  m_Name: Field Monarch + Snowolf
+  m_EditorClassIdentifier: Assembly-CSharp::BattleEncounterData
+  encounterName: Field Monarch + Snowolf
+  enemyPrefabs:
+  - {fileID: 1430014259092184575, guid: dece67cc61599c94197a9328f4b77a5c, type: 3}
+  - {fileID: 7331285474943253666, guid: 547196e1831cfa24f8a2fe229a7d7542, type: 3}
+  formation:
+  - {x: -0.26644897, y: 0, z: 1.6594238}
+  - {x: 2.4090767, y: 0, z: 3.6881714}
+  formationScale: 0.41
+  recommendedLevel: 0
+  levelBonus: 0
+  allowFlee: 1
+  rewardCharmId: 
+  storyStageAfterVictory: 0
+  cutsceneAfterVictory: 

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,8 @@ public class QTEArrowUI : MonoBehaviour
     public Sprite downSprite;
     public Sprite leftSprite;
     public Sprite rightSprite;
+    [Tooltip("Huruf tombol (W/A/S/D); dibuat otomatis bila kosong.")]
+    public TMP_Text keyLabel;
 
     [HideInInspector]
     public int direction; // 0 up, 1 down, 2 left, 3 right
@@ -41,6 +44,29 @@ public class QTEArrowUI : MonoBehaviour
         }
 
         arrowImage.color = normalColor;
+
+        if (keyLabel == null) keyLabel = CreateKeyLabel();
+        if (keyLabel != null) keyLabel.text = dir == 0 ? "W" : dir == 1 ? "S" : dir == 2 ? "A" : "D";
+    }
+
+    // Lencana huruf di sudut kanan bawah ikon panah: tombol keyboard yang harus ditekan.
+    private TMP_Text CreateKeyLabel()
+    {
+        var go = new GameObject("KeyLetter", typeof(RectTransform));
+        go.transform.SetParent(transform, false);
+        var text = go.AddComponent<TextMeshProUGUI>();
+        RectTransform rect = text.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+        rect.anchoredPosition = new Vector2(10f, -10f);
+        rect.sizeDelta = new Vector2(34f, 34f);
+        text.fontSize = 26f;
+        text.fontStyle = FontStyles.Bold;
+        text.alignment = TextAlignmentOptions.Center;
+        text.color = new Color(1f, 0.85f, 0.4f);
+        text.raycastTarget = false;
+        MedievalUITheme.StyleText(text);
+        KeyBadge.Ensure(text);
+        return text;
     }
 
     public void SetHighlight(bool on)

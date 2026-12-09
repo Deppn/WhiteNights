@@ -18,11 +18,13 @@ MonoBehaviour:
   - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
   - {fileID: 7331285474943253666, guid: 547196e1831cfa24f8a2fe229a7d7542, type: 3}
   formation:
-  - {x: -0.4741745, y: 0, z: 0.5414276}
-  - {x: 2.9704895, y: 0, z: 3.4320679}
-  - {x: 1.415884, y: 0, z: 3.871704}
-  formationScale: 0.6
+  - {x: 0.054332733, y: 0, z: 0.529541}
+  - {x: 2.7482548, y: 0, z: 3.4371643}
+  - {x: 1.028328, y: 0, z: 3.880539}
+  formationScale: 0.4
   recommendedLevel: 0
+  levelBonus: 1
+  allowFlee: 1
   rewardCharmId: SunsetPoem
   storyStageAfterVictory: 0
   cutsceneAfterVictory: 

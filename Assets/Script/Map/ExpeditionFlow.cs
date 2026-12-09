@@ -21,9 +21,9 @@ public enum ExpeditionPhase
 /// </summary>
 public static class ExpeditionFlow
 {
-    public const string DefaultExploringObjective = "Pergi ke dungeon.";
-    public const string GoalReachedObjective = "Kembali ke desa.";
-    public const string RestingObjective = "Pulang ke rumah dan tidur.";
+    public const string DefaultExploringObjective = "Go to the dungeon.";
+    public const string GoalReachedObjective = "Return to the village.";
+    public const string RestingObjective = "Go home and sleep.";
 
     /// <summary>Dipanggil setiap tahap berubah.</summary>
     public static event Action PhaseChanged;
@@ -101,6 +101,18 @@ public static class ExpeditionFlow
         if (Phase == ExpeditionPhase.Town || Phase == ExpeditionPhase.Exploring)
         {
             SetPhase(ExpeditionPhase.GoalReached);
+        }
+    }
+
+    /// <summary>
+    /// Mundur setelah kalah battle: pulang ke desa tanpa menyelesaikan malam ini,
+    /// jadi pemain bisa beristirahat lalu berangkat lagi (hari tidak berganti).
+    /// </summary>
+    public static void Retreat()
+    {
+        if (Phase == ExpeditionPhase.Exploring || Phase == ExpeditionPhase.GoalReached)
+        {
+            SetPhase(ExpeditionPhase.Town);
         }
     }
 

@@ -156,8 +156,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "F / J : DON     \xB7     D / K : KA"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -291,10 +291,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Taiko Rhythm
+  m_text: Festival Drums
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  m_sharedMaterial: {fileID: -324033036642027818, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  m_sharedMaterial: {fileID: -936007804672138558, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -555,10 +555,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: AKURASI  100%
+  m_text: ACCURACY  100%
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -694,8 +694,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SCORE  0000000
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1156,8 +1156,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  m_sharedMaterial: {fileID: -324033036642027818, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  m_sharedMaterial: {fileID: -936007804672138558, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1293,8 +1293,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 00:00 / 00:35
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1503,10 +1503,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Ikuti irama dan tekan tombol saat nada mencapai bingkai.
+  m_text: Follow the rhythm and press the key when a note reaches the frame.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1642,8 +1642,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

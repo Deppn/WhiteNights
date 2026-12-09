@@ -17,6 +17,10 @@ MonoBehaviour:
   - {fileID: 6857757315618250495, guid: 47e9181c26a278948849709eda7e7678, type: 3}
   formation:
   - {x: 1.2917595, y: 0, z: 2.953064}
-  formationScale: 0.7
+  formationScale: 0.41
+  recommendedLevel: 0
+  levelBonus: 0
+  allowFlee: 1
+  rewardCharmId: 
   storyStageAfterVictory: 0
   cutsceneAfterVictory: 

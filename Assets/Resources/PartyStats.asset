@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a9875cd9e2386c46b83faaefb7fb15b, type: 3}
+  m_Name: PartyStats
+  m_EditorClassIdentifier: Assembly-CSharp::PartyStatsSettings
+  ivo:
+    hp: 100
+    atk: 20
+    def: 8
+    hpGrowth: 108
+    atkGrowth: 18
+    defGrowth: 9
+  wren:
+    hp: 110
+    atk: 24
+    def: 9
+    hpGrowth: 126
+    atkGrowth: 30
+    defGrowth: 9
+  corin:
+    hp: 130
+    atk: 16
+    def: 14
+    hpGrowth: 160
+    atkGrowth: 14
+    defGrowth: 20

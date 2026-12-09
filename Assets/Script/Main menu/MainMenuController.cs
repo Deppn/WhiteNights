@@ -8,10 +8,10 @@ public sealed class MainMenuController : MonoBehaviour
 {
     [Header("Scene New Game")]
     [Tooltip("Isi dengan nama scene prolog/scene permainan pertama.")]
-    [SerializeField] private string firstGameSceneName = "Prologue";
+    [SerializeField] private string firstGameSceneName = "Village Day";
 
     [Tooltip("Spawn ID awal. Boleh kosong jika posisi prefab Player sudah benar.")]
-    [SerializeField] private string firstSpawnId = "";
+    [SerializeField] private string firstSpawnId = "Home_Morning";
 
     [Header("Prefab Sistem Persistent")]
     [Tooltip(
@@ -87,6 +87,59 @@ public sealed class MainMenuController : MonoBehaviour
 
     private bool isBusy;
     private bool gameplaySystemsReady;
+    private int startDay = 1;
+
+    /// <summary>Loading dari main menu sampai layar transisinya hilang di scene gameplay.</summary>
+    public static bool IsTransitioning { get; private set; }
+
+    /// <summary>Menu Select Day: permainan baru langsung di pagi hari itu (DayJump).</summary>
+    public void StartAtDay(int day)
+    {
+        if (isBusy)
+        {
+            return;
+        }
+
+        PlayButtonSound();
+        pendingDay = Mathf.Clamp(day, 1, 7);
+
+        // Select Day memulai permainan baru dan menghapus save lama: minta konfirmasi
+        // yang sama dengan New Game supaya progres tidak hilang karena salah klik.
+        if (
+            GameProgressManager.Instance != null &&
+            GameProgressManager.Instance.HasValidSave() &&
+            newGameConfirmationPanel != null
+        )
+        {
+            CloseAllConfirmationPanels();
+            SetPanelActive(newGameConfirmationPanel, true);
+            return;
+        }
+
+        ConfirmNewGame();
+    }
+
+    // Hari yang dipakai ConfirmNewGame: 1 untuk New Game, 1-7 dari Select Day.
+    private int pendingDay = 1;
+
+    // Dipakai DaySelectMenu dan AboutMenu untuk menambah tombol dan jendelanya di Canvas.
+    internal Button ContinueButton => continueButton;
+    internal Button ExitButton => exitButton;
+
+    internal RectTransform MenuFrame
+    {
+        get
+        {
+            Transform menuCanvas = newGameButton != null ? newGameButton.transform.parent.parent : null;
+            return menuCanvas != null ? menuCanvas.Find("Medieval_MenuFrame") as RectTransform : null;
+        }
+    }
+
+    internal RectTransform[] BelowMenu => new[]
+    {
+        saveInfoText != null ? saveInfoText.rectTransform : null,
+        statusText != null ? statusText.rectTransform : null
+    };
 
     private void Awake()
     {
@@ -102,6 +155,15 @@ public sealed class MainMenuController : MonoBehaviour
         }
 
         RegisterButtonEvents();
+
+        // Menu Select Day (pindah hari + cheat One Hit) dan About. Objeknya sudah ada di
+        // Canvas scene ini (dibuat sekali saat scene dibuka di editor); bila belum, dibuat sekarang.
+        DaySelectMenu daySelect = GetComponent<DaySelectMenu>();
+        if (daySelect == null) daySelect = gameObject.AddComponent<DaySelectMenu>();
+        daySelect.Init(this);
+        AboutMenu about = GetComponent<AboutMenu>();
+        if (about == null) about = gameObject.AddComponent<AboutMenu>();
+        about.Init(this);
 
         SetPanelActive(newGameConfirmationPanel, false);
         SetPanelActive(exitConfirmationPanel, false);
@@ -141,6 +203,7 @@ public sealed class MainMenuController : MonoBehaviour
     private void OnDestroy()
     {
         UnregisterButtonEvents();
+        IsTransitioning = false;
     }
 
     public void OpenNewGame()
@@ -152,6 +215,7 @@ public sealed class MainMenuController : MonoBehaviour
 
         PlayButtonSound();
         CloseAllConfirmationPanels();
+        pendingDay = 1;
 
         if (
             GameProgressManager.Instance != null &&
@@ -173,6 +237,8 @@ public sealed class MainMenuController : MonoBehaviour
             return;
         }
 
+        startDay = pendingDay;
+        pendingDay = 1;
         PlayButtonSound();
         CloseAllConfirmationPanels();
 
@@ -182,8 +248,8 @@ public sealed class MainMenuController : MonoBehaviour
         )
         {
             ShowStatus(
-                $"Scene '{firstGameSceneName}' belum siap. " +
-                "Periksa nama scene dan Build Profiles."
+                $"Scene '{firstGameSceneName}' is not ready. " +
+                "Check the scene name and Build Profiles."
             );
 
             return;
@@ -205,6 +271,7 @@ public sealed class MainMenuController : MonoBehaviour
         }
 
         PlayButtonSound();
+        pendingDay = 1;
         SetPanelActive(newGameConfirmationPanel, false);
     }
 
@@ -226,7 +293,7 @@ public sealed class MainMenuController : MonoBehaviour
         )
         {
             ShowStatus(
-                "Save belum tersedia atau scene save belum ada di Build Profiles."
+                "No save found, or the saved scene is missing from Build Profiles."
             );
 
             RefreshContinueButton();
@@ -296,20 +363,21 @@ public sealed class MainMenuController : MonoBehaviour
     {
         if (string.IsNullOrWhiteSpace(sceneName))
         {
-            ShowStatus("Nama scene tujuan kosong.");
+            ShowStatus("The target scene name is empty.");
             yield break;
         }
 
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
             ShowStatus(
-                $"Scene '{sceneName}' belum dimasukkan ke Build Profiles."
+                $"Scene '{sceneName}' is not in Build Profiles."
             );
 
             yield break;
         }
 
         isBusy = true;
+        IsTransitioning = true;
         gameplaySystemsReady = false;
 
         SetMainButtonsInteractable(false);
@@ -341,18 +409,25 @@ public sealed class MainMenuController : MonoBehaviour
          */
         if (startNewGame)
         {
+            // New Game menghapus semua PlayerPrefs; cheat dari menu Select Day tetap.
+            bool oneHit = BattleCheats.OneHit;
             bool prepared =
                 GameProgressManager.Instance != null &&
                 GameProgressManager.Instance.PrepareNewGame(
                     firstGameSceneName,
                     firstSpawnId
                 );
+            BattleCheats.OneHit = oneHit;
+            if (prepared && startDay > 1)
+            {
+                DayJump.Apply(startDay);
+            }
 
             if (!prepared)
             {
                 ShowStatus(
-                    "New Game gagal mereset progres. " +
-                    "Periksa prefab PersistentGameSystems."
+                    "New Game could not reset progress. " +
+                    "Check the PersistentGameSystems prefab."
                 );
 
                 RestoreMenuAfterLoadingFailure();
@@ -414,7 +489,7 @@ public sealed class MainMenuController : MonoBehaviour
         if (loadOperation == null)
         {
             ShowStatus(
-                $"Unity gagal memulai loading scene '{sceneName}'."
+                $"Unity could not start loading scene '{sceneName}'."
             );
 
             RestoreMenuAfterLoadingFailure();
@@ -491,7 +566,7 @@ public sealed class MainMenuController : MonoBehaviour
             if (persistentSystemsPrefab == null)
             {
                 ShowStatus(
-                    "Persistent Systems Prefab belum diisi pada MainMenuController."
+                    "Persistent Systems Prefab is not assigned on MainMenuController."
                 );
 
                 yield break;
@@ -508,7 +583,7 @@ public sealed class MainMenuController : MonoBehaviour
             if (persistentPlayerRigPrefab == null)
             {
                 ShowStatus(
-                    "Persistent Player Rig Prefab belum diisi pada MainMenuController."
+                    "Persistent Player Rig Prefab is not assigned on MainMenuController."
                 );
 
                 yield break;
@@ -531,7 +606,7 @@ public sealed class MainMenuController : MonoBehaviour
         if (PersistentGameSystems.Instance == null)
         {
             ShowStatus(
-                "PersistentGameSystems gagal dibuat dari prefab."
+                "PersistentGameSystems could not be created from its prefab."
             );
 
             yield break;
@@ -540,7 +615,7 @@ public sealed class MainMenuController : MonoBehaviour
         if (InventoryManager.Instance == null)
         {
             ShowStatus(
-                "InventoryManager tidak ditemukan di Persistent Systems Prefab."
+                "InventoryManager was not found in the Persistent Systems Prefab."
             );
 
             yield break;
@@ -549,7 +624,7 @@ public sealed class MainMenuController : MonoBehaviour
         if (PersistentPlayerRig.Instance == null)
         {
             ShowStatus(
-                "PersistentPlayerRig gagal dibuat dari prefab."
+                "PersistentPlayerRig could not be created from its prefab."
             );
 
             yield break;
@@ -561,7 +636,7 @@ public sealed class MainMenuController : MonoBehaviour
         )
         {
             ShowStatus(
-                "Player Root atau Main Camera belum diisi pada prefab PersistentPlayerRig."
+                "Player Root or Main Camera is not assigned on the PersistentPlayerRig prefab."
             );
 
             yield break;
@@ -649,6 +724,7 @@ public sealed class MainMenuController : MonoBehaviour
     private void RestoreMenuAfterLoadingFailure()
     {
         isBusy = false;
+        IsTransitioning = false;
         SetMainButtonsInteractable(true);
         SetPanelActive(loadingPanel, false);
 
@@ -724,7 +800,7 @@ public sealed class MainMenuController : MonoBehaviour
         saveInfoText.text = hasSave
             ? $"Save terakhir: {saveData.sceneName}\n" +
               saveData.savedAtLocal
-            : "Belum ada save";
+            : "No save yet";
     }
 
     private void RegisterButtonEvents()
@@ -817,7 +893,7 @@ public sealed class MainMenuController : MonoBehaviour
         }
     }
 
-    private static void SetPanelActive(
+    private void SetPanelActive(
         GameObject panel,
         bool active
     )
@@ -825,6 +901,19 @@ public sealed class MainMenuController : MonoBehaviour
         if (panel != null)
         {
             panel.SetActive(active);
+        }
+
+        // Tombol utama disembunyikan selama jendela konfirmasi terbuka,
+        // supaya tidak tembus di balik jendelanya.
+        if (
+            (panel == newGameConfirmationPanel || panel == exitConfirmationPanel) &&
+            newGameButton != null
+        )
+        {
+            bool confirming =
+                (newGameConfirmationPanel != null && newGameConfirmationPanel.activeSelf) ||
+                (exitConfirmationPanel != null && exitConfirmationPanel.activeSelf);
+            newGameButton.transform.parent.gameObject.SetActive(!confirming);
         }
     }
 

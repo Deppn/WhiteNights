@@ -46,7 +46,7 @@ public abstract class ExpeditionInteractable : MonoBehaviour
             promptShown = true;
         }
 
-        if (CanUse && InteractPressedThisFrame())
+        if (CanUse && InteractionChoice.Pressed(this, prompt))
         {
             ClearPrompt();
             Use();

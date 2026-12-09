@@ -17,10 +17,12 @@ MonoBehaviour:
   - {fileID: 7331285474943253666, guid: 547196e1831cfa24f8a2fe229a7d7542, type: 3}
   - {fileID: 7331285474943253666, guid: 547196e1831cfa24f8a2fe229a7d7542, type: 3}
   formation:
-  - {x: -1.4480934, y: 0, z: 1.6862183}
-  - {x: 2.5944023, y: 0, z: 3.6839142}
-  formationScale: 1
+  - {x: -0.26644897, y: 0, z: 1.6594238}
+  - {x: 2.4090767, y: 0, z: 3.6881714}
+  formationScale: 0.58
   recommendedLevel: 0
+  levelBonus: 0
+  allowFlee: 1
   rewardCharmId: 
   storyStageAfterVictory: 0
   cutsceneAfterVictory: 

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Key Room1
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: room1
-  itemName: Item Baru
+  itemName: Room 1 Key
   description: 
   icon: {fileID: 0}
   canStack: 0

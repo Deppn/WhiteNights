@@ -59,6 +59,9 @@ public class PlayerWalk : MonoBehaviour
     Vector3 moveDir;
     Vector3 lastDir = Vector3.down;
 
+    /// <summary>ON: input gerak diabaikan (dipakai selama gerakan serangan field).</summary>
+    public bool LockMovement { get; set; }
+
     /// <summary>Arah hadap MC di dunia (dari arah gerak terakhir, mengikuti sisi kamera).</summary>
     public Vector3 FacingWorld
     {
@@ -70,6 +73,29 @@ public class PlayerWalk : MonoBehaviour
             world.y = 0f;
             return world.sqrMagnitude > 0.0001f ? world.normalized : Vector3.back;
         }
+    }
+
+    /// <summary>
+    /// Menghadapkan MC ke arah dunia tertentu, dibulatkan ke 4 arah animasi
+    /// (dipakai serangan field yang membidik simbol musuh).
+    /// </summary>
+    public void FaceWorld(Vector3 worldDirection)
+    {
+        worldDirection.y = 0f;
+        if (worldDirection.sqrMagnitude < 0.0001f) return;
+
+        Vector3 view = OctopathCamera.WorldToView(worldDirection.normalized);
+        lastDir = Mathf.Abs(view.x) > Mathf.Abs(view.z)
+            ? new Vector3(Mathf.Sign(view.x), 0f, 0f)
+            : new Vector3(0f, 0f, Mathf.Sign(view.z));
+
+        if (animator != null)
+        {
+            animator.SetFloat("MoveX", lastDir.x);
+            animator.SetFloat("MoveY", lastDir.z);
+        }
+
+        if (spriteRenderer != null && lastDir.x != 0f) spriteRenderer.flipX = lastDir.x > 0f;
     }
 
     private void Awake()
@@ -275,7 +301,10 @@ public class PlayerWalk : MonoBehaviour
          * kamera, jadi kontrol ikut berubah saat kamera pindah sisi.
          */
         moveDir = new Vector3(x, 0, z).normalized;
-        bool isRunning = Input.GetKey(KeyCode.LeftShift);
+        // Serangan field (FieldStrike) menahan langkah sebentar; gravitasi tetap jalan.
+        if (LockMovement) moveDir = Vector3.zero;
+        // Shift berlari; dengan Always Run (menu Pause > Settings) Shift berjalan.
+        bool isRunning = Input.GetKey(KeyCode.LeftShift) != GameSettings.AlwaysRun;
 
         float speedParam = 0f;
 
@@ -341,6 +370,14 @@ public class PlayerWalk : MonoBehaviour
 
     private void OnDisable()
     {
+        moveDir = Vector3.zero;
         verticalVelocity = 0f;
+
+        // Conversations disable movement before showing their first line.
+        // Clear locomotion too, so the sprite cannot keep running in place.
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", 0f);
+        }
     }
 }

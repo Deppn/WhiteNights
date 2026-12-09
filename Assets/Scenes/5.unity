@@ -362,8 +362,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: BAIT 1 / 8
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1566,8 +1566,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Chant Typing
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  m_sharedMaterial: {fileID: -324033036642027818, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  m_sharedMaterial: {fileID: -936007804672138558, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2719,8 +2719,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Cahaya menuntun langkahku pulang.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3498,8 +3498,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Ketik mantra persis seperti teks di atas.
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4836,8 +4836,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u200B"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8340,8 +8340,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: WPM 0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8499,8 +8499,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: AKURASI 100.0%
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8768,8 +8768,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  m_sharedMaterial: {fileID: -324033036642027818, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  m_sharedMaterial: {fileID: -936007804672138558, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -12405,8 +12405,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Ketik mantra di sini...
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -17921,8 +17921,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: WAKTU 75.0
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
-  m_sharedMaterial: {fileID: 6686929624564997178, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
+  m_sharedMaterial: {fileID: -911018146431082623, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

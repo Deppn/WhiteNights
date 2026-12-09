@@ -29,7 +29,7 @@ public class LockPickingMinigame :
 
     [SerializeField]
     private string minigameDisplayName =
-        "Pick the Lock";
+        "Tobin's Old Lock";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -60,7 +60,7 @@ public class LockPickingMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Gembok berhasil dibuka.";
+        "The padlock is open.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -183,7 +183,7 @@ public class LockPickingMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Pick the Lock";
+        "[F] Pick Tobin's lock";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -367,7 +367,7 @@ public class LockPickingMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -377,7 +377,7 @@ public class LockPickingMinigame :
             if (!HasRequiredSceneReferences())
             {
                 ShowNotification(
-                    "Referensi UI Pick the Lock belum lengkap."
+                    "Pick the Lock UI references are incomplete."
                 );
                 return;
             }
@@ -389,7 +389,7 @@ public class LockPickingMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
             return;
         }
@@ -433,12 +433,12 @@ public class LockPickingMinigame :
     {
         if (completed)
         {
-            return "Gembok ini sudah terbuka.";
+            return "This padlock is already open.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk mencoba membuka gembok.";
+            return "Press F to try the padlock.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -452,13 +452,13 @@ public class LockPickingMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName}, lalu tekan Use " +
-                "untuk mencoba membuka gembok.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                "to try the padlock.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -468,40 +468,40 @@ public class LockPickingMinigame :
     {
         if (completed)
         {
-            resultMessage = "Gembok ini sudah terbuka.";
+            resultMessage = "This padlock is already open.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (!HasRequiredSceneReferences())
         {
             resultMessage =
-                "Referensi UI Pick the Lock belum lengkap.";
+                "Pick the Lock UI references are incomplete.";
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai minigame ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this minigame.";
             return false;
         }
 
@@ -509,7 +509,7 @@ public class LockPickingMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -521,7 +521,7 @@ public class LockPickingMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -534,7 +534,7 @@ public class LockPickingMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -560,8 +560,8 @@ public class LockPickingMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Pick the Lock segera dimulai.";
+            $"Used {requiredStartItem.itemName}. " +
+            "Pick the Lock is starting.";
         return true;
     }
 
@@ -611,7 +611,7 @@ public class LockPickingMinigame :
             gameplayActive = true;
 
             SetFeedback(
-                "Klik PICK saat jarum melewati pin.",
+                "Click PICK as the needle passes a pin.",
                 Color.white
             );
 
@@ -629,7 +629,7 @@ public class LockPickingMinigame :
                 onAttemptFailed?.Invoke();
 
                 SetFeedback(
-                    "WAKTU HABIS — DIULANG",
+                    "TIME'S UP. RETRYING",
                     new Color(1f, 0.35f, 0.35f)
                 );
 
@@ -662,7 +662,7 @@ public class LockPickingMinigame :
 
         if (countdownText != null)
         {
-            countdownText.text = "MULAI!";
+            countdownText.text = "START!";
         }
 
         yield return new WaitForSecondsRealtime(0.45f);
@@ -885,7 +885,7 @@ public class LockPickingMinigame :
         if (won)
         {
             SetFeedback(
-                "GEMBOK TERBUKA!",
+                "UNLOCKED!",
                 new Color(0.45f, 1f, 0.55f)
             );
         }
@@ -933,7 +933,7 @@ public class LockPickingMinigame :
         string resultMessage =
             rewardGranted && rewardItem != null
                 ? completionMessage +
-                    $" Hadiah: {rewardItem.itemName} " +
+                    $" Reward: {rewardItem.itemName} " +
                     $"x{rewardAmount}."
                 : completionMessage;
 

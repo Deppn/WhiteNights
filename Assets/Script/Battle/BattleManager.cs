@@ -301,13 +301,44 @@ public class BattleManager : MonoBehaviour
         }
 
         AnnounceAdvantage();
-        StartCoroutine(turnOrderMode == TurnOrderMode.Speed ? SpeedRoundRoutine() : RoundRoutine());
+        AudioDirector.Play("battle_start");
+        StartCoroutine(BeginRoundsRoutine());
+    }
+
+    // First Strike (MC menyerang simbol di field): musuh biasa langsung kena
+    // pukulan pembuka sebesar persentase HP maksimumnya, tidak sampai kalah.
+    // Bos (punya fase) hanya kena keuntungan giliran dan Glow.
+    public static float FirstStrikeOpeningDamage => BattleRules.Current.firstStrikeOpeningDamage;
+
+    private IEnumerator BeginRoundsRoutine()
+    {
+        if (Advantage == BattleAdvantage.PlayerFirst)
+        {
+            yield return new WaitForSeconds(0.6f);
+            bool any = false;
+            foreach (EnemyBattle enemy in enemies)
+            {
+                if (enemy == null || enemy.IsDead || enemy.HasPhases) continue;
+                int damage = Mathf.Min(Mathf.Max(1, Mathf.CeilToInt(enemy.maxHP * FirstStrikeOpeningDamage)), enemy.CurrentHP - 1);
+                if (damage <= 0) continue;
+                enemy.TakeDamage(damage);
+                any = true;
+            }
+
+            if (any)
+            {
+                AudioDirector.Play("hit_heavy");
+                yield return new WaitForSeconds(0.5f);
+            }
+        }
+
+        yield return turnOrderMode == TurnOrderMode.Speed ? SpeedRoundRoutine() : RoundRoutine();
     }
 
     private void AnnounceAdvantage()
     {
         string text =
-            Advantage == BattleAdvantage.PlayerFirst ? "First Strike! The party moves first." :
+            Advantage == BattleAdvantage.PlayerFirst ? "First Strike! The party moves first and lands an opening blow." :
             Advantage == BattleAdvantage.EnemyFirst ? "Ambushed! The enemies move first." :
             null;
 
@@ -393,6 +424,117 @@ public class BattleManager : MonoBehaviour
     }
 
     // -------------------
+    // Fury: battle yang berlarut membuat musuh makin ganas
+    // -------------------
+    public static int FuryFromRound => BattleRules.Current.furyFromRound;
+    public static float FuryPerRound => BattleRules.Current.furyPerRound;
+    public static float FuryMax => BattleRules.Current.furyMax;
+
+    // Pengali damage musuh: x1 sampai ronde 4, lalu +10% tiap ronde (maks x2).
+    public float EnemyFury => FuryAt(roundNumber);
+
+    public static float FuryAt(int round) =>
+        round < FuryFromRound ? 1f : 1f + Mathf.Min(FuryMax, FuryPerRound * (round - FuryFromRound + 1));
+
+    private void AnnounceFury()
+    {
+        // Bos berfase (Dream Dragon) punya Enrage/Frenzy sendiri dan tidak ikut Fury.
+        if (roundNumber < FuryFromRound || !enemies.Exists(e => e != null && !e.IsDead && !e.HasPhases)) return;
+
+        int percent = Mathf.RoundToInt((EnemyFury - 1f) * 100f);
+        AudioDirector.Play("fury", roundNumber == FuryFromRound ? 1f : 0.6f);
+        if (GameHUD.Instance != null)
+        {
+            GameHUD.Instance.ShowNotification(roundNumber == FuryFromRound
+                ? $"The enemies grow furious! Damage +{percent}% and rising each round."
+                : $"Fury: enemy damage +{percent}%");
+        }
+
+        foreach (EnemyBattle e in enemies)
+        {
+            if (e != null && !e.IsDead && !e.HasPhases) BattleHitReaction.For(e).Label($"Fury +{percent}%", new Color(1f, 0.45f, 0.35f));
+        }
+    }
+
+    // -------------------
+    // Flee: kabur dari simbol musuh biasa (BattleState.canFlee)
+    // -------------------
+    private int fleeAttempts;
+
+    public bool CanFlee => BattleState.canFlee && !battleEnded;
+
+    // 45% dasar, +15% tiap percobaan gagal, +/-5% per selisih level rata-rata
+    // party dengan musuh terkuat; First Strike di ronde 1 +25%, Ambushed -15%.
+    public static float FleeBaseChance => BattleRules.Current.fleeBaseChance;
+    public float FleeChance
+    {
+        get
+        {
+            float partyLevel = 0f;
+            int counted = 0;
+            foreach (PlayerBattle member in party)
+            {
+                if (member == null || member.Level <= 0) continue;
+                partyLevel += member.Level;
+                counted++;
+            }
+
+            int enemyLevel = 0;
+            foreach (EnemyBattle e in enemies)
+            {
+                if (e != null && !e.IsDead) enemyLevel = Mathf.Max(enemyLevel, e.Level);
+            }
+
+            float chance = FleeBaseChance + 0.15f * fleeAttempts;
+            if (counted > 0 && enemyLevel > 0) chance += 0.05f * (partyLevel / counted - enemyLevel);
+            if (roundNumber <= 1 && Advantage == BattleAdvantage.PlayerFirst) chance += 0.25f;
+            if (roundNumber <= 1 && Advantage == BattleAdvantage.EnemyFirst) chance -= 0.15f;
+            return Mathf.Clamp(chance, 0.2f, 0.95f);
+        }
+    }
+
+    public void TryFlee()
+    {
+        if (!CanAct() || !CanFlee) return;
+
+        turnState = ActorTurnState.Resolving;
+        StartCoroutine(FleeRoutine());
+    }
+
+    private IEnumerator FleeRoutine()
+    {
+        PlayerBattle actor = CurrentActor;
+        bool escaped = Random.value < FleeChance;
+        fleeAttempts++;
+
+        if (!escaped)
+        {
+            BattleHitReaction.For(actor).Label("Couldn't escape!", new Color(0.95f, 0.55f, 0.45f));
+            yield return new WaitForSeconds(0.8f);
+            endTurnRequested = true;
+            turnState = ActorTurnState.Done;
+            yield break;
+        }
+
+        battleEnded = true;
+        BattleHitReaction.For(actor).Label("Escaped!", new Color(0.65f, 0.85f, 1f));
+        AudioDirector.Play("flee");
+        FindAnyObjectByType<BattleUIController>()?.HideCommandPanels();
+
+        // HP tetap seperti saat kabur; tidak ada EXP, charm, maupun Afterglow.
+        PartyProgress.SaveHp(party);
+        AreaVisit.MarkFled(BattleState.currentTriggerID);
+        yield return new WaitForSeconds(0.9f);
+
+        BattleState.battleStarting = false;
+        BattleState.activeEncounter = null;
+        BattleState.activeAdvantage = BattleAdvantage.Normal;
+        BattleState.canFlee = false;
+        BattleState.activeLevelBonus = 0;
+        LoadReturnScene();
+    }
+
+    // -------------------
     // Lanternworks: hanya Ivo (karakter utama, pembawa lentera)
     // -------------------
     public bool CanUseLanternworks =>
@@ -420,6 +562,7 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator BrightenRoutine(LanternFrame frame)
     {
+        AudioDirector.Play("brighten");
         yield return Lantern.BrightenRoutine(frame);
         yield return new WaitForSeconds(afterActionDelay);
 
@@ -429,6 +572,7 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator InstallRoutine(LanternCharm charm)
     {
+        AudioDirector.Play("install");
         Lantern.Install(charm);
         yield return new WaitForSeconds(afterActionDelay + 0.4f);
 
@@ -605,6 +749,7 @@ public class BattleManager : MonoBehaviour
             RebuildTurnOrder();
             Lantern.BeginRound(roundNumber, roundNumber == 1 ? Advantage : BattleAdvantage.Normal);
             onRoundStarted?.Invoke(roundNumber);
+            AnnounceFury();
 
             // Disergap: di ronde pertama musuh bertindak sebelum party.
             bool enemiesFirst = roundNumber == 1 && Advantage == BattleAdvantage.EnemyFirst;
@@ -665,6 +810,7 @@ public class BattleManager : MonoBehaviour
             RebuildPartyOrderFromTimeline();
             Lantern.BeginRound(roundNumber, roundNumber == 1 ? Advantage : BattleAdvantage.Normal);
             onRoundStarted?.Invoke(roundNumber);
+            AnnounceFury();
 
             for (currentTurnIndex = 0; currentTurnIndex < timeline.Count; currentTurnIndex++)
             {
@@ -789,8 +935,11 @@ public class BattleManager : MonoBehaviour
         {
             if (!Lantern.CanAffordAnything(member))
             {
-                BattleHitReaction.For(member).Label("Out of Glow", new Color(0.75f, 0.72f, 0.66f));
-                yield return new WaitForSeconds(first ? 0.9f : 0.5f);
+                BattleHitReaction.For(member).Label(member.characterName + ": Out of Glow", new Color(0.75f, 0.72f, 0.66f));
+                var ui = FindAnyObjectByType<BattleUIController>();
+                if (ui != null && ui.turnLabelText != null)
+                    ui.turnLabelText.text = member.characterName + " - no Glow. End Turn earlier to save energy for allies.";
+                yield return new WaitForSeconds(first ? 2f : 0.5f);
                 break;
             }
 
@@ -821,6 +970,12 @@ public class BattleManager : MonoBehaviour
             while (turnState == ActorTurnState.Resolving && !battleEnded)
             {
                 yield return null;
+            }
+
+            // Gagal kabur menghabiskan giliran karakter ini.
+            if (endTurnRequested)
+            {
+                break;
             }
         }
 
@@ -879,6 +1034,10 @@ public class BattleManager : MonoBehaviour
     private IEnumerator SpecificSkillRoutine(SkillData skill)
     {
         PlayerBattle actor = CurrentActor;
+        if (skill != null && !skill.isBasicAttack)
+        {
+            AudioDirector.Play(actor != null && actor.role == PartyRole.MC ? "lantern_skill" : "skill");
+        }
 
         // Batas once-per-battle dicatat begitu skill dipakai. Skill tidak
         // memakai QTE lagi; QTE hanya untuk bertahan dari serangan musuh.
@@ -929,7 +1088,7 @@ public class BattleManager : MonoBehaviour
             if (GameHUD.Instance != null)
             {
                 GameHUD.Instance.ShowNotification(
-                    (skill != null ? skill.skillName : "Skill") + " gagal!"
+                    (skill != null ? skill.skillName : "Skill") + " failed!"
                 );
             }
 
@@ -943,6 +1102,7 @@ public class BattleManager : MonoBehaviour
     private IEnumerator DefendRoutine()
     {
         // Defend: damage masuk -30% sampai giliran karakter ini berikutnya.
+        AudioDirector.Play("defend");
         CurrentActor.Defend();
 
         yield return new WaitForSeconds(afterActionDelay + 0.4f);
@@ -1057,6 +1217,34 @@ public class BattleManager : MonoBehaviour
             yield break;
         }
 
+        // Bos dengan serangan khusus (Darius): giliran ini mungkin minigame, bukan QTE.
+        if (actor.HasSpecials)
+        {
+            BossSpecial special = actor.NextSpecial();
+            if (special != BossSpecial.HammerQte && BossSpecialUI.Active != null)
+            {
+                yield return BossSpecialRoutine(actor, special);
+                yield break;
+            }
+        }
+
+        // Bos rahasia: QTE beruntun dalam satu giliran, tiap QTE satu serangan.
+        if (actor.qteBarrage > 1 && action.HasQte && DefensiveQteUI.Active != null)
+        {
+            for (int strike = 0; strike < actor.qteBarrage; strike++)
+            {
+                victims = BuildEnemyVictimList();
+                if (victims.Count == 0 || actor.IsDead) yield break;
+
+                bool guarded = false;
+                yield return DefensiveQteUI.Active.Run(action.move, actor, success => guarded = success);
+                actor.UseMove(action.move, victims, guarded ? PlayerBattle.QteGuardMultiplier : 1f);
+                yield return WaitForAction(() => actor.IsActing);
+            }
+
+            yield break;
+        }
+
         // QTE bertahan sebelum serangan mengenai sasaran; satu hasil berlaku
         // untuk semua hit dan sasaran serangan ini.
         float damageTaken = 1f;
@@ -1087,7 +1275,7 @@ public class BattleManager : MonoBehaviour
     // Falling Shelves (proposal subbab 3.1.2.5.1): tiap benturan dalam
     // minigame mengurangi HP semua yang berdiri 10% HP maksimum (dibulatkan
     // ke atas); HP boleh mencapai 0.
-    public const float FallingShelfPercent = 10f;
+    public static float FallingShelfPercent => BattleRules.Current.fallingShelfPercent;
 
     // Dream Dragon berganti fase (FSM Gambar 3.18): giliran ini dipakai untuk
     // raungan, dan saat pertama masuk fase 2 rak di sekitar arena runtuh.
@@ -1110,6 +1298,36 @@ public class BattleManager : MonoBehaviour
         {
             yield return FallingShelvesUI.Active.Play(ApplyFallingShelfHit, null);
         }
+    }
+
+    // Serangan besar bos: judulnya muncul di atas bos, lalu minigame (Deadline Swarm / Pop Quiz).
+    // Tiap kena di minigame hanya mengurangi sedikit HP (EnemyBattle.specialHitPercent).
+    private IEnumerator BossSpecialRoutine(EnemyBattle actor, BossSpecial special)
+    {
+        BattleCamera.Action(actor, true);
+        BattleHitReaction.For(actor).Label(BossSpecialUI.TitleOf(special) + "!", new Color(1f, 0.47f, 0.42f));
+        AudioDirector.Play("enemy_charge");
+        yield return new WaitForSeconds(enemyChargeDuration * 0.6f);
+
+        // Potret cut-in memakai sprite bos yang sedang tampil.
+        SpriteRenderer bossSprite = actor.GetComponentInChildren<SpriteRenderer>();
+        yield return BossSpecialUI.Active.Play(special, bossSprite != null ? bossSprite.sprite : null, () => ApplyBossSpecialHit(actor));
+        BattleCamera.Home();
+    }
+
+    // Satu kena di minigame serangan khusus. False = seluruh tim sudah ber-HP 0.
+    public bool ApplyBossSpecialHit(EnemyBattle actor)
+    {
+        float percent = actor != null ? actor.specialHitPercent : 4f;
+        foreach (PlayerBattle member in party)
+        {
+            if (member != null && member.HasOwnHp && !member.IsDead)
+            {
+                member.LoseHp(Mathf.Max(1, Mathf.CeilToInt(member.maxHP * percent / 100f)));
+            }
+        }
+
+        return party.Exists(p => p != null && p.HasOwnHp && !p.IsDead);
     }
 
     // Satu benturan rak/berkas. False = seluruh tim sudah ber-HP 0.
@@ -1141,6 +1359,8 @@ public class BattleManager : MonoBehaviour
             Lantern.CommitVictory();
             LastExpResult = AwardVictoryExp();
             LastCharmFound = Lanternworks.GrantBattleCharm(BattleState.activeEncounter?.rewardCharmId);
+            // Popup "New Lantern Charm" muncul begitu kembali ke field.
+            ItemPickupPopup.QueueCharmAfterBattle(LastCharmFound);
             onEnemiesDefeated?.Invoke();
             StartCoroutine(HandleVictoryRoutine());
         }
@@ -1216,6 +1436,7 @@ public class BattleManager : MonoBehaviour
     private IEnumerator HandleVictoryRoutine()
     {
         Debug.Log("Semua musuh kalah.");
+        AudioDirector.Play("victory");
 
         // Biarkan benturan terakhir terlihat, lalu kamera berputar mengelilingi party.
         yield return new WaitForSeconds(0.8f);
@@ -1266,8 +1487,10 @@ public class BattleManager : MonoBehaviour
         BattleState.battleStarting = false;
         BattleState.activeEncounter = null;
         BattleState.activeAdvantage = BattleAdvantage.Normal;
+        BattleState.canFlee = false;
+        BattleState.activeLevelBonus = 0;
 
-        SceneManager.LoadScene(BattleState.returnScene);
+        LoadReturnScene();
     }
 
     private Vector3 PartyCenter()
@@ -1339,6 +1562,61 @@ public class BattleManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    // Kalah lalu mundur dengan HP penuh (Rest), mencegah buntu saat HP party habis
+    // (tidak ada heal setelah menang). Dari Forest/Vault: keluar ke pintu masuk Vault,
+    // ekspedisi dan party tetap berjalan sehingga bisa langsung masuk lagi. Di tempat
+    // lain: pulang ke rumah Ivo, malam ini belum selesai.
+    // Kembali ke scene field asal battle. Bila asalnya tidak diketahui (mis. Continue
+    // dari save lama yang menunjuk scene battle), pulang ke tujuan Retreat supaya
+    // pemain tidak tertahan di layar battle.
+    private static void LoadReturnScene()
+    {
+        string scene = BattleState.returnScene;
+        if (string.IsNullOrWhiteSpace(scene) || BattleState.IsBattleScene(scene) || !Application.CanStreamedLevelBeLoaded(scene))
+        {
+            BattleState.hasPendingReturnPosition = false;
+            BattleState.hasCameraView = false;
+            if (PersistentPlayerRig.Instance != null) PersistentPlayerRig.Instance.QueueSpawn(RetreatSpawnId);
+            scene = RetreatScene;
+        }
+
+        SceneManager.LoadScene(scene);
+    }
+
+    public static string RetreatScene => BattleRules.Current.retreatScene;
+    public static string RetreatSpawnId => BattleRules.Current.retreatSpawnId;
+
+    public static bool RetreatsToEntrance => FloorChoiceMenu.IsExpeditionScene(BattleState.returnScene);
+
+    public void Retreat()
+    {
+        Time.timeScale = 1f;
+        BattleState.battleStarting = false;
+        BattleState.activeEncounter = null;
+        BattleState.activeAdvantage = BattleAdvantage.Normal;
+        BattleState.pendingCutsceneId = null;
+        BattleState.canFlee = false;
+        BattleState.activeLevelBonus = 0;
+        BattleState.hasPendingReturnPosition = false;
+
+        PartyProgress.RestAll();
+        string scene = RetreatScene, spawnId = RetreatSpawnId;
+        if (RetreatsToEntrance)
+        {
+            scene = FloorChoiceMenu.EntranceScene;
+            spawnId = FloorChoiceMenu.EntranceSpawn;
+        }
+        else
+        {
+            ExpeditionFlow.Retreat();
+        }
+
+        if (!ScenePortal.TravelTo(scene, spawnId, null, this))
+        {
+            SceneManager.LoadScene(scene);
+        }
+    }
+
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
@@ -1346,6 +1624,8 @@ public class BattleManager : MonoBehaviour
         BattleState.activeEncounter = null;
         BattleState.activeAdvantage = BattleAdvantage.Normal;
         BattleState.pendingCutsceneId = null;
+        BattleState.canFlee = false;
+        BattleState.activeLevelBonus = 0;
 
         SceneManager.LoadScene("Mainmenu");
     }

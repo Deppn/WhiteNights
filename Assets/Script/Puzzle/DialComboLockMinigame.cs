@@ -22,7 +22,7 @@ public class DialComboLockMinigame :
 
     [SerializeField]
     private string minigameDisplayName =
-        "Kunci Kombinasi";
+        "Post Office Safe";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -53,7 +53,7 @@ public class DialComboLockMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Kombinasi yang tepat berhasil ditemukan. Mekanisme terbuka.";
+        "You found the right combination. The mechanism opens.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -99,6 +99,17 @@ public class DialComboLockMinigame :
     private List<int> correctCombination =
         new List<int> { 0, 0, 0, 0 };
 
+    [Header("Catatan Kode")]
+    [Tooltip("ON: catatan berisi simbol yang benar tampil di atas dial (catatan di meja pemilik brankas). Tanpa petunjuk lain di scene, pemain tidak bisa menebak kodenya.")]
+    [SerializeField]
+    private bool showCodeNote = true;
+
+    [SerializeField]
+    private string codeNoteFeedback =
+        "Odell's note: turn each dial to the symbol drawn above it.";
+
+    private GameObject codeNote;
+
     [Header("HUD Opsional")]
     [SerializeField]
     private TMP_Text feedbackText;
@@ -115,7 +126,7 @@ public class DialComboLockMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Buka kunci kombinasi";
+        "[F] Open the combination lock";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -284,7 +295,7 @@ public class DialComboLockMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -294,7 +305,7 @@ public class DialComboLockMinigame :
             if (!HasRequiredSceneReferences())
             {
                 ShowNotification(
-                    "Referensi UI Kunci Kombinasi belum lengkap."
+                    "Combination Lock UI references are incomplete."
                 );
                 return;
             }
@@ -306,7 +317,7 @@ public class DialComboLockMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
             return;
         }
@@ -349,12 +360,12 @@ public class DialComboLockMinigame :
     {
         if (completed)
         {
-            return "Kunci kombinasi ini sudah terbuka.";
+            return "This combination lock is already open.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk mencoba kunci kombinasi.";
+            return "Press F to try the combination lock.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -368,13 +379,13 @@ public class DialComboLockMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName}, lalu tekan Use " +
-                "untuk mencoba kunci kombinasi.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                "to try the combination lock.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -384,40 +395,40 @@ public class DialComboLockMinigame :
     {
         if (completed)
         {
-            resultMessage = "Kunci kombinasi ini sudah terbuka.";
+            resultMessage = "This combination lock is already open.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (!HasRequiredSceneReferences())
         {
             resultMessage =
-                "Referensi UI Kunci Kombinasi belum lengkap.";
+                "Combination Lock UI references are incomplete.";
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai minigame ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this minigame.";
             return false;
         }
 
@@ -425,7 +436,7 @@ public class DialComboLockMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -437,7 +448,7 @@ public class DialComboLockMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -450,7 +461,7 @@ public class DialComboLockMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -476,8 +487,8 @@ public class DialComboLockMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Kunci kombinasi segera terbuka.";
+            $"Used {requiredStartItem.itemName}. " +
+            "Opening the combination lock.";
         return true;
     }
 
@@ -520,7 +531,9 @@ public class DialComboLockMinigame :
         BuildDials();
         RandomizeDials();
         SetFeedback(
-            "Putar tiap dial sampai simbolnya sesuai petunjuk.",
+            showCodeNote
+                ? codeNoteFeedback
+                : "Turn each dial until its symbol matches the clue.",
             Color.white
         );
 
@@ -547,6 +560,62 @@ public class DialComboLockMinigame :
             dialInstance.gameObject.SetActive(true);
             dialInstance.Setup(symbolSet, 0, OnDialChanged);
             dialInstances.Add(dialInstance);
+        }
+
+        if (showCodeNote)
+        {
+            BuildCodeNote();
+        }
+    }
+
+    // Satu baris simbol yang benar di atas dial, sejajar dengan setiap dial.
+    private void BuildCodeNote()
+    {
+        if (codeNote != null)
+        {
+            Destroy(codeNote);
+        }
+
+        if (dialParent == null || dialParent.parent == null)
+        {
+            return;
+        }
+
+        codeNote = new GameObject("CodeNote", typeof(RectTransform));
+        var note = (RectTransform)codeNote.transform;
+        note.SetParent(dialParent.parent, false);
+        note.anchorMin = dialParent.anchorMin;
+        note.anchorMax = dialParent.anchorMax;
+        note.pivot = new Vector2(0.5f, 0.5f);
+        note.sizeDelta = new Vector2(dialParent.rect.width, 46f);
+        note.anchoredPosition = dialParent.anchoredPosition + new Vector2(0f, dialParent.rect.height * 0.5f + 34f);
+
+        var source = dialParent.GetComponent<HorizontalLayoutGroup>();
+        var layout = codeNote.AddComponent<HorizontalLayoutGroup>();
+        layout.spacing = source != null ? source.spacing : 0f;
+        layout.padding = source != null ? source.padding : new RectOffset();
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = false;
+        layout.childForceExpandHeight = false;
+
+        float dialWidth = dialPrefab != null ? ((RectTransform)dialPrefab.transform).rect.width : 120f;
+        for (int i = 0; i < correctCombination.Count; i++)
+        {
+            int index = correctCombination[i];
+            if (index < 0 || index >= symbolSet.Count) continue;
+            var icon = new GameObject("NoteSymbol_" + i, typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            icon.transform.SetParent(note, false);
+            var image = icon.GetComponent<Image>();
+            image.sprite = symbolSet[index];
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            // Seperti coretan tinta di kertas: sedikit pudar.
+            image.color = new Color(1f, 0.93f, 0.78f, 0.85f);
+            var element = icon.GetComponent<LayoutElement>();
+            element.preferredWidth = Mathf.Max(40f, dialWidth);
+            element.preferredHeight = 42f;
         }
     }
 
@@ -587,7 +656,7 @@ public class DialComboLockMinigame :
         if (IsCombinationCorrect())
         {
             SetFeedback(
-                "KOMBINASI TEPAT!",
+                "COMBINATION FOUND!",
                 new Color(0.45f, 1f, 0.55f)
             );
             puzzleSolvedThisAttempt = true;
@@ -673,7 +742,7 @@ public class DialComboLockMinigame :
         string resultMessage =
             rewardGranted && rewardItem != null
                 ? completionMessage +
-                    $" Hadiah: {rewardItem.itemName} " +
+                    $" Reward: {rewardItem.itemName} " +
                     $"x{rewardAmount}."
                 : completionMessage;
 

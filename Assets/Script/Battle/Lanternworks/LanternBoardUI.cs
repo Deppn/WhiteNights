@@ -7,7 +7,8 @@ using UnityEngine.UI;
 // ke bawah berisi charm beserta tokennya (Spark, Flame, Blaze), bonus slot
 // yang tercetak di frame, dan Flare di dasar kolom. Hanya tampilan; aksinya
 // tetap lewat panel Brighten/Install. Tampil di atas Glow Meter selama panel
-// itu terbuka.
+// itu terbuka. Token digambar sebagai api (Spark kecil pucat, Flame oranye, Blaze
+// merah besar) yang bergoyang pelan; legenda di bawah papan menjelaskan artinya.
 [DisallowMultipleComponent]
 public sealed class LanternBoardUI : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public sealed class LanternBoardUI : MonoBehaviour
     private const float SlotHeight = 46f;
     private const float SlotGap = 6f;
     private const float FooterHeight = 22f;
+    private const float LegendHeight = 24f;
 
     private sealed class SlotView
     {
@@ -28,6 +30,7 @@ public sealed class LanternBoardUI : MonoBehaviour
         public TMP_Text name;
         public TMP_Text bonus;
         public TMP_Text blaze;
+        public Image blazeIcon;
         public Image[] pips;
     }
 
@@ -48,13 +51,23 @@ public sealed class LanternBoardUI : MonoBehaviour
     private static readonly Color BlazeColor = new Color(0.93f, 0.42f, 0.36f);
     private static readonly Color PipEmpty = new Color(0.2f, 0.2f, 0.26f, 0.9f);
 
+    private const float TokenSize = 21f;
+
+    // Sprite api dari tema (token_*); bila tema belum punya, kembali ke kotak berwarna.
+    private static Sprite sparkSprite, flameSprite, blazeSprite, emptySprite;
+
     private RectTransform root;
+    private RectTransform legend;
     private readonly ColumnView[] columns = new ColumnView[Columns];
 
     public void Init(Transform canvas, TMP_FontAsset font)
     {
         Sprite panelSprite = BattleLanternUI.FindSprite(canvas, "ui_panel");
         Sprite slotSprite = BattleLanternUI.FindSprite(canvas, "ui_slot");
+        sparkSprite = MedievalUITheme.Resolve("token_spark");
+        flameSprite = MedievalUITheme.Resolve("token_flame");
+        blazeSprite = MedievalUITheme.Resolve("token_blaze");
+        emptySprite = MedievalUITheme.Resolve("token_flame_empty");
 
         root = NewImage("LanternBoard", canvas, panelSprite, panelSprite != null ? Color.white : new Color(0.06f, 0.07f, 0.12f, 0.94f));
         root.anchorMin = root.anchorMax = new Vector2(1f, 0f);
@@ -85,7 +98,58 @@ public sealed class LanternBoardUI : MonoBehaviour
             columns[c] = column;
         }
 
+        BuildLegend(font);
         root.gameObject.SetActive(false);
+    }
+
+    // (api pucat) Spark  (api oranye) Flame  (api merah) BLAZE = 3 Flames: +1 Glow every round  ·  Gold name = Pulse
+    private void BuildLegend(TMP_FontAsset font)
+    {
+        var go = new GameObject("Legend", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+        legend = (RectTransform)go.transform;
+        legend.SetParent(root, false);
+        legend.anchorMin = new Vector2(0f, 0f);
+        legend.anchorMax = new Vector2(1f, 0f);
+        legend.pivot = new Vector2(0.5f, 0f);
+        legend.offsetMin = new Vector2(Pad + 4f, Pad - 2f);
+        legend.offsetMax = new Vector2(-Pad, Pad - 2f + LegendHeight - 6f);
+        var layout = go.GetComponent<HorizontalLayoutGroup>();
+        layout.spacing = 5f;
+        layout.childAlignment = TextAnchor.MiddleLeft;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = false;
+        layout.childForceExpandHeight = false;
+
+        LegendToken(sparkSprite, SparkColor);
+        LegendText(font, "Spark", Warm, 8f);
+        LegendToken(flameSprite, FlameColor);
+        LegendText(font, "Flame", Warm, 8f);
+        LegendToken(blazeSprite, BlazeColor);
+        LegendText(font, "<color=#E8746C><b>BLAZE</b></color> = 3 Flames: +1 Glow every round", Warm, 12f);
+        LegendText(font, "<color=#FFD166>Gold name</color> = fires on Brighten", Warm, 0f);
+    }
+
+    private void LegendToken(Sprite sprite, Color fallback)
+    {
+        float size = sprite != null ? 17f : 11f;
+        RectTransform key = NewImage("Key", legend, sprite != null ? sprite : BattleLanternUI.WhiteSprite(), sprite != null ? Color.white : fallback);
+        var element = key.gameObject.AddComponent<LayoutElement>();
+        element.preferredWidth = element.minWidth = size;
+        element.preferredHeight = element.minHeight = size;
+    }
+
+    private void LegendText(TMP_FontAsset font, string text, Color color, float gapAfter)
+    {
+        TMP_Text label = BattleLanternUI.MakeText("KeyText", legend, font, text, 12, FontStyles.Normal, color);
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        if (gapAfter > 0f)
+        {
+            var gap = new GameObject("Gap", typeof(RectTransform), typeof(LayoutElement));
+            gap.transform.SetParent(legend, false);
+            gap.GetComponent<LayoutElement>().preferredWidth = gapAfter;
+        }
     }
 
     private static float SlotTop(int slot) => -Pad - HeaderHeight - slot * (SlotHeight + SlotGap);
@@ -106,12 +170,17 @@ public sealed class LanternBoardUI : MonoBehaviour
         for (int i = 0; i < view.pips.Length; i++)
         {
             RectTransform pip = NewImage("Pip" + i, view.root, BattleLanternUI.WhiteSprite(), PipEmpty);
-            BattleLanternUI.Place(pip, 9f + i * 15f, -28f, 11f, 11f);
+            PlaceToken(pip, 5f + i * 21f, -21f, TokenSize);
             view.pips[i] = pip.GetComponent<Image>();
         }
 
+        RectTransform blazeIcon = NewImage("BlazeIcon", view.root, blazeSprite, Color.white);
+        PlaceToken(blazeIcon, 4f, -19f, 25f);
+        view.blazeIcon = blazeIcon.GetComponent<Image>();
+        view.blazeIcon.enabled = blazeSprite != null;
+
         view.blaze = BattleLanternUI.MakeText("Blaze", view.root, font, "BLAZE", 12, FontStyles.Bold, BlazeColor);
-        BattleLanternUI.Place(view.blaze.rectTransform, 8f, -24f, 60f, 18f);
+        BattleLanternUI.Place(view.blaze.rectTransform, blazeSprite != null ? 29f : 8f, -24f, 60f, 18f);
 
         view.bonus = BattleLanternUI.MakeText("Bonus", view.root, font, string.Empty, 11, FontStyles.Normal, Muted);
         view.bonus.alignment = TextAlignmentOptions.Right;
@@ -119,6 +188,38 @@ public sealed class LanternBoardUI : MonoBehaviour
         BattleLanternUI.Place(view.bonus.rectTransform, ColumnWidth - 80f, -25f, 72f, 18f);
 
         return view;
+    }
+
+    // Pivot di dasar tengah supaya goyangan api memanjang ke atas.
+    private static void PlaceToken(RectTransform rect, float x, float y, float size)
+    {
+        BattleLanternUI.Place(rect, x, y, size, size);
+        rect.pivot = new Vector2(0.5f, 0f);
+        rect.anchoredPosition = new Vector2(x + size / 2f, y - size);
+    }
+
+    // Api menyala bergoyang pelan (lebih tinggi sedikit lebih ramping), fase tiap token beda.
+    internal static Vector3 Flicker(float seed)
+    {
+        float t = Time.unscaledTime * 7f + seed * 2.3f;
+        float s = Mathf.Sin(t) * 0.05f + Mathf.Sin(t * 2.7f + 1.3f) * 0.03f;
+        return new Vector3(1f - s * 0.4f, 1f + s, 1f);
+    }
+
+    private static void SetToken(Image pip, bool lit, bool spark, float seed)
+    {
+        Sprite sprite = !lit ? emptySprite : spark ? sparkSprite : flameSprite;
+        if (sprite != null)
+        {
+            pip.sprite = sprite;
+            pip.color = Color.white;
+        }
+        else
+        {
+            pip.color = !lit ? PipEmpty : spark ? SparkColor : FlameColor;
+        }
+
+        pip.rectTransform.localScale = lit ? Flicker(seed) : Vector3.one;
     }
 
     // Tepat di atas Glow Meter, rata kanan (area kosong di bawah banner giliran).
@@ -158,15 +259,15 @@ public sealed class LanternBoardUI : MonoBehaviour
         }
 
         rows = Mathf.Min(rows, MaxSlots);
-        root.sizeDelta = new Vector2(root.sizeDelta.x, Pad * 2f + HeaderHeight + rows * (SlotHeight + SlotGap) + FooterHeight);
+        root.sizeDelta = new Vector2(root.sizeDelta.x, Pad * 2f + HeaderHeight + rows * (SlotHeight + SlotGap) + FooterHeight + LegendHeight);
 
         for (int c = 0; c < Columns; c++)
         {
-            RefreshColumn(columns[c], (LanternFrame)c, lantern);
+            RefreshColumn(columns[c], (LanternFrame)c, lantern, c);
         }
     }
 
-    private static void RefreshColumn(ColumnView column, LanternFrame frame, BattleLantern lantern)
+    private static void RefreshColumn(ColumnView column, LanternFrame frame, BattleLantern lantern, int index)
     {
         bool open = Lanternworks.IsFrameUnlocked(frame);
         int slotCount = Mathf.Min(Lanternworks.SlotCount(frame), MaxSlots);
@@ -195,6 +296,8 @@ public sealed class LanternBoardUI : MonoBehaviour
             Lanternworks.CharmTokens tokens = charm != null ? lantern.TokensOf(charm) : null;
             bool blaze = tokens != null && tokens.blaze;
             view.blaze.gameObject.SetActive(blaze);
+            view.blazeIcon.gameObject.SetActive(blaze);
+            if (blaze) view.blazeIcon.rectTransform.localScale = Flicker(index * 13 + s * 5);
 
             for (int i = 0; i < view.pips.Length; i++)
             {
@@ -202,9 +305,10 @@ public sealed class LanternBoardUI : MonoBehaviour
                 view.pips[i].gameObject.SetActive(showPip);
                 if (!showPip) continue;
 
-                // Pip 1 = Spark, pip 2-3 = Flame (Flame ketiga langsung jadi Blaze).
-                bool on = i == 0 ? tokens.sparks > 0 : tokens.flames >= i;
-                view.pips[i].color = !on ? PipEmpty : i == 0 ? SparkColor : FlameColor;
+                // Terisi dari kiri: Flame dulu (menuju Blaze), lalu Spark, sisanya api kosong.
+                bool flame = i < tokens.flames;
+                bool spark = !flame && i < tokens.flames + tokens.sparks;
+                SetToken(view.pips[i], flame || spark, spark, index * 13 + s * 5 + i);
             }
         }
 
@@ -230,10 +334,10 @@ public sealed class LanternBoardUI : MonoBehaviour
     {
         switch (frame)
         {
-            case LanternFrame.Base: return "+1 Glow";
+            case LanternFrame.Base: return "+2 Glow";
             case LanternFrame.Lens: return "DEF -10%";
             case LanternFrame.Shield: return "Heal 10%";
-            default: return "Refund ½ skill";
+            default: return "Refund half skill cost";
         }
     }
 

@@ -39,7 +39,7 @@ public sealed class PartyDepartureInteraction : MonoBehaviour
         if (player == null || walker == null || !walker.enabled || Vector3.Distance(player.position, point.position) > interactionRadius) { ClearPrompt(); return; }
         if (requiredCutscene != null && !requiredCutscene.IsCompleted) { ClearPrompt(); return; }
         if (GameHUD.Instance != null) { GameHUD.Instance.SetPrompt("[F] Prepare to leave"); promptShown = true; }
-        if (InteractPressed()) OpenConfirmation();
+        if (InteractionChoice.Pressed(this, "[F] Prepare to leave")) OpenConfirmation();
     }
     public void OpenConfirmation()
     {

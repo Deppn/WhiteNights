@@ -15,6 +15,6 @@ MonoBehaviour:
   itemId: SunBread
   itemName: Sun Bread
   description: Five for one coin at the stall. Free for family.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 1666ed555d282da47bf3c753538d5615, type: 3}
   canStack: 1
   isQuestItem: 0

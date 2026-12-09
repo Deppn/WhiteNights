@@ -30,7 +30,20 @@ public class QTEPromptIconUI : MonoBehaviour
         if (keyText != null)
         {
             keyText.text = letter;
-            keyText.gameObject.SetActive(icon == null);
+            keyText.gameObject.SetActive(!string.IsNullOrEmpty(letter));
+            // Dengan ikon, huruf tombol tetap terlihat sebagai lencana di sudut kanan bawah.
+            if (icon != null)
+            {
+                RectTransform rect = keyText.rectTransform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+                rect.anchoredPosition = new Vector2(10f, -10f);
+                rect.sizeDelta = new Vector2(36f, 36f);
+                keyText.fontSize = 28f;
+                keyText.fontStyle = FontStyles.Bold;
+                keyText.alignment = TextAlignmentOptions.Center;
+                keyText.color = new Color(1f, 0.85f, 0.4f);
+                KeyBadge.Ensure(keyText);
+            }
         }
 
         SetWaiting();

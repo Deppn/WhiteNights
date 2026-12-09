@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Keju
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: Keju
-  itemName: Keju
+  itemName: Cheese
   description: 
   icon: {fileID: 21300000, guid: daf9564760df4ea4c89673fe5222cf2f, type: 3}
   canStack: 0

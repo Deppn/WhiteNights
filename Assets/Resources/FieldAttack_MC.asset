@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4242c9a12dc385e449aa95d8a6d02336, type: 3}
+  m_Name: FieldAttack_MC
+  m_EditorClassIdentifier: Assembly-CSharp::FieldAttackSet
+  frames:
+  - {fileID: -116696715, guid: 4a87204b2e65ee848a38375867e481d0, type: 3}
+  - {fileID: 1519236007, guid: 4a87204b2e65ee848a38375867e481d0, type: 3}
+  - {fileID: 2049666640, guid: 4a87204b2e65ee848a38375867e481d0, type: 3}
+  - {fileID: -2113404271, guid: 4a87204b2e65ee848a38375867e481d0, type: 3}
+  - {fileID: 2049666640, guid: 4a87204b2e65ee848a38375867e481d0, type: 3}
+  - {fileID: -295739936, guid: 5fc62ef0dcc42594dafc6415ce9eb6c1, type: 3}
+  frameTime: 0.055
+  hitFrame: 2
+  vfxSkillId: Attack
+  swingSound: field_swing
+  hitRange: 3
+  customHitVfx: []
+  vfxScale: 0.7
+  vfxHeight: 0.5
+  vfxSideDistance: 2
+  vfxForwardDistance: 2
+  vfxScreenOffset: {x: 0, y: 0, z: 0}
+  vfxOnMiss: 1
+  vfxOnEnemy: 1

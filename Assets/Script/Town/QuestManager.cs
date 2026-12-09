@@ -118,7 +118,7 @@ public static class QuestManager
         if (quest != null)
         {
             Notify(
-                "Quest baru: " + quest.title +
+                "New quest: " + quest.title +
                 (string.IsNullOrEmpty(quest.objective)
                     ? string.Empty
                     : " - " + quest.objective)
@@ -153,7 +153,7 @@ public static class QuestManager
 
             if (quest != null)
             {
-                Notify(quest.title + ": selesai, kembali ke pemberi quest.");
+                Notify(quest.title + ": done, return to the quest giver.");
             }
         }
         else
@@ -213,7 +213,7 @@ public static class QuestManager
 
         if (reward == null)
         {
-            Notify("Quest selesai: " + quest.title + CharmLine(quest.id));
+            Notify("Quest complete: " + quest.title + CharmLine(quest.id));
             return;
         }
 
@@ -266,7 +266,7 @@ public static class QuestManager
         PlayerPrefs.Save();
         RewardsChanged?.Invoke();
 
-        string summary = "Quest selesai: " + quest.title;
+        string summary = "Quest complete: " + quest.title;
 
         if (!string.IsNullOrEmpty(reward.note))
         {
@@ -278,7 +278,7 @@ public static class QuestManager
         // Notifikasi HUD saling menimpa, jadi level up ikut di baris berikutnya.
         foreach (ExpAward award in levelUps)
         {
-            summary += "\n" + award.name + " naik ke Lv " + award.newLevel + "!";
+            summary += "\n" + award.name + " reached Lv " + award.newLevel + "!";
         }
 
         Notify(summary);

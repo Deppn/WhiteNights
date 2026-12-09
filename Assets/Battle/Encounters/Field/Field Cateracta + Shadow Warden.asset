@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b06fde7fdddda443a3eacbd6a06868c, type: 3}
+  m_Name: Field Cateracta + Shadow Warden
+  m_EditorClassIdentifier: Assembly-CSharp::BattleEncounterData
+  encounterName: Field Cateracta + Shadow Warden
+  enemyPrefabs:
+  - {fileID: 4051641312051231252, guid: 12f3d39ea23759943b6260a5dc7586c5, type: 3}
+  - {fileID: 2560043498901567884, guid: bcf82718e74fd264396fee9a7d8834ae, type: 3}
+  formation:
+  - {x: 2.4090767, y: 0, z: 3.6881714}
+  - {x: -0.26644897, y: 0, z: 1.6594238}
+  formationScale: 0.4
+  recommendedLevel: 0
+  levelBonus: 0
+  allowFlee: 1
+  rewardCharmId: 
+  storyStageAfterVictory: 0
+  cutsceneAfterVictory: 

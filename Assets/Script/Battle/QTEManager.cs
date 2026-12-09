@@ -43,6 +43,13 @@ public class QTEManager : MonoBehaviour
 
         int qteLength = Mathf.Max(1, length);
         qtePanel.SetActive(true);
+        var panelRect = qtePanel.GetComponent<RectTransform>();
+        if (panelRect != null)
+        {
+            panelRect.anchorMin = panelRect.anchorMax = panelRect.pivot = new Vector2(0.5f, 0.5f);
+            panelRect.anchoredPosition = new Vector2(0f, -100f);
+            panelRect.SetAsLastSibling();
+        }
 
         arrows = new List<QTEArrowUI>();
         currentIndex = 0;

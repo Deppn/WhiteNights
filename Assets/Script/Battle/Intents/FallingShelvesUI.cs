@@ -17,16 +17,16 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class FallingShelvesUI : MonoBehaviour
 {
-    private const float IntroTime = 1.1f;
-    private const float ResultHold = 1.1f;
+    [SerializeField] private float IntroTime = 1.1f;
+    [SerializeField] private float ResultHold = 1.1f;
 
-    private static readonly Color Warm = new Color(0.96f, 0.93f, 0.84f);
-    private static readonly Color Gold = new Color(1f, 0.82f, 0.4f);
-    private static readonly Color Muted = new Color(0.71f, 0.67f, 0.6f);
-    private static readonly Color Good = new Color(0.55f, 0.95f, 0.6f);
-    private static readonly Color Bad = new Color(1f, 0.47f, 0.42f);
-    private static readonly Color ShelfColor = new Color(0.5f, 0.34f, 0.2f);
-    private static readonly Color LetterColor = new Color(0.93f, 0.88f, 0.74f);
+    [SerializeField] private Color Warm = new Color(0.96f, 0.93f, 0.84f);
+    [SerializeField] private Color Gold = new Color(1f, 0.82f, 0.4f);
+    [SerializeField] private Color Muted = new Color(0.71f, 0.67f, 0.6f);
+    [SerializeField] private Color Good = new Color(0.55f, 0.95f, 0.6f);
+    [SerializeField] private Color Bad = new Color(1f, 0.47f, 0.42f);
+    [SerializeField] private Color ShelfColor = new Color(0.5f, 0.34f, 0.2f);
+    [SerializeField] private Color LetterColor = new Color(0.93f, 0.88f, 0.74f);
 
     private BattleUIController controller;
     private RectTransform root;

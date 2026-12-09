@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Apel ijo
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: ApelM
-  itemName: Apel Hijau
+  itemName: Green Apple
   description: 
   icon: {fileID: 21300000, guid: a8bc71d6d852bdf4f873822f5d381c75, type: 3}
   canStack: 0

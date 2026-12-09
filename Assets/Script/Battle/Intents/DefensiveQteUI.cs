@@ -16,18 +16,26 @@ using UnityEngine.InputSystem;
 [DisallowMultipleComponent]
 public sealed class DefensiveQteUI : MonoBehaviour
 {
-    private const float LeadIn = 0.45f;
-    private const float ResultHold = 0.6f;
-    private const float BarWidth = 640f;
-    private const float KeySize = 66f;
-    private const int MaxKeys = 8;
+    [SerializeField] private float LeadIn = 0.45f;
+    [SerializeField] private float ResultHold = 0.6f;
+    // Keycap besar di tengah (pusat perhatian), bar timing tepat di bawahnya (x 150..710 dari 860).
+    [SerializeField] private float BarWidth = 560f;
+    [SerializeField] private float KeySize = 86f;
+    [SerializeField] private int MaxKeys = 8;
 
-    private static readonly Color Warm = new Color(0.96f, 0.93f, 0.84f);
-    private static readonly Color Gold = new Color(1f, 0.82f, 0.4f);
-    private static readonly Color Muted = new Color(0.71f, 0.67f, 0.6f);
-    private static readonly Color Good = new Color(0.55f, 0.95f, 0.6f);
-    private static readonly Color Bad = new Color(1f, 0.47f, 0.42f);
-    private static readonly Color KeyIdle = new Color(0.16f, 0.17f, 0.24f, 0.95f);
+    [SerializeField] private Color Warm = new Color(0.96f, 0.93f, 0.84f);
+    [SerializeField] private Color Gold = new Color(1f, 0.82f, 0.4f);
+    [SerializeField] private Color Muted = new Color(0.71f, 0.67f, 0.6f);
+    [SerializeField] private Color Good = new Color(0.55f, 0.95f, 0.6f);
+    [SerializeField] private Color Bad = new Color(1f, 0.47f, 0.42f);
+    [SerializeField] private Color KeyIdle = new Color(0.16f, 0.17f, 0.24f, 0.95f);
+
+    [Header("QTE palu (Forge Rhythm)")]
+    [Tooltip("Ikon tombol W/A/S/D untuk jurus dengan Qte Forge Style (sama seperti minigame Forge Rhythm).")]
+    [SerializeField] private Sprite upIcon;
+    [SerializeField] private Sprite downIcon;
+    [SerializeField] private Sprite leftIcon;
+    [SerializeField] private Sprite rightIcon;
 
     private BattleUIController controller;
     private RectTransform panel;
@@ -40,6 +48,8 @@ public sealed class DefensiveQteUI : MonoBehaviour
     private RectTransform sequenceRoot;
     private readonly List<Image> keyBoxes = new List<Image>();
     private readonly List<TMP_Text> keyTexts = new List<TMP_Text>();
+    private readonly List<Image> keyIcons = new List<Image>();
+    private bool forgeStyle;
     private Image timerFill;
     private DefensiveQteSession session;
     private string successText;
@@ -81,23 +91,23 @@ public sealed class DefensiveQteUI : MonoBehaviour
         panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f);
         panel.pivot = new Vector2(0.5f, 0.5f);
         // Di bawah tengah, di atas HUD party, supaya musuh tetap terlihat.
-        panel.anchoredPosition = new Vector2(0f, -270f);
-        panel.sizeDelta = new Vector2(820f, 182f);
+        panel.anchoredPosition = new Vector2(0f, -100f);
+        panel.sizeDelta = new Vector2(860f, 300f);
 
-        title = BattleLanternUI.MakeText("Title", panel, font, string.Empty, 26, FontStyles.Bold, Gold);
+        title = BattleLanternUI.MakeText("Title", panel, font, string.Empty, 28, FontStyles.Bold, Gold);
         title.alignment = TextAlignmentOptions.Center;
-        BattleLanternUI.Place(title.rectTransform, 30f, -16f, 760f, 34f);
+        BattleLanternUI.Place(title.rectTransform, 30f, -16f, 800f, 36f);
 
-        hint = BattleLanternUI.MakeText("Hint", panel, font, string.Empty, 19, FontStyles.Normal, Warm);
+        hint = BattleLanternUI.MakeText("Hint", panel, font, string.Empty, 23, FontStyles.Bold, Warm);
         hint.alignment = TextAlignmentOptions.Center;
-        BattleLanternUI.Place(hint.rectTransform, 30f, -52f, 760f, 28f);
+        BattleLanternUI.Place(hint.rectTransform, 30f, -54f, 800f, 32f);
 
-        // Timing: bar, area sasaran, penanda, dan tombol yang diminta.
+        // Timing: tombol yang diminta (keycap besar di tengah), bar, area sasaran, penanda.
         timingRoot = NewRect("Timing", panel);
-        BattleLanternUI.Place(timingRoot, 0f, -88f, 820f, 80f);
+        BattleLanternUI.Place(timingRoot, 0f, -92f, 860f, 190f);
 
         RectTransform bar = NewImage("Bar", timingRoot, barBack != null ? barBack : white, barBack != null ? Color.white : KeyIdle);
-        BattleLanternUI.Place(bar, 90f, -26f, BarWidth, 30f);
+        BattleLanternUI.Place(bar, 150f, -122f, BarWidth, 34f);
 
         zone = NewImage("Zone", bar, white, new Color(Good.r, Good.g, Good.b, 0.75f));
         zone.anchorMin = new Vector2(0f, 0f);
@@ -110,17 +120,22 @@ public sealed class DefensiveQteUI : MonoBehaviour
         marker.anchorMin = new Vector2(0f, 0.5f);
         marker.anchorMax = new Vector2(0f, 0.5f);
         marker.pivot = new Vector2(0.5f, 0.5f);
-        marker.sizeDelta = new Vector2(8f, 46f);
+        marker.sizeDelta = new Vector2(10f, 54f);
 
+        // Pivot di tengah supaya denyutnya membesar ke segala arah, tidak bergeser.
         RectTransform keyBox = NewImage("KeyBox", timingRoot, slot, Color.white);
-        BattleLanternUI.Place(keyBox, 14f, -10f, 62f, 62f);
-        timingKey = BattleLanternUI.MakeText("Key", keyBox, font, string.Empty, 34, FontStyles.Bold, Gold);
+        keyBox.anchorMin = keyBox.anchorMax = new Vector2(0.5f, 1f);
+        keyBox.pivot = new Vector2(0.5f, 0.5f);
+        keyBox.sizeDelta = new Vector2(KeySize, KeySize);
+        keyBox.anchoredPosition = new Vector2(0f, -6f - KeySize / 2f);
+        timingKey = BattleLanternUI.MakeText("Key", keyBox, font, string.Empty, 44, FontStyles.Bold, Gold);
         Stretch(timingKey.rectTransform);
         timingKey.alignment = TextAlignmentOptions.Center;
+        timingKey.lineSpacing = -28f;
 
-        // Sequence: deretan tombol dan sisa waktu.
+        // Sequence: deretan keycap dan sisa waktu.
         sequenceRoot = NewRect("Sequence", panel);
-        BattleLanternUI.Place(sequenceRoot, 0f, -84f, 820f, 94f);
+        BattleLanternUI.Place(sequenceRoot, 0f, -112f, 860f, 150f);
 
         for (int i = 0; i < MaxKeys; i++)
         {
@@ -130,14 +145,24 @@ public sealed class DefensiveQteUI : MonoBehaviour
             box.pivot = new Vector2(0.5f, 1f);
             keyBoxes.Add(box.GetComponent<Image>());
 
-            TMP_Text glyph = BattleLanternUI.MakeText("Glyph", box, font, string.Empty, 34, FontStyles.Bold, Warm);
+            TMP_Text glyph = BattleLanternUI.MakeText("Glyph", box, font, string.Empty, 44, FontStyles.Bold, Warm);
             Stretch(glyph.rectTransform);
             glyph.alignment = TextAlignmentOptions.Center;
+            glyph.lineSpacing = -28f;
             keyTexts.Add(glyph);
+
+            RectTransform icon = NewImage("Icon", box, null, Color.white);
+            Stretch(icon);
+            icon.offsetMin = new Vector2(10f, 10f);
+            icon.offsetMax = new Vector2(-10f, -10f);
+            Image iconImage = icon.GetComponent<Image>();
+            iconImage.preserveAspect = true;
+            icon.gameObject.SetActive(false);
+            keyIcons.Add(iconImage);
         }
 
         RectTransform timerBack = NewImage("Timer", sequenceRoot, barBack != null ? barBack : white, barBack != null ? Color.white : KeyIdle);
-        BattleLanternUI.Place(timerBack, 170f, -74f, 480f, 14f);
+        BattleLanternUI.Place(timerBack, 190f, -100f, 480f, 14f);
         RectTransform timer = NewImage("Fill", timerBack, white, Gold);
         Stretch(timer);
         timer.offsetMin = new Vector2(2f, 2f);
@@ -182,7 +207,8 @@ public sealed class DefensiveQteUI : MonoBehaviour
     // -------------------
     public IEnumerator Run(SkillData move, EnemyBattle attacker, Action<bool> done)
     {
-        Begin(GuardTitle(move, attacker), new DefensiveQteSession(move.qteTemplate, move.qteLength, random),
+        forgeStyle = move.qteForgeStyle && upIcon != null && downIcon != null && leftIcon != null && rightIcon != null;
+        Begin(GuardTitle(move, attacker), new DefensiveQteSession(move.qteTemplate, move.qteLength, random, move.qteTimeScale),
             "Guarded!  Damage −50%", "Missed");
         yield return Play(done);
     }
@@ -235,16 +261,18 @@ public sealed class DefensiveQteUI : MonoBehaviour
 
         title.text = titleText;
         hint.text = session.IsTiming
-            ? $"Press {DefensiveQteSession.Glyph(session.Keys[0])} / {DefensiveQteSession.KeyName(session.Keys[0])} when the marker is in the zone"
-            : "Press the keys in order (arrows or WASD)";
+            ? $"Press <color=#FFD166>{DefensiveQteSession.KeyName(session.Keys[0])}</color> (or {DefensiveQteSession.Glyph(session.Keys[0])}) when the marker is in the <color=#8CF29A>green zone</color>"
+            : forgeStyle
+                ? "Hammer the <color=#FFD166>glowing key</color>, left to right (WASD or arrows)"
+                : "Press the <color=#FFD166>glowing key</color>, left to right (WASD or arrows)";
         hint.color = Warm;
-        hint.fontStyle = FontStyles.Normal;
+        hint.fontStyle = FontStyles.Bold;
 
         timingRoot.gameObject.SetActive(session.IsTiming);
         sequenceRoot.gameObject.SetActive(!session.IsTiming);
         zone.anchoredPosition = new Vector2(session.ZoneStart * BarWidth, 0f);
         zone.sizeDelta = new Vector2(DefensiveQteSession.TimingZoneWidth * BarWidth, zone.sizeDelta.y);
-        timingKey.text = DefensiveQteSession.Glyph(session.Keys[0]);
+        timingKey.text = KeyCap(session.Keys[0]);
 
         float rowWidth = session.Keys.Count * KeySize + (session.Keys.Count - 1) * 14f;
         for (int i = 0; i < keyBoxes.Count; i++)
@@ -255,7 +283,9 @@ public sealed class DefensiveQteUI : MonoBehaviour
 
             var rect = (RectTransform)keyBoxes[i].transform;
             rect.anchoredPosition = new Vector2(-rowWidth / 2f + KeySize / 2f + i * (KeySize + 14f), 0f);
-            keyTexts[i].text = DefensiveQteSession.Glyph(session.Keys[i]);
+            keyTexts[i].text = forgeStyle ? string.Empty : KeyCap(session.Keys[i]);
+            keyIcons[i].gameObject.SetActive(forgeStyle);
+            if (forgeStyle) keyIcons[i].sprite = IconFor(session.Keys[i]);
         }
 
         panel.gameObject.SetActive(true);
@@ -280,11 +310,35 @@ public sealed class DefensiveQteUI : MonoBehaviour
             bool done = i < session.Index;
             bool current = i == session.Index && session.Result == QteResult.Running;
             bool failed = i == session.Index && session.Result == QteResult.Fail;
-            // Kotak tetap bergaya panel; warna dan ukuran tombol yang berubah.
+            // Tombol sekarang berdenyut dan kotaknya berwarna emas; sudah benar hijau, gagal merah.
             keyTexts[i].color = failed ? Bad : done ? Good : current ? Gold : Muted;
-            keyBoxes[i].transform.localScale = Vector3.one * (current || failed ? 1.12f : 1f);
+            keyIcons[i].color = failed ? Bad : done ? Good : current ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+            keyBoxes[i].color = failed ? new Color(1f, 0.55f, 0.5f) : done ? new Color(0.65f, 1f, 0.7f) : current ? new Color(1f, 0.88f, 0.55f) : new Color(1f, 1f, 1f, 0.6f);
+            float pulse = current ? 1.14f + 0.05f * Mathf.Sin(Time.unscaledTime * 10f) : failed ? 1.12f : 1f;
+            keyBoxes[i].transform.localScale = Vector3.one * pulse;
+        }
+
+        if (session.IsTiming)
+        {
+            float pulse = 1.06f + 0.05f * Mathf.Sin(Time.unscaledTime * 10f);
+            timingKey.transform.parent.localScale = Vector3.one * (inZone ? pulse + 0.06f : pulse);
         }
     }
+
+    private Sprite IconFor(int direction)
+    {
+        switch (direction)
+        {
+            case 0: return upIcon;
+            case 1: return downIcon;
+            case 2: return leftIcon;
+            default: return rightIcon;
+        }
+    }
+
+    // Huruf tombol besar dengan panah kecil di bawahnya.
+    private static string KeyCap(int direction) =>
+        $"{DefensiveQteSession.KeyName(direction)}\n<size=52%>{DefensiveQteSession.Glyph(direction)}</size>";
 
     private void ShowResult(bool success)
     {
@@ -298,6 +352,7 @@ public sealed class DefensiveQteUI : MonoBehaviour
     // Render pratinjau di editor: keadaan QTE di tengah jalan (tanpa input).
     public void ShowPreview(SkillData move, EnemyBattle attacker, float elapsed, int keysPressed, int seed)
     {
+        forgeStyle = move.qteForgeStyle && upIcon != null && downIcon != null && leftIcon != null && rightIcon != null;
         var preview = new DefensiveQteSession(move.qteTemplate, move.qteLength, new System.Random(seed));
         Begin(GuardTitle(move, attacker), preview, string.Empty, string.Empty);
 

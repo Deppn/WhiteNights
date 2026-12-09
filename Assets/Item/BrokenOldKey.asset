@@ -16,6 +16,6 @@ MonoBehaviour:
   itemName: Rusty Key
   description: A bent key from a chest in the Reception Hall. Too warped to turn
     any lock.
-  icon: {fileID: 21300000, guid: 87f6a72a7747f1349947e0aa876037a8, type: 3}
+  icon: {fileID: 21300000, guid: f1440628b21d77a4280600ce95222617, type: 3}
   canStack: 1
   isQuestItem: 1

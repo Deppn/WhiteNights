@@ -28,6 +28,16 @@ public sealed class LanternSatchelPanel : MonoBehaviour
     private TMP_Text countText;
     private Button departButton;
 
+    private static LanternSatchelPanel current;
+
+    /// <summary>Panel satchel sedang tampil (lihat GameUiState).</summary>
+    public static bool IsOpen => current != null;
+
+    private void OnDestroy()
+    {
+        if (current == this) current = null;
+    }
+
     public static LanternSatchelPanel Open(Action depart, Action back)
     {
         EnsureEventSystem();
@@ -45,6 +55,7 @@ public sealed class LanternSatchelPanel : MonoBehaviour
         LanternSatchelPanel panel = root.AddComponent<LanternSatchelPanel>();
         panel.onDepart = depart;
         panel.onBack = back;
+        current = panel;
         panel.Build();
         return panel;
     }
@@ -53,7 +64,8 @@ public sealed class LanternSatchelPanel : MonoBehaviour
     {
         foreach (string id in Lanternworks.Run.satchel)
         {
-            selected.Add(id);
+            LanternCharm charm = LanternCharmCatalog.Find(id);
+            if (charm != null && !charm.FromBattle) selected.Add(id);
         }
 
         RectTransform canvasRect = (RectTransform)transform;
@@ -73,8 +85,8 @@ public sealed class LanternSatchelPanel : MonoBehaviour
         Place(title.rectTransform, 0f, -24f, 1100f, 50f, true);
 
         TMP_Text subtitle = MakeText("Subtitle", panelRect,
-            "Pick up to 3 Lantern Charms for tonight. Ivo installs them during battle, " +
-            "and every installed charm stays in the lantern until you come home.",
+            "Pick up to 3 town charms for tonight. Charms won in the Vault are always packed on top. " +
+            "Ivo installs them during battle, and every installed charm stays in the lantern until you come home.",
             21, FontStyles.Normal, Muted, TextAlignmentOptions.Center);
         Place(subtitle.rectTransform, 0f, -78f, 1100f, 60f, true);
 
@@ -91,9 +103,15 @@ public sealed class LanternSatchelPanel : MonoBehaviour
         grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         grid.constraintCount = 2;
 
-        foreach (LanternCharm charm in Lanternworks.OwnedCharms())
+        // Charm desa dipilih (maks 3); charm battle selalu ikut dan ditampilkan terkunci.
+        foreach (LanternCharm charm in Lanternworks.OwnedTownCharms())
         {
             BuildRow(list, charm);
+        }
+
+        foreach (LanternCharm charm in Lanternworks.FoundBattleCharms())
+        {
+            BuildBattleRow(list, charm);
         }
 
         countText = MakeText("Count", panelRect, string.Empty, 22, FontStyles.Normal, Warm, TextAlignmentOptions.Left);
@@ -119,6 +137,21 @@ public sealed class LanternSatchelPanel : MonoBehaviour
         });
 
         MedievalUITheme.Apply(gameObject);
+        // Baris charm memakai pita (nama dan tag tidak menabrak ujung pelat tombol).
+        Sprite plate = MedievalUITheme.Resolve("ui_plate"), lit = MedievalUITheme.Resolve("ui_plate_lit");
+        if (plate != null)
+        {
+            // Semua baris (desa, terkunci, Vault) memakai pita yang sama.
+            foreach (Transform child in list)
+            {
+                Image rowImage = child.GetComponent<Image>();
+                if (rowImage == null) continue;
+                MedievalUITheme.SetImage(rowImage, plate);
+                Button button = child.GetComponent<Button>();
+                if (button != null && lit != null) button.spriteState = new SpriteState { highlightedSprite = lit, selectedSprite = lit, pressedSprite = lit };
+            }
+        }
+
         RefreshRows();
     }
 
@@ -128,14 +161,15 @@ public sealed class LanternSatchelPanel : MonoBehaviour
         Button button = row.gameObject.AddComponent<Button>();
         button.targetGraphic = row;
 
+        float x = AddIcon(row, charm);
         TMP_Text name = MakeText("Name", row.rectTransform, charm.name, 22, FontStyles.Bold, Warm, TextAlignmentOptions.Left);
-        Place(name.rectTransform, 16f, -8f, 360f, 30f, false);
+        Place(name.rectTransform, x, -8f, 376f - x, 30f, false);
 
         TMP_Text tag = MakeText("Tag", row.rectTransform, charm.frame + " · " + charm.power, 17, FontStyles.Normal, Gold, TextAlignmentOptions.Right);
         Place(tag.rectTransform, 380f, -10f, 188f, 26f, false);
 
         TMP_Text description = MakeText("Description", row.rectTransform, charm.description, 16, FontStyles.Normal, Muted, TextAlignmentOptions.TopLeft);
-        Place(description.rectTransform, 16f, -40f, 552f, 44f, false);
+        FitDescription(description, x);
 
         // Charm untuk frame yang belum terbuka tidak bisa dipasang malam ini,
         // jadi tidak bisa dibawa (supaya slot satchel tidak terbuang).
@@ -151,6 +185,50 @@ public sealed class LanternSatchelPanel : MonoBehaviour
         rowImages[charm.id] = row;
         string id = charm.id;
         button.onClick.AddListener(() => Toggle(id));
+    }
+
+    private void BuildBattleRow(Transform parent, LanternCharm charm)
+    {
+        Image row = MakeImage(charm.id, parent, new Color(0.24f, 0.21f, 0.15f, 0.94f));
+        float x = AddIcon(row, charm);
+        TMP_Text name = MakeText("Name", row.rectTransform, charm.name, 22, FontStyles.Bold, Warm, TextAlignmentOptions.Left);
+        Place(name.rectTransform, x, -8f, 376f - x, 30f, false);
+
+        TMP_Text tag = MakeText("Tag", row.rectTransform, "Vault · always packed", 17, FontStyles.Normal, Gold, TextAlignmentOptions.Right);
+        Place(tag.rectTransform, 380f, -10f, 188f, 26f, false);
+
+        TMP_Text description = MakeText("Description", row.rectTransform,
+            charm.description + "  <color=#B5AC98>(" + charm.frame + " · " + charm.power + ")</color>",
+            16, FontStyles.Normal, Muted, TextAlignmentOptions.TopLeft);
+        FitDescription(description, x);
+        battleCount++;
+    }
+
+    private int battleCount;
+
+    // Ikon charm di kiri baris; mengembalikan posisi x untuk teks di sebelahnya.
+    private static float AddIcon(Image row, LanternCharm charm)
+    {
+        Sprite sprite = charm.Icon;
+        if (sprite == null) return 16f;
+
+        Image icon = MakeImage("Icon", row.rectTransform, Color.white);
+        icon.sprite = sprite;
+        icon.preserveAspect = true;
+        icon.raycastTarget = false;
+        Place(icon.rectTransform, 12f, -14f, 56f, 56f, false);
+        return 80f;
+    }
+
+    // Deskripsi tiga baris tidak keluar dari barisnya: mengecil sampai 12,5 px.
+    private static void FitDescription(TMP_Text description, float x)
+    {
+        Place(description.rectTransform, x, -36f, 568f - x, 50f, false);
+        description.enableAutoSizing = true;
+        description.fontSizeMin = 12.5f;
+        description.fontSizeMax = 16f;
+        description.lineSpacing = -6f;
+        description.overflowMode = TextOverflowModes.Ellipsis;
     }
 
     private void Toggle(string id)
@@ -177,7 +255,8 @@ public sealed class LanternSatchelPanel : MonoBehaviour
                 : (selected.Contains(pair.Key) ? RowSelected : RowColor);
         }
 
-        countText.text = "Packed: " + selected.Count + " / " + Lanternworks.SatchelSize;
+        countText.text = "Town: " + selected.Count + " / " + Lanternworks.SatchelSize +
+            (battleCount > 0 ? "   ·   Vault: +" + battleCount : string.Empty);
     }
 
     // -------------------

@@ -447,7 +447,7 @@ MonoBehaviour:
   legacyToggleKey: 108
   turnOnImmediatelyWhenUnlocked: 1
   saveLightOnOffState: 1
-  unlockedMessage: Sihir penerangan terbuka. Tekan L untuk menyalakan atau mematikannya.
+  unlockedMessage: Light spell unlocked. Press L to turn it on or off.
 --- !u!143 &5032472346463394562
 CharacterController:
   m_ObjectHideFlags: 0

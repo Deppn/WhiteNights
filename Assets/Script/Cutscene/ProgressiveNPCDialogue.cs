@@ -87,7 +87,7 @@ public sealed class ProgressiveNPCDialogue :
     private bool useTriggerInput = true;
 
     [SerializeField]
-    private string interactionPrompt = "[F] Bicara";
+    private string interactionPrompt = "[F] Talk";
 
     [SerializeField, Min(0.5f)] private float talkRadius = 3f;
     [SerializeField, Min(0f)] private float talkHeightTolerance = 1.6f;
@@ -275,7 +275,7 @@ public sealed class ProgressiveNPCDialogue :
             GameHUD.Instance.SetPrompt(interactionPrompt);
         }
 
-        if (InteractPressedThisFrame())
+        if (InteractionChoice.Pressed(this, interactionPrompt, name))
         {
             StartConversation();
         }
@@ -499,7 +499,7 @@ public sealed class ProgressiveNPCDialogue :
             summary = new StoryDialogueLine
             {
                 speaker = name,
-                dialogue = "Kita lanjutkan tujuan kita sebelumnya."
+                dialogue = "Let's get back to what we were doing."
             };
         }
 
@@ -877,6 +877,8 @@ public sealed class ProgressiveNPCDialogue :
     private bool AdvancePressedThisFrame()
     {
 #if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
+
         if (Keyboard.current != null)
         {
             return
@@ -887,6 +889,8 @@ public sealed class ProgressiveNPCDialogue :
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetMouseButtonDown(0)) return true;
+
         return
             Input.GetKeyDown(KeyCode.F) ||
             Input.GetKeyDown(KeyCode.Space) ||

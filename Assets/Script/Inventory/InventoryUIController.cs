@@ -44,6 +44,9 @@ public class InventoryUIController : MonoBehaviour
 
     public bool IsOpen { get; private set; }
 
+    private bool pausedTime;
+    private float previousTimeScale = 1f;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -81,6 +84,8 @@ public class InventoryUIController : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (pausedTime && Time.timeScale == 0f) Time.timeScale = previousTimeScale;
+
         if (InventoryManager.Instance != null)
         {
             InventoryManager.Instance.InventoryChanged -= RebuildInventory;
@@ -102,7 +107,9 @@ public class InventoryUIController : MonoBehaviour
             return;
         }
 
-        if (TabPressedThisFrame())
+        // Di battle Tab mengatur kecepatan (BattleQuickBar), bukan membuka tas.
+        // Tas tidak dibuka di atas minigame, dialog, menu lain, cutscene, atau saat pindah scene.
+        if (TabPressedThisFrame() && !BattleSpeed.InBattle && (IsOpen || !GameUiState.BlocksField))
         {
             ToggleInventory();
         }
@@ -151,6 +158,27 @@ public class InventoryUIController : MonoBehaviour
         }
 
         IsOpen = open;
+        AudioDirector.PlayUi(open ? "bag_open" : "bag_close");
+
+        // Tas terbuka = permainan berhenti (seperti Journal dan Pause), jadi simbol
+        // musuh tidak bisa menyerang selagi pemain memilih item.
+        // Tas yang dibuka untuk memakai item (F di socket/pintu/minigame) tidak menghentikan waktu:
+        // target itu memeriksa kontak pemain lewat fisika (OnTriggerStay); tanpa fisika kontaknya
+        // dianggap habis dan tombol Use langsung hilang. Simbol musuh tetap diam karena GameUiState.
+        if (IsOpen)
+        {
+            pausedTime = !BattleSpeed.InBattle && Time.timeScale > 0f && !openedForUseTarget;
+            if (pausedTime)
+            {
+                previousTimeScale = Time.timeScale > 0.06f ? Time.timeScale : 1f;
+                Time.timeScale = 0f;
+            }
+        }
+        else if (pausedTime)
+        {
+            pausedTime = false;
+            if (Time.timeScale == 0f) Time.timeScale = previousTimeScale;
+        }
 
         if (IsOpen)
         {
@@ -169,7 +197,7 @@ public class InventoryUIController : MonoBehaviour
             }
             else
             {
-                SetStatus("Pilih item dari inventory.");
+                SetStatus("Select an item from the inventory.");
             }
         }
         else
@@ -346,13 +374,13 @@ public class InventoryUIController : MonoBehaviour
         if (currentUseTarget != null)
         {
             SetStatus(
-                $"Item dipilih: {selectedItem.itemName}. Tekan Use untuk menggunakannya."
+                $"Selected: {selectedItem.itemName}. Press Use to use it."
             );
         }
         else
         {
             SetStatus(
-                $"Item dipilih: {selectedItem.itemName}."
+                $"Selected: {selectedItem.itemName}."
             );
         }
     }
@@ -363,13 +391,13 @@ public class InventoryUIController : MonoBehaviour
         {
             if (selectedItemNameText != null)
             {
-                selectedItemNameText.text = "Pilih Item";
+                selectedItemNameText.text = "Select Item";
             }
 
             if (selectedItemDescriptionText != null)
             {
                 selectedItemDescriptionText.text =
-                    "Klik salah satu item di inventory.";
+                    "Click an item in the inventory.";
             }
 
             if (useButton != null)
@@ -418,21 +446,21 @@ public class InventoryUIController : MonoBehaviour
         if (!openedForUseTarget)
         {
             SetStatus(
-                "Tombol Use hanya tersedia setelah berinteraksi dengan objek."
+                "Use is only available after interacting with an object."
             );
             return;
         }
 
         if (selectedItem == null)
         {
-            SetStatus("Pilih item terlebih dahulu.");
+            SetStatus("Select an item first.");
             return;
         }
 
         if (currentUseTarget == null)
         {
             SetStatus(
-                "Tidak ada tempat untuk menggunakan item ini di dekat player."
+                "There is nowhere nearby to use this item."
             );
 
             return;
@@ -518,7 +546,7 @@ public class InventoryUIController : MonoBehaviour
         if (IsOpen)
         {
             SetStatus(
-                "Interaksi berakhir. Inventory kembali ke mode melihat."
+                "Interaction ended. The inventory is back to view mode."
             );
         }
     }

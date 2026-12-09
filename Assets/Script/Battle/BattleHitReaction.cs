@@ -35,11 +35,13 @@ public sealed class BattleHitReaction : MonoBehaviour
         Shake(heavy ? 0.16f : 0.09f, heavy ? 0.3f : 0.2f);
         BattleCamera.Impact(this, heavy ? 1f : 0.55f);
         BattlePopup.Spawn(BodyPoint(), amount.ToString(), new Color(1f, 0.96f, 0.86f), heavy ? 1.3f : 1f);
+        AudioDirector.Play(heavy ? "hit_heavy" : "hit");
     }
 
     public void Heal(int amount)
     {
         BattlePopup.Spawn(BodyPoint(), "+" + amount, new Color(0.55f, 1f, 0.6f), 1f);
+        AudioDirector.Play("heal");
     }
 
     public void Miss()

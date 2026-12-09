@@ -3,6 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
 
 // Satu Canvas untuk seluruh pertarungan, dengan tata letak sesuai
 // Gambar 3.30 / subbab 3.1.6 nomor 7 pada proposal:
@@ -186,10 +189,10 @@ public class BattleUIController : MonoBehaviour
     public Color turnOrderDoneColor = new Color(0.5f, 0.5f, 0.55f, 0.7f);
 
     [Tooltip("Warna kotak chip urutan giliran (kalau slot berupa kotak Image).")]
-    public Color turnChipPartyColor = new Color(0.16f, 0.2f, 0.34f, 0.95f);
+    public Color turnChipPartyColor = new Color(0.2f, 0.34f, 0.24f, 0.94f);
     public Color turnChipEnemyColor = new Color(0.42f, 0.12f, 0.14f, 0.95f);
     public Color turnChipActiveColor = new Color(0.9f, 0.75f, 0.43f, 1f);
-    public Color turnChipDoneColor = new Color(0.2f, 0.2f, 0.24f, 0.6f);
+    public Color turnChipDoneColor = new Color(0.26f, 0.24f, 0.22f, 0.7f);
 
     [Tooltip("Warna HP party: penuh -> kritis (di bawah 30%).")]
     public Color partyHpColor = new Color(0.37f, 0.83f, 0.54f, 1f);
@@ -215,6 +218,13 @@ public class BattleUIController : MonoBehaviour
     private TMP_Text skillHeader;
     private int hoveredEnemyIndex = -1;
     private int hoveredAllyIndex = -1;
+
+    // Panel perintah/skill mengikuti karakter yang sedang giliran (gaya Octopath);
+    // posisi asal kanan-bawah tetap dipakai meter Glow.
+    private Vector2 commandHome;
+    private bool snapPanels;
+    public Vector2 CommandHome => commandHome;
+    public bool IsChoosingCommand => mode == UiMode.Command && IsPlayerInputAllowed();
     private float turnBannerAge = 1f;
     private float advantageBannerAge = -1f;
     private Canvas rootCanvas;
@@ -225,6 +235,7 @@ public class BattleUIController : MonoBehaviour
     private EnemyIntentUI intentUI;
     private DefensiveQteUI qteUI;
     private FallingShelvesUI shelvesUI;
+    private BossSpecialUI bossSpecialUI;
 
     private void Awake()
     {
@@ -302,6 +313,13 @@ public class BattleUIController : MonoBehaviour
         }
 
         rootCanvas = GetComponentInParent<Canvas>();
+        if (commandPanel != null) commandHome = ((RectTransform)commandPanel.transform).anchoredPosition;
+        if (targetPanel != null)
+        {
+            Transform hint = targetPanel.transform.Find("HintText");
+            TMP_Text hintText = hint != null ? hint.GetComponent<TMP_Text>() : null;
+            if (hintText != null) hintText.text = "Click the target  ·  \u2190/\u2192 + Enter  ·  Right-click: back";
+        }
         if (targetCursor != null) targetCursor.gameObject.SetActive(false);
         if (advantageBanner != null) advantageBanner.alpha = 0f;
 
@@ -323,6 +341,11 @@ public class BattleUIController : MonoBehaviour
         // Lanternworks tidak ikut mendapat tombol halaman.
         BuildSkillPaging();
 
+        // Petunjuk langsung di samping tombol (setelah tombol Lanternworks dibuat).
+        BattleCoach coach = GetComponent<BattleCoach>();
+        if (coach == null) coach = gameObject.AddComponent<BattleCoach>();
+        coach.Init(this);
+
         // Intent di atas musuh dan QTE bertahan.
         intentUI = GetComponent<EnemyIntentUI>();
         if (intentUI == null) intentUI = gameObject.AddComponent<EnemyIntentUI>();
@@ -336,6 +359,11 @@ public class BattleUIController : MonoBehaviour
         shelvesUI = GetComponent<FallingShelvesUI>();
         if (shelvesUI == null) shelvesUI = gameObject.AddComponent<FallingShelvesUI>();
         shelvesUI.Init(this);
+
+        // Serangan khusus bos (Deadline Swarm, Pop Quiz).
+        bossSpecialUI = GetComponent<BossSpecialUI>();
+        if (bossSpecialUI == null) bossSpecialUI = gameObject.AddComponent<BossSpecialUI>();
+        bossSpecialUI.Init(this);
     }
 
     private void Start()
@@ -438,6 +466,223 @@ public class BattleUIController : MonoBehaviour
 
         AnimateBanners();
         UpdateTargetCursor();
+        UpdateWorldTargeting();
+        FollowActor();
+    }
+
+    // -------------------
+    // Panel di samping karakter dan memilih sasaran langsung di arena
+    // -------------------
+    private void FollowActor()
+    {
+        bool lanternOpen = lanternUI != null && lanternUI.Panel != null && lanternUI.Panel.activeInHierarchy;
+        if (currentActor == null || (mode != UiMode.Command && mode != UiMode.SkillList && !lanternOpen)) return;
+        Camera view = BattleView.Camera;
+        if (view == null || !BesidePoint(view, currentActor, out Vector2 anchor)) return;
+        float blend = snapPanels ? 1f : 1f - Mathf.Exp(-Time.unscaledDeltaTime * 14f);
+        foreach (GameObject panel in new[] { commandPanel, skillPanel, lanternUI != null ? lanternUI.Panel : null })
+        {
+            if (panel != null && panel.activeInHierarchy) PlaceBeside(panel.transform as RectTransform, anchor, blend);
+        }
+
+        snapPanels = false;
+    }
+
+    private float ScreenScale() => rootCanvas != null ? rootCanvas.scaleFactor : 1f;
+
+    // Di kanan barisan party (party di kiri layar), sejajar tengah badan karakter
+    // yang giliran: menu tidak menutupi anggota party lain.
+    private bool BesidePoint(Camera view, Component actor, out Vector2 point)
+    {
+        point = default;
+        if (!ScreenRectOf(view, actor, out Rect body)) return false;
+        float right = body.xMax;
+        if (BattleManager.instance != null)
+        {
+            foreach (PlayerBattle member in BattleManager.instance.party)
+                if (member != null && ScreenRectOf(view, member, out Rect other)) right = Mathf.Max(right, other.xMax);
+        }
+
+        point = new Vector2(right + 30f * ScreenScale(), body.center.y);
+        return true;
+    }
+
+    /// <summary>Pratinjau editor (Update tidak berjalan): panel di samping karakter.</summary>
+    public void PreviewBeside(GameObject panel, Component actor, Canvas canvas)
+    {
+        rootCanvas = canvas;
+        Canvas.ForceUpdateCanvases();
+        Camera view = canvas != null ? canvas.worldCamera : null;
+        if (panel == null || view == null || !BesidePoint(view, actor, out Vector2 point)) return;
+        PlaceBeside(panel.transform as RectTransform, point, 1f);
+    }
+
+    // Sisi kiri-tengah panel di titik layar; dijaga di dalam layar, di bawah
+    // urutan giliran dan di atas kartu HP party.
+    private void PlaceBeside(RectTransform panel, Vector2 screenPoint, float blend)
+    {
+        RectTransform parent = panel != null ? panel.parent as RectTransform : null;
+        if (parent == null) return;
+        Camera uiCamera = rootCanvas != null && rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay ? rootCanvas.worldCamera : null;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPoint, uiCamera, out Vector2 local)) return;
+
+        Rect area = parent.rect;
+        Vector2 size = panel.rect.size;
+        float left = Mathf.Clamp(local.x, area.xMin + 24f, area.xMax - 24f - size.x);
+        float bottom = Mathf.Clamp(local.y - size.y * 0.5f, area.yMin + 150f, Mathf.Max(area.yMin + 150f, area.yMax - 250f - size.y));
+        Vector2 pivotPoint = new Vector2(left + size.x * panel.pivot.x, bottom + size.y * panel.pivot.y);
+        Vector2 anchorPoint = new Vector2(Mathf.Lerp(area.xMin, area.xMax, panel.anchorMin.x), Mathf.Lerp(area.yMin, area.yMax, panel.anchorMin.y));
+        panel.anchoredPosition = Vector2.Lerp(panel.anchoredPosition, pivotPoint - anchorPoint, blend);
+    }
+
+    private static bool ScreenRectOf(Camera view, Component unit, out Rect rect)
+    {
+        rect = default;
+        bool any = false;
+        Bounds bounds = default;
+        foreach (SpriteRenderer sprite in unit.GetComponentsInChildren<SpriteRenderer>())
+        {
+            if (sprite.sprite == null || !sprite.enabled) continue;
+            if (!any) bounds = sprite.bounds; else bounds.Encapsulate(sprite.bounds);
+            any = true;
+        }
+
+        if (!any) return false;
+        Vector2 min = new Vector2(float.MaxValue, float.MaxValue), max = new Vector2(float.MinValue, float.MinValue);
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 corner = new Vector3(i % 2 == 0 ? bounds.min.x : bounds.max.x, i / 2 % 2 == 0 ? bounds.min.y : bounds.max.y, i / 4 == 0 ? bounds.min.z : bounds.max.z);
+            Vector3 point = view.WorldToScreenPoint(corner);
+            if (point.z <= 0f) return false;
+            min = Vector2.Min(min, point);
+            max = Vector2.Max(max, point);
+        }
+
+        rect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        return true;
+    }
+
+    // Klik musuh/sekutu langsung di arena (bukan hanya namanya di HUD);
+    // kiri/kanan + Enter juga bisa, klik kanan/Backspace kembali.
+    private void UpdateWorldTargeting()
+    {
+        if (mode != UiMode.TargetSelect || BattleManager.instance == null || !IsPlayerInputAllowed()) return;
+        Camera view = BattleView.Camera;
+        if (view == null) return;
+
+        var candidates = new List<Component>();
+        if (targetingType == SkillTargetType.SingleAlly) candidates.AddRange(TargetableAllies());
+        else candidates.AddRange(AliveEnemies());
+        if (candidates.Count == 0) return;
+
+        if (PointerCancel())
+        {
+            OnCancelTargeting();
+            return;
+        }
+
+        bool overUi = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+        Component picked = null;
+        if (!overUi)
+        {
+            Vector2 pointer = PointerPosition();
+            float best = float.MaxValue;
+            foreach (Component candidate in candidates)
+            {
+                if (!ScreenRectOf(view, candidate, out Rect rect) || !rect.Contains(pointer)) continue;
+                float area = rect.width * rect.height;
+                if (area < best) { best = area; picked = candidate; }
+            }
+        }
+
+        if (picked != null) SetHovered(picked);
+
+        int step = CycleStep();
+        if (step != 0)
+        {
+            int current = Mathf.Max(0, candidates.IndexOf(HighlightedTarget()));
+            SetHovered(candidates[(current + step + candidates.Count) % candidates.Count]);
+        }
+
+        Component chosen = PointerClicked() && picked != null ? picked : ConfirmPressed() ? HighlightedTarget() : null;
+        if (chosen is EnemyBattle enemy) OnEnemySlotClicked(BattleManager.instance.enemies.IndexOf(enemy));
+        else if (chosen is PlayerBattle ally) OnAllySlotClicked(IndexInOrder(ally));
+    }
+
+    private void SetHovered(Component target)
+    {
+        if (target is EnemyBattle enemy) hoveredEnemyIndex = BattleManager.instance.enemies.IndexOf(enemy);
+        else if (target is PlayerBattle ally) hoveredAllyIndex = IndexInOrder(ally);
+    }
+
+    private static int IndexInOrder(PlayerBattle member)
+    {
+        IReadOnlyList<PlayerBattle> ordered = BattleManager.instance.PartyInOrder;
+        for (int i = 0; i < ordered.Count; i++) if (ordered[i] == member) return i;
+        return -1;
+    }
+
+    private static Vector2 PointerPosition()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null) return Mouse.current.position.ReadValue();
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        return Input.mousePosition;
+#else
+        return new Vector2(-1f, -1f);
+#endif
+    }
+
+    private static bool PointerClicked()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) return true;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetMouseButtonDown(0)) return true;
+#endif
+        return false;
+    }
+
+    private static bool PointerCancel()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame) return true;
+        if (Keyboard.current != null && Keyboard.current.backspaceKey.wasPressedThisFrame) return true;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Backspace)) return true;
+#endif
+        return false;
+    }
+
+    private static bool ConfirmPressed()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Keyboard.current != null && (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame)) return true;
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) return true;
+#endif
+        return false;
+    }
+
+    private static int CycleStep()
+    {
+#if ENABLE_INPUT_SYSTEM
+        Keyboard keys = Keyboard.current;
+        if (keys != null)
+        {
+            if (keys.rightArrowKey.wasPressedThisFrame || keys.dKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) return 1;
+            if (keys.leftArrowKey.wasPressedThisFrame || keys.aKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) return -1;
+        }
+#endif
+#if ENABLE_LEGACY_INPUT_MANAGER
+        if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.DownArrow)) return 1;
+        if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.UpArrow)) return -1;
+#endif
+        return 0;
     }
 
     // -------------------
@@ -669,10 +914,55 @@ public class BattleUIController : MonoBehaviour
     {
         SetMode(UiMode.Busy);
         SetPanelActive(gameOverPanel, true);
+        EnsureRetreatButton();
 
         if (turnLabelText != null)
         {
             turnLabelText.text = "Defeat";
+        }
+    }
+
+    // Tombol ketiga di panel kalah, dibuat dari salinan Main Menu supaya gayanya sama.
+    private Button retreatButton;
+
+    private void EnsureRetreatButton()
+    {
+        if (retreatButton != null || mainMenuButton == null || retryButton == null) return;
+
+        retreatButton = Instantiate(mainMenuButton, mainMenuButton.transform.parent);
+        retreatButton.name = "RetreatButton";
+        retreatButton.onClick = new Button.ButtonClickedEvent();
+        retreatButton.onClick.AddListener(() => BattleManager.instance?.Retreat());
+        TMP_Text label = retreatButton.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) label.text = BattleManager.RetreatsToEntrance ? "Retreat to Entrance" : "Retreat to Village";
+
+        // Di antara Retry dan Main Menu. Baris tombol dilebarkan untuk tiga tombol.
+        retreatButton.transform.SetSiblingIndex(mainMenuButton.transform.GetSiblingIndex());
+        var row = retreatButton.transform.parent as RectTransform;
+        var layout = row != null ? row.GetComponent<HorizontalLayoutGroup>() : null;
+        if (layout != null)
+        {
+            const float width = 210f;
+            foreach (Button button in new[] { retryButton, retreatButton, mainMenuButton })
+            {
+                var rect = (RectTransform)button.transform;
+                rect.sizeDelta = new Vector2(width, rect.sizeDelta.y);
+                var element = button.GetComponent<LayoutElement>();
+                if (element != null) { element.preferredWidth = width; element.minWidth = width; }
+            }
+
+            row.sizeDelta = new Vector2(width * 3f + layout.spacing * 2f, row.sizeDelta.y);
+            if (gameOverPanel != null && gameOverPanel.transform is RectTransform panel && panel.sizeDelta.x < row.sizeDelta.x + 60f)
+                panel.sizeDelta = new Vector2(row.sizeDelta.x + 60f, panel.sizeDelta.y);
+        }
+        else if (row != null)
+        {
+            var retry = (RectTransform)retryButton.transform;
+            var menu = (RectTransform)mainMenuButton.transform;
+            var rect = (RectTransform)retreatButton.transform;
+            Vector2 step = menu.anchoredPosition - retry.anchoredPosition;
+            rect.anchoredPosition = menu.anchoredPosition;
+            menu.anchoredPosition += step;
         }
     }
 
@@ -681,6 +971,8 @@ public class BattleUIController : MonoBehaviour
     // -------------------
     private void SetMode(UiMode newMode)
     {
+        // Panel yang baru muncul langsung di samping karakter (tanpa meluncur dari pojok).
+        if (newMode != mode) snapPanels = true;
         mode = newMode;
 
         SetPanelActive(commandPanel, newMode == UiMode.Command);
@@ -715,6 +1007,8 @@ public class BattleUIController : MonoBehaviour
     private void ShowCommandPanel()
     {
         SetMode(UiMode.Command);
+        // Kamera mendekat ke karakter yang memilih perintah.
+        if (currentActor != null) BattleCamera.Command(currentActor);
 
         // Karakter utama tidak menyerang langsung, jadi Attack tidak
         // masuk akal untuknya. Defend dipertahankan supaya gilirannya
@@ -920,7 +1214,14 @@ public class BattleUIController : MonoBehaviour
             return;
         }
 
-        string extra = $"  <color=#B5AC98>({CostText(skill)})</color>";
+        string cooldown = skill.cooldownTurns > 0
+            ? $" · Cooldown {skill.cooldownTurns}"
+            : skill.oncePerBattle ? " · Once per battle" : string.Empty;
+        int remaining = currentActor != null ? currentActor.GetCooldownRemaining(skill) : 0;
+        string wait = remaining > 0
+            ? $"\n<color=#C98A6A>Ready in {remaining} round{(remaining == 1 ? string.Empty : "s")}.</color>"
+            : string.Empty;
+        string extra = $"  <color=#B5AC98>({CostText(skill)}{cooldown})</color>{wait}";
 
         skillDescriptionText.text = $"<color=#F2D48A>{skill.skillName}</color>\n{skill.description}{extra}";
     }
@@ -932,6 +1233,12 @@ public class BattleUIController : MonoBehaviour
         if (actor == null || skill == null)
         {
             return string.Empty;
+        }
+
+        int cooldown = actor.GetCooldownRemaining(skill);
+        if (cooldown > 0)
+        {
+            return $"CD {cooldown}";
         }
 
         if (!actor.IsSkillAvailable(skill) && (skill.oncePerBattle || skill.oncePerTurn))
@@ -956,7 +1263,7 @@ public class BattleUIController : MonoBehaviour
         pendingIsBasicAttack = true;
         targetingFallen = false;
 
-        BeginTargeting(SkillTargetType.SingleEnemy, "Select an enemy");
+        BeginTargeting(SkillTargetType.SingleEnemy, "Click an enemy");
     }
 
     private void OnOpenSkillListClicked()
@@ -1008,9 +1315,9 @@ public class BattleUIController : MonoBehaviour
 
         BeginTargeting(
             skill.targetType,
-            targetingFallen ? "Select a fallen ally"
-                : skill.targetType == SkillTargetType.SingleAlly ? "Select an ally"
-                : "Select an enemy"
+            targetingFallen ? "Click a fallen ally"
+                : skill.targetType == SkillTargetType.SingleAlly ? "Click an ally"
+                : "Click an enemy"
         );
     }
 
@@ -1035,6 +1342,8 @@ public class BattleUIController : MonoBehaviour
         }
 
         SetMode(UiMode.TargetSelect);
+        // Kamera mundur supaya semua sasaran terlihat dan bisa diklik.
+        BattleCamera.Home();
 
         // Kalau cuma tersisa satu sasaran yang mungkin, langsung jalan
         // saja -- tidak perlu menyuruh pemain mengklik satu-satunya
@@ -1076,6 +1385,7 @@ public class BattleUIController : MonoBehaviour
         pendingSkill = null;
         RefreshSkillButtons(currentActor);
         SetMode(UiMode.SkillList);
+        if (currentActor != null) BattleCamera.Command(currentActor);
     }
 
     private void OnEnemySlotClicked(int index)
@@ -1245,6 +1555,7 @@ public class BattleUIController : MonoBehaviour
 
             slot.gameObject.SetActive(true);
             slot.text = order[i].characterName;
+            Portrait(SlotBox(slot).transform, slot, order[i], null, false);
 
             bool isCurrent =
                 order[i] == BattleManager.instance.CurrentActor;
@@ -1303,6 +1614,7 @@ public class BattleUIController : MonoBehaviour
             box.SetActive(true);
             slot.gameObject.SetActive(true);
             slot.text = ShortName(order[i].Name);
+            Portrait(box.transform, slot, order[i].member, order[i].enemy, false);
 
             bool isCurrent = order[i] == current;
             bool isDone = isCurrentRound && currentIndex >= 0 && i < currentIndex;
@@ -1333,6 +1645,56 @@ public class BattleUIController : MonoBehaviour
                 if (marker != null) marker.gameObject.SetActive(isCurrent);
             }
         }
+    }
+
+    // Shared identity presentation for the HP cards and turn timeline.
+    private static void Portrait(Transform parent, TMP_Text label, PlayerBattle member, EnemyBattle enemy, bool hpCard)
+    {
+        Sprite sprite = null;
+        if (member != null)
+        {
+            int index = member.role == PartyRole.MC ? 0 : member.role == PartyRole.FemaleFriend ? 1 : 2;
+            var theme = FieldHudTheme.Current;
+            if (theme != null && index < theme.portraits.Length) sprite = theme.portraits[index];
+        }
+        var actor = member != null ? member.transform : enemy != null ? enemy.transform : null;
+        if (sprite == null && actor != null) sprite = actor.GetComponentInChildren<SpriteRenderer>()?.sprite;
+        var child = parent.Find("IdentityPortrait");
+        Image portrait;
+        if (child == null)
+        {
+            var go = new GameObject("IdentityPortrait", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            portrait = go.GetComponent<Image>();
+            portrait.raycastTarget = false;
+            portrait.preserveAspect = true;
+        }
+        else portrait = child.GetComponent<Image>();
+        portrait.sprite = sprite;
+        portrait.enabled = sprite != null;
+        RectTransform rect = portrait.rectTransform;
+        // Kartu HP: potret lebih besar supaya Ivo/Wren/Corin langsung dikenali.
+        float size = hpCard ? 46f : 30f;
+        rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+        // Potret dicerminkan (menghadap kanan, ke arah nama); pivot di tengah supaya
+        // cerminannya tetap di tempat yang sama.
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(8f + size / 2f, (hpCard ? -2f : -4f) - size / 2f);
+        rect.sizeDelta = new Vector2(size, size);
+        rect.localScale = new Vector3(-1f, 1f, 1f);
+        var textRect = label.rectTransform;
+        textRect.anchorMin = new Vector2(0f, 1f);
+        textRect.anchorMax = new Vector2(1f, 1f);
+        textRect.pivot = new Vector2(0.5f, 1f);
+        textRect.offsetMin = new Vector2(hpCard ? 60f : 42f, hpCard ? -44f : -36f);
+        textRect.offsetMax = new Vector2(hpCard ? -126f : -6f, hpCard ? -6f : -4f);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = hpCard ? 16f : 12f;
+        label.fontSizeMax = hpCard ? 22f : 18f;
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        label.margin = Vector4.zero;
+        label.transform.SetAsLastSibling();
+        portrait.transform.SetAsLastSibling();
     }
 
     private static GameObject SlotBox(TMP_Text label)
@@ -1372,6 +1734,7 @@ public class BattleUIController : MonoBehaviour
             }
 
             SetPartySlotVisible(slot, true);
+            if (slot.nameText != null) Portrait(slot.nameText.transform.parent, slot.nameText, member, null, true);
 
             if (slot.nameText != null)
             {
@@ -1475,7 +1838,9 @@ public class BattleUIController : MonoBehaviour
 
             if (slot.nameText != null)
             {
-                slot.nameText.text = member.characterName;
+                slot.nameText.text = member.Level > 0
+                    ? $"{member.characterName} <size=70%><color=#E0A08A>Lv {member.Level}</color></size>"
+                    : member.characterName;
             }
 
             if (slot.hpFillImage != null && member.maxHP > 0)

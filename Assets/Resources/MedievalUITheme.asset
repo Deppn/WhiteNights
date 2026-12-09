@@ -446,13 +446,21 @@ MonoBehaviour:
   - key: ui_button_disabled
     sprite: {fileID: 21300000, guid: 5e0914c32e519ba4aa85b51cb348ce1d, type: 3}
   - key: ui_banner
-    sprite: {fileID: 21300000, guid: 5c72ba89cb0c5ad4aa4e1e8329ca3c16, type: 3}
+    sprite: {fileID: 21300000, guid: 5e5152408a74f9641841053a24215930, type: 3}
   - key: ui_banner_red
-    sprite: {fileID: 21300000, guid: dffb9b21e5dabc74bb67a27ab57cc344, type: 3}
+    sprite: {fileID: 21300000, guid: 602cd70d763e2e447beca03f5e49a480, type: 3}
+  - key: blue_header
+    sprite: {fileID: 21300000, guid: 5e5152408a74f9641841053a24215930, type: 3}
+  - key: red_banner
+    sprite: {fileID: 21300000, guid: 602cd70d763e2e447beca03f5e49a480, type: 3}
   - key: ui_chip_fill
     sprite: {fileID: 21300000, guid: 34a98d83dcf20a141a76f3ed836fd167, type: 3}
   - key: ui_chip_rim
     sprite: {fileID: 21300000, guid: c7f2d60824d10f64bb1b3bd0936994b6, type: 3}
+  - key: ui_plate
+    sprite: {fileID: 21300000, guid: c5fff0afde4c42346a6c64491f2e0d23, type: 3}
+  - key: ui_plate_lit
+    sprite: {fileID: 21300000, guid: a26eea12e3c6b454b8a4a5ad989e35ff, type: 3}
   - key: ui_bar_back
     sprite: {fileID: 21300000, guid: 41c8f8f573c9ca94faa856959216101c, type: 3}
   - key: ui_bar_fill
@@ -472,29 +480,59 @@ MonoBehaviour:
   - key: health_fill
     sprite: {fileID: 21300000, guid: db7e877c09ca71a49a56d8a200539cfb, type: 3}
   - key: ui_cursor_down
-    sprite: {fileID: 21300000, guid: 2ff820ab655c230408e67a53b2fc1a75, type: 3}
+    sprite: {fileID: 21300000, guid: 31afa44fa326d464a8d6b7f452a58ac6, type: 3}
   - key: ui_cursor
-    sprite: {fileID: 21300000, guid: 2f1b8403018aab44b9494718fcc484ff, type: 3}
+    sprite: {fileID: 21300000, guid: c66e8a0d9a320b0409ad49a4cbd4af4f, type: 3}
+  - key: down_arrow
+    sprite: {fileID: 21300000, guid: 31afa44fa326d464a8d6b7f452a58ac6, type: 3}
+  - key: arrow_button_right_red
+    sprite: {fileID: 21300000, guid: c66e8a0d9a320b0409ad49a4cbd4af4f, type: 3}
+  - key: up_arrow
+    sprite: {fileID: 21300000, guid: 3dde020cf06fef1469fd323605364246, type: 3}
+  - key: arrow_button_left_blue
+    sprite: {fileID: 21300000, guid: 42179ef8cae7c784da5fb146fae408fb, type: 3}
   - key: icon_attack
-    sprite: {fileID: 21300000, guid: 009d7dd05bd304145b184407dd388dba, type: 3}
+    sprite: {fileID: 21300000, guid: 22621edeb3924d044aad0ef8394326e5, type: 3}
   - key: icon_skill
-    sprite: {fileID: 21300000, guid: d32e890a82284b7449f44cd9a9e53979, type: 3}
+    sprite: {fileID: 21300000, guid: fefc62545f0dece488d05b1e96a6be22, type: 3}
   - key: icon_defend
-    sprite: {fileID: 21300000, guid: e71c0c9fea593164a9b488172ef7d331, type: 3}
+    sprite: {fileID: 21300000, guid: a22cacb9b1ffee741884c0544f85603e, type: 3}
   - key: icon_install
-    sprite: {fileID: 21300000, guid: 8c821cb0d3ee64d4ca2a4d5a66f3cd5e, type: 3}
+    sprite: {fileID: 21300000, guid: 3df0e09bea427284c8e80477df4a220b, type: 3}
   - key: icon_brighten
-    sprite: {fileID: 21300000, guid: 9f7c5848387fcbd4eba217d163df9f7d, type: 3}
+    sprite: {fileID: 21300000, guid: 4676affff0186b64a8f5f7f0372e0836, type: 3}
   - key: icon_endturn
-    sprite: {fileID: 21300000, guid: c8d73e41186cb2b43aec63e8d513f432, type: 3}
+    sprite: {fileID: 21300000, guid: 49e5c772bd59cc1448797a894d3e84b6, type: 3}
+  - key: icon_flee
+    sprite: {fileID: 21300000, guid: 3e583557a8706e342bf15dc0126e972f, type: 3}
+  - key: icon_speed
+    sprite: {fileID: 21300000, guid: b273841a4debfdd48aa01071e414b8c8, type: 3}
+  - key: icon_heal
+    sprite: {fileID: 21300000, guid: 5161d3fa0ed133a47aaffde682f891cc, type: 3}
+  - key: icon_star
+    sprite: {fileID: 21300000, guid: 7a82981433373a2439e661e5a901394b, type: 3}
+  - key: Sword_1
+    sprite: {fileID: 21300000, guid: 22621edeb3924d044aad0ef8394326e5, type: 3}
+  - key: Tome_1_1
+    sprite: {fileID: 21300000, guid: fefc62545f0dece488d05b1e96a6be22, type: 3}
+  - key: Medium_Shield_1
+    sprite: {fileID: 21300000, guid: a22cacb9b1ffee741884c0544f85603e, type: 3}
+  - key: Necklace_2
+    sprite: {fileID: 21300000, guid: 3df0e09bea427284c8e80477df4a220b, type: 3}
+  - key: wn_icon_lantern
+    sprite: {fileID: 21300000, guid: 4676affff0186b64a8f5f7f0372e0836, type: 3}
+  - key: wn_icon_hourglass
+    sprite: {fileID: 21300000, guid: 49e5c772bd59cc1448797a894d3e84b6, type: 3}
   - key: icon_mage
     sprite: {fileID: 21300000, guid: e3868107904a5c24cb172bb16dc728a9, type: 3}
   - key: icon_back
-    sprite: {fileID: 21300000, guid: 69b89aad80787c3489d7a2ac45950328, type: 3}
+    sprite: {fileID: 21300000, guid: f3ce03cb6f9dae8409b02b2d6af994fb, type: 3}
+  - key: back_button(1)
+    sprite: {fileID: 21300000, guid: f3ce03cb6f9dae8409b02b2d6af994fb, type: 3}
   - key: icon_inventory
-    sprite: {fileID: 21300000, guid: d98cb28a73421164c8a73a2421eb6ebb, type: 3}
+    sprite: {fileID: 21300000, guid: 3b08cdff36be812459dec081f0187895, type: 3}
   - key: icon_quest
-    sprite: {fileID: 21300000, guid: ca48525b6b679ed42a829e2d3a0e5fb9, type: 3}
+    sprite: {fileID: 21300000, guid: 7b5309ce852ee204987d6e7d11d36cdd, type: 3}
   - key: icon_play
     sprite: {fileID: 21300000, guid: c26f344b4f3303a4f97d6e000129dd42, type: 3}
   - key: icon_home
@@ -502,11 +540,23 @@ MonoBehaviour:
   - key: icon_coin
     sprite: {fileID: 21300000, guid: 45ead08d2c2b7e942818e110451cc377, type: 3}
   - key: icon_up
-    sprite: {fileID: 21300000, guid: f6361e9e6e34f0c4eaddf84e86f3ef21, type: 3}
+    sprite: {fileID: 21300000, guid: 3dde020cf06fef1469fd323605364246, type: 3}
   - key: icon_down
-    sprite: {fileID: 21300000, guid: 2ff820ab655c230408e67a53b2fc1a75, type: 3}
+    sprite: {fileID: 21300000, guid: 31afa44fa326d464a8d6b7f452a58ac6, type: 3}
   - key: icon_left
-    sprite: {fileID: 21300000, guid: 55ce008d9db811f4fb30f68f8801c4df, type: 3}
+    sprite: {fileID: 21300000, guid: 42179ef8cae7c784da5fb146fae408fb, type: 3}
+  - key: token_spark
+    sprite: {fileID: 21300000, guid: 203ff5f2bd6870241988ddc5a0baee4a, type: 3}
+  - key: token_flame
+    sprite: {fileID: 21300000, guid: 33ebf6f0ba1b4d24ba1f8840e11e4d49, type: 3}
+  - key: token_blaze
+    sprite: {fileID: 21300000, guid: c89c4e148a60cf1418909935213f944d, type: 3}
+  - key: token_glow
+    sprite: {fileID: 21300000, guid: 437abbbe107c64c46a059babae5cedf2, type: 3}
+  - key: token_flame_empty
+    sprite: {fileID: 21300000, guid: 5e021cb0fa5ee5b498e70a8b6ec55106, type: 3}
+  - key: token_glow_empty
+    sprite: {fileID: 21300000, guid: ba6429dd9d49cea48ae62026abb27eae, type: 3}
   - key: medieval_panel
     sprite: {fileID: 21300000, guid: 27a39b1a6de5c95439cafcfc7ff93d6d, type: 3}
   - key: small_gauge
@@ -520,11 +570,11 @@ MonoBehaviour:
   - key: timer_bar
     sprite: {fileID: 21300000, guid: ba750c9b90dc1f34ebd6bda79fa2103f, type: 3}
   - key: sword_icon
-    sprite: {fileID: 21300000, guid: 009d7dd05bd304145b184407dd388dba, type: 3}
+    sprite: {fileID: 21300000, guid: 22621edeb3924d044aad0ef8394326e5, type: 3}
   - key: gem_icon
-    sprite: {fileID: 21300000, guid: d32e890a82284b7449f44cd9a9e53979, type: 3}
+    sprite: {fileID: 21300000, guid: fefc62545f0dece488d05b1e96a6be22, type: 3}
   - key: zone_icon_shield
-    sprite: {fileID: 21300000, guid: e71c0c9fea593164a9b488172ef7d331, type: 3}
-  headingFont: {fileID: 11400000, guid: b433bc3337a6ed54ba102d2982385439, type: 2}
-  bodyFont: {fileID: 11400000, guid: e650d06fa48277b4dbb520de669e35eb, type: 2}
+    sprite: {fileID: 21300000, guid: a22cacb9b1ffee741884c0544f85603e, type: 3}
+  headingFont: {fileID: 11400000, guid: cb6964e52b9a97d40a42f517ebfda1c5, type: 2}
+  bodyFont: {fileID: 11400000, guid: 94a5352dc301ac749a1ec4d8da4e5951, type: 2}
   pixelScale: 3

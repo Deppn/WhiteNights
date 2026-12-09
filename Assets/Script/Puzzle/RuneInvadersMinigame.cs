@@ -36,7 +36,7 @@ public class RuneInvadersMinigame :
 
     [SerializeField]
     private string minigameDisplayName =
-        "Rune Invaders";
+        "Sorting Rush";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -63,7 +63,7 @@ public class RuneInvadersMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Seluruh makhluk mimpi berhasil dipukul mundur.";
+        "All dream creatures were driven back.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -231,7 +231,7 @@ public class RuneInvadersMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Mainkan Rune Invaders";
+        "[F] Start the Sorting Rush";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -436,7 +436,7 @@ public class RuneInvadersMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -446,7 +446,7 @@ public class RuneInvadersMinigame :
             if (!HasRequiredSceneReferences())
             {
                 ShowNotification(
-                    "Referensi UI Rune Invaders belum lengkap."
+                    "Rune Invaders UI references are incomplete."
                 );
                 return;
             }
@@ -458,7 +458,7 @@ public class RuneInvadersMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
             return;
         }
@@ -502,12 +502,12 @@ public class RuneInvadersMinigame :
     {
         if (completed)
         {
-            return "Minigame Rune Invaders sudah selesai.";
+            return $"{minigameDisplayName} is already complete.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk memulai Rune Invaders.";
+            return $"Press F to start {minigameDisplayName}.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -521,13 +521,13 @@ public class RuneInvadersMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName}, lalu tekan Use " +
-                "untuk memulai Rune Invaders.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                $"to start {minigameDisplayName}.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -537,40 +537,40 @@ public class RuneInvadersMinigame :
     {
         if (completed)
         {
-            resultMessage = "Minigame ini sudah selesai.";
+            resultMessage = "This minigame is already complete.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (!HasRequiredSceneReferences())
         {
             resultMessage =
-                "Referensi UI Rune Invaders belum lengkap.";
+                "Rune Invaders UI references are incomplete.";
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai minigame ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this minigame.";
             return false;
         }
 
@@ -578,7 +578,7 @@ public class RuneInvadersMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -590,7 +590,7 @@ public class RuneInvadersMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -603,7 +603,7 @@ public class RuneInvadersMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -629,8 +629,8 @@ public class RuneInvadersMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Rune Invaders segera dimulai.";
+            $"Used {requiredStartItem.itemName}. " +
+            $"{minigameDisplayName} is starting.";
         return true;
     }
 
@@ -687,7 +687,7 @@ public class RuneInvadersMinigame :
             attemptWon = false;
             gameplayActive = true;
             SetFeedback(
-                "A/D atau panah untuk bergerak — SPACE untuk menembak",
+                "A/D or arrows to move, SPACE to shoot",
                 Color.white
             );
 
@@ -705,7 +705,7 @@ public class RuneInvadersMinigame :
                 onAttemptFailed?.Invoke();
 
                 SetFeedback(
-                    "PERTAHANAN RUNTUH — LEVEL DIULANG",
+                    "DEFENSE BROKEN. LEVEL RESTARTS",
                     new Color(1f, 0.35f, 0.35f)
                 );
 
@@ -738,7 +738,7 @@ public class RuneInvadersMinigame :
 
         if (countdownText != null)
         {
-            countdownText.text = "MULAI!";
+            countdownText.text = "START!";
         }
 
         yield return new WaitForSecondsRealtime(0.45f);
@@ -770,7 +770,7 @@ public class RuneInvadersMinigame :
 
         UpdateHUD();
         SetFeedback(
-            "Bersiap mempertahankan gerbang rune.",
+            "Get ready to defend the rune gate.",
             Color.white
         );
     }
@@ -1311,7 +1311,7 @@ public class RuneInvadersMinigame :
         if (won)
         {
             SetFeedback(
-                "LEVEL SELESAI!",
+                "LEVEL CLEAR!",
                 new Color(0.45f, 1f, 0.55f)
             );
         }
@@ -1359,7 +1359,7 @@ public class RuneInvadersMinigame :
         string resultMessage =
             rewardGranted && rewardItem != null
                 ? completionMessage +
-                    $" Hadiah: {rewardItem.itemName} " +
+                    $" Reward: {rewardItem.itemName} " +
                     $"x{rewardAmount}."
                 : completionMessage;
 
@@ -1425,12 +1425,12 @@ public class RuneInvadersMinigame :
 
         if (livesText != null)
         {
-            livesText.text = $"NYAWA  {Mathf.Max(0, lives)}";
+            livesText.text = $"LIVES  {Mathf.Max(0, lives)}";
         }
 
         if (enemyCountText != null)
         {
-            enemyCountText.text = $"MUSUH  {enemies.Count}";
+            enemyCountText.text = $"ENEMIES {enemies.Count}";
         }
     }
 

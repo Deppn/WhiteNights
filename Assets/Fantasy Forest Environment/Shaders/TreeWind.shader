@@ -5,6 +5,7 @@ Shader "Fantasy Forest/TreeWind"
 	Properties
 	{
 		[HideInInspector] _AlphaCutoff("Alpha Cutoff ", Range(0, 1)) = 0.5
+		[HideInInspector] _PCSLitHole("LitHole Support", Float) = 1
 		[HideInInspector] _EmissionColor("Emission Color", Color) = (1,1,1,1)
 		[ASEBegin][Enum(Off,0,Front,1,Back,2)]_CullMode("Cull Mode", Int) = 2
 		_MainTex("Main Texture", 2D) = "white" {}
@@ -198,6 +199,7 @@ Shader "Fantasy Forest/TreeWind"
 			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/UnityInstancing.hlsl"
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderGraphFunctions.hlsl"
+			#include "Assets/PrinceCreates/PCShaders/PCS_LitHole.hlsl"
 			
 			#if ASE_SRP_VERSION <= 70108
 			#define REQUIRES_VERTEX_SHADOW_COORD_INTERPOLATOR
@@ -470,6 +472,7 @@ Shader "Fantasy Forest/TreeWind"
 			{
 				UNITY_SETUP_INSTANCE_ID(IN);
 				UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(IN);
+				PCSLitHoleClip( IN.clipPos );
 
 				#ifdef LOD_FADE_CROSSFADE
 					LODDitheringTransition( IN.clipPos.xyz, unity_LODFade.x );
@@ -1006,6 +1009,7 @@ Shader "Fantasy Forest/TreeWind"
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderGraphFunctions.hlsl"
+			#include "Assets/PrinceCreates/PCShaders/PCS_LitHole.hlsl"
 			#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 
 			#define ASE_NEEDS_VERT_POSITION
@@ -1234,6 +1238,7 @@ Shader "Fantasy Forest/TreeWind"
 			{
 				UNITY_SETUP_INSTANCE_ID(IN);
 				UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX( IN );
+				PCSLitHoleClip( IN.clipPos );
 
 				#if defined(ASE_NEEDS_FRAG_WORLD_POSITION)
 				float3 WorldPosition = IN.worldPos;

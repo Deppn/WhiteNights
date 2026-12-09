@@ -100,17 +100,19 @@ public class DoorHingeFixed :
     public bool IsMoving => isMoving;
     public bool IsUnlocked => isUnlocked;
 
-    private string DoorSaveKey
-    {
-        get
-        {
-            string safeId = string.IsNullOrWhiteSpace(doorId)
-                ? gameObject.scene.name + "_" + gameObject.name
-                : doorId;
+    private string SafeId => string.IsNullOrWhiteSpace(doorId)
+        ? gameObject.scene.name + "_" + gameObject.name
+        : doorId;
 
-            return "UnlockedDoor_" + safeId;
-        }
-    }
+    private string DoorSaveKey => "UnlockedDoor_" + SafeId;
+
+    /// <summary>
+    /// Pintu terkunci yang sudah dibuka tetap terbuka saat scene dimuat lagi
+    /// (dulu selalu tertutup lagi, jadi jalan ke area berikutnya terlihat terhalang).
+    /// </summary>
+    public const string OpenedPrefix = "OpenedDoor_";
+
+    private string OpenSaveKey => OpenedPrefix + SafeId;
 
     private void Reset()
     {
@@ -154,6 +156,22 @@ public class DoorHingeFixed :
         {
             portalCollider.enabled = false;
         }
+
+        if (
+            isUnlocked &&
+            saveUnlockedState &&
+            PlayerPrefs.GetInt(OpenSaveKey, 0) == 1
+        )
+        {
+            Vector3 euler = doorHinge.localEulerAngles;
+            doorHinge.localEulerAngles = new Vector3(euler.x, openedY, euler.z);
+            isOpen = true;
+
+            if (portalCollider != null)
+            {
+                portalCollider.enabled = true;
+            }
+        }
     }
 
     private void ConfigureTrigger()
@@ -189,7 +207,7 @@ public class DoorHingeFixed :
             return;
         }
 
-        if (!PressedInteract())
+        if (!InteractionChoice.Pressed(this, GetPromptText()))
         {
             return;
         }
@@ -253,7 +271,7 @@ public class DoorHingeFixed :
         if (isMoving)
         {
             resultMessage =
-                "Pintu sedang bergerak. Tunggu sebentar.";
+                "The door is moving. Wait a moment.";
 
             return false;
         }
@@ -261,7 +279,7 @@ public class DoorHingeFixed :
         if (isUnlocked)
         {
             resultMessage =
-                "Pintu ini sudah tidak terkunci.";
+                "This door is already unlocked.";
 
             return false;
         }
@@ -271,7 +289,7 @@ public class DoorHingeFixed :
             UnlockDoor();
 
             resultMessage =
-                "Pintu berhasil dibuka.";
+                "The door is open.";
 
             if (openAfterUsingItem)
             {
@@ -285,7 +303,7 @@ public class DoorHingeFixed :
         if (selectedItem == null)
         {
             resultMessage =
-                "Pilih item terlebih dahulu.";
+                "Select an item first.";
 
             return false;
         }
@@ -293,8 +311,8 @@ public class DoorHingeFixed :
         if (selectedItem != requiredItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat " +
-                "digunakan pada pintu ini.";
+                $"{selectedItem.itemName} cannot " +
+                "be used on this door.";
 
             return false;
         }
@@ -305,7 +323,7 @@ public class DoorHingeFixed :
         if (inventory == null)
         {
             resultMessage =
-                "InventoryManager tidak ditemukan.";
+                "InventoryManager not found.";
 
             Debug.LogError(
                 "DoorHingeFixed: InventoryManager tidak ditemukan.",
@@ -318,8 +336,8 @@ public class DoorHingeFixed :
         if (!inventory.HasItem(requiredItem, requiredAmount))
         {
             resultMessage =
-                $"Kamu membutuhkan {requiredItem.itemName} " +
-                $"sebanyak {requiredAmount}.";
+                $"You need {requiredItem.itemName} " +
+                $"x{requiredAmount}.";
 
             return false;
         }
@@ -334,7 +352,7 @@ public class DoorHingeFixed :
             if (!removed)
             {
                 resultMessage =
-                    $"Gagal menggunakan " +
+                    $"Could not use " +
                     $"{requiredItem.itemName}.";
 
                 return false;
@@ -347,12 +365,12 @@ public class DoorHingeFixed :
         {
             resultMessage =
                 $"{requiredItem.itemName} digunakan. " +
-                "Pintu berhasil dibuka.";
+                "The door is open.";
         }
         else
         {
             resultMessage =
-                $"Pintu berhasil dibuka menggunakan " +
+                $"Door opened with " +
                 $"{requiredItem.itemName}.";
         }
 
@@ -373,17 +391,17 @@ public class DoorHingeFixed :
     {
         if (isMoving)
         {
-            return "Pintu sedang bergerak.";
+            return "The door is moving.";
         }
 
         if (isUnlocked)
         {
-            return "Pintu ini sudah tidak terkunci.";
+            return "This door is already unlocked.";
         }
 
         if (requiredItem == null)
         {
-            return "Pintu ini tidak memerlukan item.";
+            return "This door needs no item.";
         }
 
         InventoryManager inventory =
@@ -395,20 +413,20 @@ public class DoorHingeFixed :
         )
         {
             return
-                $"Pilih {requiredItem.itemName}, " +
-                "lalu tekan tombol Use.";
+                $"Select {requiredItem.itemName}, " +
+                "then press Use.";
         }
 
         return
-            $"Pintu membutuhkan {requiredItem.itemName} " +
-            $"sebanyak {requiredAmount}.";
+            $"The door needs {requiredItem.itemName} " +
+            $"x{requiredAmount}.";
     }
 
     private string GetLockedInteractionMessage()
     {
         if (requiredItem == null)
         {
-            return "Pintu terkunci.";
+            return "The door is locked.";
         }
 
         InventoryManager inventory =
@@ -420,12 +438,12 @@ public class DoorHingeFixed :
         )
         {
             return
-                $"Tekan Tab, pilih {requiredItem.itemName}, " +
-                "lalu tekan Use.";
+                $"Press Tab, select {requiredItem.itemName}, " +
+                "then press Use.";
         }
 
         return
-            $"Pintu terkunci. Kamu membutuhkan " +
+            $"The door is locked. You need " +
             $"{requiredItem.itemName}.";
     }
 
@@ -624,6 +642,12 @@ public class DoorHingeFixed :
         isMoving = false;
         rotateCoroutine = null;
 
+        if (saveUnlockedState && isUnlocked)
+        {
+            if (isOpen) PlayerPrefs.SetInt(OpenSaveKey, 1);
+            else PlayerPrefs.DeleteKey(OpenSaveKey);
+        }
+
         if (portalCollider != null)
         {
             portalCollider.enabled = isOpen;
@@ -658,14 +682,14 @@ public class DoorHingeFixed :
     {
         if (isMoving)
         {
-            return "Pintu sedang bergerak...";
+            return "The door is moving...";
         }
 
         if (isOpen)
         {
             if (canCloseAgain)
             {
-                return "[F] Tutup pintu";
+                return "[F] Close door";
             }
 
             return string.Empty;
@@ -673,7 +697,7 @@ public class DoorHingeFixed :
 
         if (isUnlocked || requiredItem == null)
         {
-            return "[F] Buka pintu";
+            return "[F] Open door";
         }
 
         InventoryManager inventory =
@@ -685,12 +709,12 @@ public class DoorHingeFixed :
         )
         {
             return
-                $"[Tab] Pilih {requiredItem.itemName}, " +
-                "lalu tekan Use";
+                $"[Tab] Select {requiredItem.itemName}, " +
+                "then press Use";
         }
 
         return
-            $"Pintu terkunci — butuh " +
+            $"Locked. Needs " +
             $"{requiredItem.itemName}";
     }
 
@@ -870,6 +894,7 @@ public class DoorHingeFixed :
     public void ResetDoorStatus()
     {
         PlayerPrefs.DeleteKey(DoorSaveKey);
+        PlayerPrefs.DeleteKey(OpenSaveKey);
         PlayerPrefs.Save();
 
         isUnlocked =

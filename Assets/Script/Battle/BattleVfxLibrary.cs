@@ -111,6 +111,7 @@ public class BattleVfxLibrary : ScriptableObject
             case SkillEffectType.DamageReduction:
                 return buff;
             case SkillEffectType.DebuffDef:
+            case SkillEffectType.DebuffAtk:
             case SkillEffectType.Analyze:
                 return debuff;
             default:

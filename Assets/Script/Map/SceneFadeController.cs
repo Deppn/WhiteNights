@@ -17,7 +17,8 @@ public sealed class SceneFadeController : MonoBehaviour
     [SerializeField] private float postLoadBlackDelay = 0.25f;
 
     [Header("Canvas")]
-    [SerializeField] private int sortingOrder = 32767;
+    // Di bawah layar loading (LoadingScreen, 32100) yang tampil saat layar hitam.
+    [SerializeField] private int sortingOrder = 32000;
 
     private CanvasGroup fadeCanvasGroup;
     private Image fadeImage;
@@ -42,6 +43,9 @@ public sealed class SceneFadeController : MonoBehaviour
     {
         EnsureExists();
     }
+
+    /// <summary>Layar hitam (sebagian atau penuh) sedang menutupi scene.</summary>
+    public bool IsCovering => fadeCanvasGroup != null && fadeCanvasGroup.alpha > 0.01f;
 
     public static SceneFadeController EnsureExists()
     {

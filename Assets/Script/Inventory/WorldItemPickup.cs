@@ -116,6 +116,9 @@ public class WorldItemPickup : MonoBehaviour
     private float lastPlayerContactTime = -1f;
     private bool promptContactActive;
 
+    /// <summary>Masih bisa diambil (dipakai LootGlow).</summary>
+    public bool IsAvailable => !hasBeenPickedUp && isActiveAndEnabled;
+
     private string SaveKey
     {
         get
@@ -208,7 +211,7 @@ public class WorldItemPickup : MonoBehaviour
 
         if (
             requireInteractButton &&
-            InteractPressedThisFrame()
+            InteractionChoice.Pressed(this, GetPromptText())
         )
         {
             PickupItem();
@@ -340,17 +343,17 @@ public class WorldItemPickup : MonoBehaviour
 
         if (configuredItems.Count == 0)
         {
-            return "[F] Ambil item";
+            return "[F] Take item";
         }
 
         if (configuredItems.Count == 1)
         {
             return
-                $"[F] Ambil {configuredItems[0].item.itemName}";
+                $"[F] Take {configuredItems[0].item.itemName}";
         }
 
         return
-            $"[F] Ambil {configuredItems.Count} jenis item";
+            $"[F] Take {configuredItems.Count} items";
     }
 
     private List<PickupItemEntry> GetConfiguredPickupItems()

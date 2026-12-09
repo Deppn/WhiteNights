@@ -16,7 +16,7 @@ public sealed class DungeonShelfShortcut : ExpeditionInteractable
 
     protected override string CurrentPrompt => opened || moving ? "" :
         CanOpenFrom(PlayerBody() != null ? PlayerBody().position : transform.position)
-            ? "[F] Dorong rak — buka jalan pintas" : "Rak hanya bisa didorong dari sisi seberang.";
+            ? "[F] Push the shelf to open a shortcut" : "The shelf can only be pushed from the other side.";
     protected override bool CanUse => !opened && !moving && shelf != null && PlayerBody() != null &&
         CanOpenFrom(PlayerBody().position);
 
@@ -50,6 +50,6 @@ public sealed class DungeonShelfShortcut : ExpeditionInteractable
         opened = true;
         moving = false;
         if (saveOpenedState) { PlayerPrefs.SetInt(SaveKey, 1); PlayerPrefs.Save(); }
-        Notify("Jalan pintas ke Ruang Tengah terbuka.");
+        Notify("Shortcut to the Middle Hall opened.");
     }
 }

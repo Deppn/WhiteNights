@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31284b882d3a19841a0343468c95af0b, type: 3}
+  m_Name: WayfindingFx
+  m_EditorClassIdentifier: Assembly-CSharp::WayfindingFx
+  glowMaterial: {fileID: 2100000, guid: 3bd0bff47a21f0b4089acd1d1b075bb3, type: 2}
+  glowColor: {r: 1, g: 0.78, b: 0.36, a: 0.85}
+  glowSize: {x: 0.6, y: 1.05}
+  glowPerMeter: 0
+  streamHalfWidth: 0.28
+  streamSpeed: 1.2
+  sparkleMaterial: {fileID: 2100000, guid: 2372c82814ea2ed41aed3d611d81953d, type: 2}
+  sparkleColor: {r: 1, g: 0.86, b: 0.5, a: 1}
+  sparkleSize: {x: 0.3, y: 0.55}
+  sparklesPerMeter: 2
+  destinationPrefab: {fileID: 1796635450895110, guid: 1103bc5779fcc26419c248d4fd2f8586, type: 3}
+  destinationScale: 0.4
+  destinationTint: {r: 1, g: 0.82, b: 0.42, a: 1}
+  destinationGlowPrefab: {fileID: 1242912157399330, guid: 6066b7833d493734a9af353bbd046758, type: 3}
+  destinationGlowScale: 1.4
+  destinationGlowHeight: 1.1

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Apel merah
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemData
   itemId: ApelI
-  itemName: Apel Merah
+  itemName: Red Apple
   description: 
   icon: {fileID: 21300000, guid: a1c8451e319ee1c4f87abbc6b6afcfbb, type: 3}
   canStack: 0

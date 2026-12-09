@@ -31,7 +31,7 @@ public class DreamBulletHellMinigame :
 
     [SerializeField]
     private string minigameDisplayName =
-        "Ritual Hujan Mimpi";
+        "Dream Rain Ritual";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -58,7 +58,7 @@ public class DreamBulletHellMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Pemain berhasil bertahan dari seluruh hujan sihir.";
+        "You survived the whole rain of magic.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -218,7 +218,7 @@ public class DreamBulletHellMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Mulai Ritual Hujan Mimpi";
+        "[F] Begin the Dream Rain Ritual";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -416,7 +416,7 @@ public class DreamBulletHellMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -426,7 +426,7 @@ public class DreamBulletHellMinigame :
             if (!HasRequiredReferences())
             {
                 ShowNotification(
-                    "Referensi UI Dream Bullet Hell belum lengkap."
+                    "Dream Bullet Hell UI references are incomplete."
                 );
                 return;
             }
@@ -438,7 +438,7 @@ public class DreamBulletHellMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
             return;
         }
@@ -482,12 +482,12 @@ public class DreamBulletHellMinigame :
     {
         if (completed)
         {
-            return "Ritual Hujan Mimpi sudah selesai.";
+            return "The Dream Rain Ritual is already complete.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk memulai Ritual Hujan Mimpi.";
+            return "Press F to begin the Dream Rain Ritual.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -501,13 +501,13 @@ public class DreamBulletHellMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName}, lalu tekan Use " +
-                "untuk memulai ritual.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                "to start the ritual.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -517,40 +517,40 @@ public class DreamBulletHellMinigame :
     {
         if (completed)
         {
-            resultMessage = "Minigame ini sudah selesai.";
+            resultMessage = "This minigame is already complete.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (!HasRequiredReferences())
         {
             resultMessage =
-                "Referensi UI Dream Bullet Hell belum lengkap.";
+                "Dream Bullet Hell UI references are incomplete.";
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai ritual ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this ritual.";
             return false;
         }
 
@@ -558,7 +558,7 @@ public class DreamBulletHellMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -570,7 +570,7 @@ public class DreamBulletHellMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -583,7 +583,7 @@ public class DreamBulletHellMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -609,8 +609,8 @@ public class DreamBulletHellMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Ritual segera dimulai.";
+            $"Used {requiredStartItem.itemName}. " +
+            "The ritual is starting.";
         return true;
     }
 
@@ -666,7 +666,7 @@ public class DreamBulletHellMinigame :
             gameplayActive = true;
 
             SetFeedback(
-                "WASD bergerak — tahan SHIFT untuk fokus",
+                "WASD to move, hold SHIFT to focus",
                 Color.white
             );
 
@@ -684,7 +684,7 @@ public class DreamBulletHellMinigame :
                 onAttemptFailed?.Invoke();
 
                 SetFeedback(
-                    "RITUAL GAGAL — MENCOBA KEMBALI",
+                    "RITUAL FAILED. TRYING AGAIN",
                     new Color(1f, 0.35f, 0.35f)
                 );
 
@@ -717,7 +717,7 @@ public class DreamBulletHellMinigame :
 
         if (countdownText != null)
         {
-            countdownText.text = "MULAI!";
+            countdownText.text = "START!";
         }
 
         yield return new WaitForSecondsRealtime(0.45f);
@@ -824,7 +824,7 @@ public class DreamBulletHellMinigame :
         if (phaseText != null)
         {
             phaseText.text =
-                $"POLA {currentPhase} / 4 — " +
+                $"PATTERN {currentPhase} / 4: " +
                 GetPhaseName(currentPhase);
         }
     }
@@ -834,13 +834,13 @@ public class DreamBulletHellMinigame :
         switch (phase)
         {
             case 1:
-                return "HUJAN EMBUN";
+                return "DEW RAIN";
             case 2:
-                return "KIPAS PEMBURU";
+                return "HUNTER'S FAN";
             case 3:
                 return "LINGKARAN RUNE";
             default:
-                return "DINDING CAHAYA";
+                return "WALL OF LIGHT";
         }
     }
 
@@ -1210,7 +1210,7 @@ public class DreamBulletHellMinigame :
         if (won)
         {
             SetFeedback(
-                "RITUAL SELESAI!",
+                "RITUAL COMPLETE!",
                 new Color(0.45f, 1f, 0.55f)
             );
         }
@@ -1264,7 +1264,7 @@ public class DreamBulletHellMinigame :
         string resultMessage =
             rewardGranted && rewardItem != null
                 ? completionMessage +
-                    $" Hadiah: {rewardItem.itemName} " +
+                    $" Reward: {rewardItem.itemName} " +
                     $"x{rewardAmount}."
                 : completionMessage;
 
@@ -1327,12 +1327,12 @@ public class DreamBulletHellMinigame :
 
         if (livesText != null)
         {
-            livesText.text = $"NYAWA  {Mathf.Max(0, lives)}";
+            livesText.text = $"LIVES  {Mathf.Max(0, lives)}";
         }
 
         if (timerText != null)
         {
-            timerText.text = $"WAKTU  {remaining:00.0}";
+            timerText.text = $"TIME {remaining:00.0}";
         }
 
         if (timerSlider != null)

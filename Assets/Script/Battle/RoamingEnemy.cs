@@ -5,7 +5,11 @@ using UnityEngine;
 /// Simbol musuh di field ala Persona. Berkeliling di sekitar posisi awal,
 /// mengejar pemain yang mendekat, lalu memulai battle saat bersentuhan. Di
 /// scene Battle yang muncul adalah musuh asli dari Encounter, bukan simbol ini.
-/// Setelah battle dimenangkan simbol hilang permanen, sama seperti BattleTrigger.
+///
+/// Setelah battle dimenangkan simbol biasa hilang sampai pemain pindah area
+/// (AreaVisit), lalu muncul lagi saat area itu dimasuki kembali. Simbol cerita
+/// (encounter yang menaikkan Story Stage, memutar cutscene, bos, simbol yang
+/// tidak berkeliling, atau yang punya Disable When Cleared) hilang permanen.
 ///
 /// Bisa juga jadi aktor cutscene (StoryNPCActor di objek yang sama): panggil
 /// ShowAlert / StrikePlayer dari On Step Reached, lalu StartBattleNow dari
@@ -50,8 +54,16 @@ public sealed class RoamingEnemy : MonoBehaviour
     public Color hitColor = new Color(1f, 0.3f, 0.3f, 1f);
 
     [Header("Setelah Battle")]
-    [Tooltip("ON: simbol muncul lagi walau sudah dikalahkan (untuk area grinding).")]
+    [Tooltip("ON: simbol muncul lagi walau sudah dikalahkan, bahkan tanpa pindah area (untuk area grinding).")]
     public bool respawnAfterVictory = false;
+    [Tooltip(
+        "ON: simbol biasa yang sudah dikalahkan muncul lagi setiap kali pemain " +
+        "pindah area lalu kembali. Tidak berlaku untuk simbol cerita (lihat " +
+        "keterangan kelas), yang tetap hilang permanen."
+    )]
+    public bool respawnOnAreaReentry = true;
+    [Tooltip("Tambahan level musuh battle ini (diisi EnemySpawnZone untuk simbol elite).")]
+    [Min(0)] public int levelBonus = 0;
     [Tooltip("Detik pertama setelah scene dimuat saat sentuhan diabaikan, supaya pemain yang baru kembali dari battle tidak langsung masuk battle lagi.")]
     [Min(0f)] public float startGrace = 2f;
     [Tooltip("Ikut dimatikan saat simbol sudah dikalahkan, misalnya cutscene dan area pemicunya.")]
@@ -84,12 +96,28 @@ public sealed class RoamingEnemy : MonoBehaviour
 
     public string TriggerID => triggerID;
 
+    // Diisi EnemySpawnZone sebelum simbol diaktifkan (posisi acak tidak bisa
+    // dipakai sebagai ID).
+    [System.NonSerialized] public string idOverride;
+
+    // Simbol cerita hilang permanen setelah menang dan tidak bisa ditinggal kabur.
+    public bool IsUnique =>
+        !roam || !battleOnTouch || disableWhenCleared != null ||
+        (encounter != null && encounter.IsStoryBattle);
+
     private void Awake()
     {
         homePosition = transform.position;
-        triggerID = gameObject.scene.name + "_Roam_" + homePosition.ToString("F2");
+        triggerID = !string.IsNullOrEmpty(idOverride)
+            ? idOverride
+            : gameObject.scene.name + "_Roam_" + homePosition.ToString("F2");
 
-        if (!respawnAfterVictory && BattleState.IsTriggerCleared(triggerID))
+        bool cleared =
+            respawnAfterVictory ? false :
+            respawnOnAreaReentry && !IsUnique ? AreaVisit.IsDefeated(triggerID) :
+            BattleState.IsTriggerCleared(triggerID);
+
+        if (cleared)
         {
             if (disableWhenCleared != null) disableWhenCleared.SetActive(false);
             Destroy(gameObject);
@@ -104,9 +132,31 @@ public sealed class RoamingEnemy : MonoBehaviour
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
+    // Makin malam, simbol makin agresif: melihat lebih jauh, mengejar lebih
+    // cepat (Malam VI hampir secepat MC berlari), dan tidak cepat menyerah.
+    // Elite lebih cepat dari MC berlari: tebas duluan (R) atau siap disergap.
+    private void ApplyNightAggression()
+    {
+        if (!roam) return;
+
+        int night = QuestManager.CurrentDay;
+        detectRadius = Mathf.Max(detectRadius, 5f + 0.4f * (night - 1));
+        chaseSpeed = Mathf.Max(chaseSpeed, 3.4f + 0.15f * (night - 1));
+        leashRadius = Mathf.Max(leashRadius, 12f + night);
+
+        if (levelBonus > 0)
+        {
+            detectRadius += 1.5f;
+            chaseSpeed += 0.5f;
+        }
+    }
+
     private void Start()
     {
-        graceUntil = Time.time + startGrace;
+        ApplyNightAggression();
+
+        // Party baru saja kabur dari simbol ini: beri waktu untuk menjauh.
+        graceUntil = Time.time + startGrace + (AreaVisit.ConsumeFled(triggerID) ? FleeGrace : 0f);
         idleUntil = Time.time + Random.Range(0f, idleTimeMax);
         SetAlert(false);
         EnsureFieldStrike();
@@ -225,11 +275,23 @@ public sealed class RoamingEnemy : MonoBehaviour
         Transform currentPlayer = FindPlayer(true);
         Vector3 position = currentPlayer != null ? currentPlayer.position : transform.position;
         Quaternion rotation = currentPlayer != null ? currentPlayer.rotation : Quaternion.identity;
+        // Titik kembali digeser sedikit menjauhi simbol, tapi hanya bila di sana ada lantai
+        // (bukan lubang tangga atau tepi jurang), supaya pemain tidak jatuh setelah battle.
         Vector3 away = Flat(position - transform.position);
-        if (away.sqrMagnitude > 0.0001f) position += away.normalized * 0.75f;
+        if (away.sqrMagnitude > 0.0001f)
+        {
+            Vector3 pushed = position + away.normalized * 0.75f;
+            float groundHere = SampleGroundHeight(position);
+            float groundThere = SampleGroundHeight(pushed);
+            bool sameFloor = !float.IsNegativeInfinity(groundHere) && !float.IsNegativeInfinity(groundThere) &&
+                Mathf.Abs(groundThere - groundHere) < 0.5f;
+            if (sameFloor) position = pushed;
+        }
 
-        BattleState.BeginBattle(battleSceneName, triggerID, position, rotation, encounter, advantage);
+        BattleState.BeginBattle(battleSceneName, triggerID, position, rotation, encounter, advantage, !IsUnique, levelBonus);
     }
+
+    private const float FleeGrace = 4f;
 
     private IEnumerator AlertRoutine()
     {
@@ -332,8 +394,9 @@ public sealed class RoamingEnemy : MonoBehaviour
         spriteRenderer.flipX = spriteFacesRight ? side < 0f : side > 0f;
     }
 
-    // Simbol menabrak MC: dari belakang (MC membelakangi simbol) = Disergap,
-    // dari depan = battle biasa. Tebasan MC ditangani TakeFieldHit.
+    // Simbol menabrak MC: Disergap bila MC membelakangi/menyamping (atau tidak
+    // menghadapnya saat dikejar), selain itu battle biasa. Tebasan MC
+    // ditangani TakeFieldHit (First Strike).
     private void OnTriggerEnter(Collider other)
     {
         if (!battleOnTouch || striking || beingHit) return;
@@ -343,8 +406,13 @@ public sealed class RoamingEnemy : MonoBehaviour
         PlayerWalk walk = other.GetComponentInParent<PlayerWalk>();
         if (walk == null) walk = FindFirstObjectByType<PlayerWalk>();
         Vector3 toEnemy = Flat(transform.position - other.transform.position);
-        bool fromBehind = walk != null && toEnemy.sqrMagnitude > 0.0001f &&
-            Vector3.Dot(walk.FacingWorld, toEnemy.normalized) < -0.25f;
+
+        // Tertangkap saat dikejar = disergap, kecuali MC sedang menghadapnya.
+        // Menabrak simbol yang tidak mengejar: hanya disergap dari belakang.
+        float facing = walk != null && toEnemy.sqrMagnitude > 0.0001f
+            ? Vector3.Dot(walk.FacingWorld, toEnemy.normalized)
+            : 1f;
+        bool fromBehind = chasing ? facing < 0.5f : facing < -0.25f;
 
         StartBattle(fromBehind ? BattleAdvantage.EnemyFirst : BattleAdvantage.Normal);
     }
@@ -366,14 +434,9 @@ public sealed class RoamingEnemy : MonoBehaviour
         if (alertMarker != null) alertMarker.SetActive(visible);
     }
 
-    private static bool IsBlockedByGame()
-    {
-        return
-            StoryCutsceneDirector.IsAnyCutscenePlaying ||
-            PartyDepartureInteraction.Active != null ||
-            NPCDialogueInteractable.ActiveConversation != null ||
-            TownNPC.ActiveConversation != null;
-    }
+    // Simbol berhenti dan tidak bisa menyerang selama ada menu (tas, jurnal, pilihan
+    // lantai), dialog, minigame, cutscene, atau perpindahan scene.
+    private static bool IsBlockedByGame() => GameUiState.BlocksField;
 
     private bool IsPathBlocked(Vector3 direction)
     {

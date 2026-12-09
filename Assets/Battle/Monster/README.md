@@ -37,7 +37,7 @@ BattleManager > **Turn Order Mode**:
   bila ingin baris ronde berikutnya. Defend tidak lagi mengubah urutan (aturan Lanternworks: damage -30%).
 - **Role Phases**: alur proposal subbab 2.2.6 (MC -> teman -> musuh, tanpa SPD).
 
-SPD awal: MC 12, Wren 11, Corin 9, Keroco 11, Enemy 8, Cateracta 10, Heavenwing 14,
+SPD awal: Corin 14 (sejak 30 Okt; dulu 9, penjaga maju paling awal), MC 12, Wren 11, Keroco 11, Enemy 8, Cateracta 10, Heavenwing 14,
 Tyrannodrake 7, Emerald Direwolf 15, Grotesque Monster 8, Lajackal 13, Forest Moth 12.
 
 ## Siapa menyerang duluan (ala Persona)

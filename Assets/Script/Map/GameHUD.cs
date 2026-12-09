@@ -38,7 +38,7 @@ public class GameHUD : MonoBehaviour
     )]
     [SerializeField] private TMP_Text objectiveText;
 
-    [SerializeField] private string objectivePrefix = "Tujuan: ";
+    [SerializeField] private string objectivePrefix = "Objective: ";
 
     private Coroutine notificationCoroutine;
     private string shownObjective;
@@ -134,10 +134,20 @@ public class GameHUD : MonoBehaviour
 
     private void RefreshObjective()
     {
-        string objective =
-            StoryCutsceneDirector.IsAnyCutscenePlaying
-                ? string.Empty
-                : ExpeditionFlow.ObjectiveText;
+        // Objektif perjalanan, ditambah quest sampingan yang di-Track di jurnal (J).
+        string objective = string.Empty;
+        // HUD field (FieldHUD) sudah menampilkan tujuan dan quest di kanan atas.
+        // Battle punya HUD sendiri; tujuan di kiri atas menimpa tombol Speed/Guide.
+        if (!StoryCutsceneDirector.IsAnyCutscenePlaying && !FieldHUD.Showing && BattleManager.instance == null)
+        {
+            string main = StoryObjective.Current;
+            string tracked = QuestJournal.TrackedHudLine();
+            objective = string.IsNullOrEmpty(main) ? string.Empty : objectivePrefix + main;
+            if (!string.IsNullOrEmpty(tracked))
+            {
+                objective += (objective.Length > 0 ? "\n" : string.Empty) + "<size=85%>" + tracked + "</size>";
+            }
+        }
 
         if (objective == shownObjective)
         {
@@ -153,9 +163,7 @@ public class GameHUD : MonoBehaviour
             return;
         }
 
-        label.text = string.IsNullOrEmpty(objective)
-            ? string.Empty
-            : objectivePrefix + objective;
+        label.text = objective;
 
         label.gameObject.SetActive(!string.IsNullOrEmpty(objective));
     }
@@ -206,12 +214,19 @@ public class GameHUD : MonoBehaviour
         }
     }
 
+    // Tas dibuka dengan Tab (sama dengan InventoryUIController). Panel teks lama ini
+    // hanya cadangan bila InventoryUIController tidak ada, supaya Tab tidak membuka dua panel.
     private bool PressedInventoryButton()
     {
+        if (InventoryUIController.Instance != null)
+        {
+            return false;
+        }
+
 #if ENABLE_INPUT_SYSTEM
         if (
             Keyboard.current != null &&
-            Keyboard.current.iKey.wasPressedThisFrame
+            Keyboard.current.tabKey.wasPressedThisFrame
         )
         {
             return true;
@@ -219,7 +234,7 @@ public class GameHUD : MonoBehaviour
 #endif
 
 #if ENABLE_LEGACY_INPUT_MANAGER
-        if (Input.GetKeyDown(KeyCode.I))
+        if (Input.GetKeyDown(KeyCode.Tab))
         {
             return true;
         }
@@ -255,7 +270,7 @@ public class GameHUD : MonoBehaviour
 
         if (inventory == null || inventory.Items.Count == 0)
         {
-            inventoryText.text = "Inventori kosong.";
+            inventoryText.text = "Inventory is empty.";
             return;
         }
 

@@ -86,8 +86,21 @@ public sealed class TownQuest
     )]
     public bool returnToGiver;
 
+    [Tooltip(
+        "Quest pencarian (mis. cari bendera, kacamata, tempat tertinggi): " +
+        "Wayfinding tidak menunjuk objektifnya, pemain mencari sendiri. " +
+        "Quest collect selalu dianggap pencarian."
+    )]
+    public bool search;
+
+    /// <summary>Objektif dicari sendiri oleh pemain, tanpa Wayfinding.</summary>
+    public bool IsSearch => search || type == "collect";
+
     [Tooltip("Teks tujuan singkat untuk notifikasi dan jurnal.")]
     public string objective;
+
+    [Tooltip("Petunjuk untuk pemain di jurnal: di mana/bagaimana menyelesaikan quest. Kosong bila tidak perlu.")]
+    public string hint;
 
     [Tooltip("Catatan pemasangan di Unity untuk quest ini.")]
     public string setup;

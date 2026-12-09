@@ -89,8 +89,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   arrowImage: {fileID: 1420628548454824291}
-  upSprite: {fileID: 21300000, guid: f6361e9e6e34f0c4eaddf84e86f3ef21, type: 3}
-  downSprite: {fileID: 21300000, guid: 2ff820ab655c230408e67a53b2fc1a75, type: 3}
-  leftSprite: {fileID: 21300000, guid: 55ce008d9db811f4fb30f68f8801c4df, type: 3}
-  rightSprite: {fileID: 21300000, guid: 2f1b8403018aab44b9494718fcc484ff, type: 3}
+  upSprite: {fileID: 21300000, guid: 3dde020cf06fef1469fd323605364246, type: 3}
+  downSprite: {fileID: 21300000, guid: 31afa44fa326d464a8d6b7f452a58ac6, type: 3}
+  leftSprite: {fileID: 21300000, guid: 42179ef8cae7c784da5fb146fae408fb, type: 3}
+  rightSprite: {fileID: 21300000, guid: c66e8a0d9a320b0409ad49a4cbd4af4f, type: 3}
   direction: 0

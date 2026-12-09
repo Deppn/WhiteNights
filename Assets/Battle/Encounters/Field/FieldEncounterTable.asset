@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3335e842389e2f343b55f8caf7bf69e4, type: 3}
+  m_Name: FieldEncounterTable
+  m_EditorClassIdentifier: Assembly-CSharp::FieldEncounterTable
+  entries:
+  - encounter: {fileID: 11400000, guid: f4abd00b19917684a852891d5c590c29, type: 2}
+    fromNight: 1
+    untilNight: 2
+    weight: 2
+  - encounter: {fileID: 11400000, guid: f51f94e9c9adcb2439950e0a06985159, type: 2}
+    fromNight: 2
+    untilNight: 4
+    weight: 3
+  - encounter: {fileID: 11400000, guid: 6500b3646b15f794d8d3af87b30c221a, type: 2}
+    fromNight: 2
+    untilNight: 7
+    weight: 2.5
+  - encounter: {fileID: 11400000, guid: d20a142f4b217e844a95ab97f5350c6b, type: 2}
+    fromNight: 2
+    untilNight: 4
+    weight: 2
+  - encounter: {fileID: 11400000, guid: 7f763a05897136943adbd53866ec3974, type: 2}
+    fromNight: 3
+    untilNight: 7
+    weight: 2
+  - encounter: {fileID: 11400000, guid: 2118bd1644d590d41812d856fa022c8f, type: 2}
+    fromNight: 3
+    untilNight: 7
+    weight: 2
+  - encounter: {fileID: 11400000, guid: ff76c8300902fc34ebef3239a11b1b03, type: 2}
+    fromNight: 3
+    untilNight: 5
+    weight: 1.5
+  - encounter: {fileID: 11400000, guid: 2145c8ba461f93f459cacdaf47c4886e, type: 2}
+    fromNight: 4
+    untilNight: 7
+    weight: 2
+  - encounter: {fileID: 11400000, guid: 120e064c9b481af49bff4a0f9ac8e00b, type: 2}
+    fromNight: 4
+    untilNight: 7
+    weight: 1.5
+  - encounter: {fileID: 11400000, guid: 03c5de011c78c5043b9428195e9c237c, type: 2}
+    fromNight: 4
+    untilNight: 7
+    weight: 1
+  - encounter: {fileID: 11400000, guid: 4420de32daab52e49bd103c794e2def3, type: 2}
+    fromNight: 5
+    untilNight: 7
+    weight: 1.5
+  - encounter: {fileID: 11400000, guid: 8dc6a695f2348d84bb12f7787a6306bd, type: 2}
+    fromNight: 5
+    untilNight: 7
+    weight: 1
+  - encounter: {fileID: 11400000, guid: afa476aac9c106c47b2bb204e140ca2c, type: 2}
+    fromNight: 5
+    untilNight: 7
+    weight: 1
+  - encounter: {fileID: 11400000, guid: a367bb9708ceb2c468a889218d391ce6, type: 2}
+    fromNight: 5
+    untilNight: 7
+    weight: 1.5
+  - encounter: {fileID: 11400000, guid: 5a731e4381119774580cbbd3fc7c515e, type: 2}
+    fromNight: 6
+    untilNight: 7
+    weight: 1.5
+  - encounter: {fileID: 11400000, guid: 72294f73dce8e6842b3c5b30c294dc5f, type: 2}
+    fromNight: 6
+    untilNight: 7
+    weight: 1
+  - encounter: {fileID: 11400000, guid: a026163034841d54e8818a12f22a4472, type: 2}
+    fromNight: 6
+    untilNight: 7
+    weight: 1

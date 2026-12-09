@@ -15,6 +15,6 @@ MonoBehaviour:
   itemId: HalmHat
   itemName: Halm's Hat
   description: Halm's hat, found below the iron door. He came this way.
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 3ff2bf18b0603464a9c57749a6746f2e, type: 3}
   canStack: 0
   isQuestItem: 1

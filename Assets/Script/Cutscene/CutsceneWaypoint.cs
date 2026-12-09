@@ -56,18 +56,9 @@ public sealed class CutsceneWaypoint : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    private void OnDrawGizmos()
-    {
-        DrawGizmo(0.16f, 0.45f);
-    }
-
     private void OnDrawGizmosSelected()
     {
-        DrawGizmo(0.24f, 0.9f);
-    }
-
-    private void DrawGizmo(float radius, float labelDistance)
-    {
+        const float radius = 0.24f;
         if (pointRole == CutscenePointRole.Entry) return; // Legacy Entry is no longer used.
         Color color = GizmoColor;
 
@@ -83,13 +74,6 @@ public sealed class CutsceneWaypoint : MonoBehaviour
             Gizmos.DrawLine(transform.position, tip);
             Gizmos.DrawSphere(tip, radius * 0.5f);
         }
-
-        UnityEditor.Handles.color = color;
-
-        UnityEditor.Handles.Label(
-            transform.position + Vector3.up * labelDistance,
-            pointRole + " | " + stepNumber + ". " + label
-        );
     }
 
     private Vector3 FacingVector()

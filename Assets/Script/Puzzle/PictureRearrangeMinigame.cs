@@ -22,7 +22,7 @@ public class PictureRearrangeMinigame :
 
     [SerializeField]
     private string minigameDisplayName =
-        "Susun Gambar";
+        "Station Map";
 
     [SerializeField]
     private bool saveCompletionState = true;
@@ -53,7 +53,7 @@ public class PictureRearrangeMinigame :
     [TextArea(2, 4)]
     [SerializeField]
     private string completionMessage =
-        "Gambar berhasil disusun kembali dengan benar.";
+        "The picture is back in order.";
 
     [SerializeField]
     private Sprite completionPopupIcon;
@@ -140,7 +140,7 @@ public class PictureRearrangeMinigame :
 
     [SerializeField]
     private string interactionPrompt =
-        "[F] Susun gambar";
+        "[F] Assemble the picture";
 
     [SerializeField]
     private TMP_Text worldPromptText;
@@ -322,7 +322,7 @@ public class PictureRearrangeMinigame :
             return;
         }
 
-        if (!InteractPressedThisFrame())
+        if (!InteractionChoice.Pressed(this, interactionPrompt, minigameDisplayName))
         {
             return;
         }
@@ -332,7 +332,7 @@ public class PictureRearrangeMinigame :
             if (!HasRequiredSceneReferences())
             {
                 ShowNotification(
-                    "Referensi UI Susun Gambar belum lengkap."
+                    "Picture Puzzle UI references are incomplete."
                 );
                 return;
             }
@@ -344,7 +344,7 @@ public class PictureRearrangeMinigame :
         if (InventoryUIController.Instance == null)
         {
             ShowNotification(
-                "InventoryUIController tidak ditemukan."
+                "InventoryUIController not found."
             );
             return;
         }
@@ -387,12 +387,12 @@ public class PictureRearrangeMinigame :
     {
         if (completed)
         {
-            return "Susunan gambar ini sudah selesai.";
+            return "This picture is already assembled.";
         }
 
         if (requiredStartItem == null)
         {
-            return "Tekan F untuk mulai menyusun gambar.";
+            return "Press F to start assembling the picture.";
         }
 
         InventoryManager inventory = InventoryManager.Instance;
@@ -406,13 +406,13 @@ public class PictureRearrangeMinigame :
         )
         {
             return
-                $"Pilih {requiredStartItem.itemName}, lalu tekan Use " +
-                "untuk mulai menyusun gambar.";
+                $"Select {requiredStartItem.itemName}, then press Use " +
+                "to start assembling the picture.";
         }
 
         return
-            $"Membutuhkan {requiredStartItem.itemName} " +
-            $"x{requiredStartAmount} untuk memulai.";
+            $"Requires {requiredStartItem.itemName} " +
+            $"x{requiredStartAmount} to start.";
     }
 
     public bool TryUseItem(
@@ -422,40 +422,40 @@ public class PictureRearrangeMinigame :
     {
         if (completed)
         {
-            resultMessage = "Susunan gambar ini sudah selesai.";
+            resultMessage = "This picture is already assembled.";
             return false;
         }
 
         if (isPlaying || pendingStart)
         {
-            resultMessage = "Minigame sedang berjalan.";
+            resultMessage = "Minigame in progress.";
             return false;
         }
 
         if (!HasRequiredSceneReferences())
         {
             resultMessage =
-                "Referensi UI Susun Gambar belum lengkap.";
+                "Picture Puzzle UI references are incomplete.";
             return false;
         }
 
         if (requiredStartItem == null)
         {
-            resultMessage = "Required Start Item belum diatur.";
+            resultMessage = "Required Start Item is not set.";
             return false;
         }
 
         if (selectedItem == null)
         {
-            resultMessage = "Pilih item terlebih dahulu.";
+            resultMessage = "Select an item first.";
             return false;
         }
 
         if (selectedItem != requiredStartItem)
         {
             resultMessage =
-                $"{selectedItem.itemName} tidak dapat digunakan " +
-                "untuk memulai minigame ini.";
+                $"{selectedItem.itemName} cannot be used " +
+                "to start this minigame.";
             return false;
         }
 
@@ -463,7 +463,7 @@ public class PictureRearrangeMinigame :
 
         if (inventory == null)
         {
-            resultMessage = "InventoryManager tidak ditemukan.";
+            resultMessage = "InventoryManager not found.";
             return false;
         }
 
@@ -475,7 +475,7 @@ public class PictureRearrangeMinigame :
         )
         {
             resultMessage =
-                $"Jumlah {requiredStartItem.itemName} tidak cukup.";
+                $"Not enough {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -488,7 +488,7 @@ public class PictureRearrangeMinigame :
         )
         {
             resultMessage =
-                $"Gagal menggunakan {requiredStartItem.itemName}.";
+                $"Could not use {requiredStartItem.itemName}.";
             return false;
         }
 
@@ -514,8 +514,8 @@ public class PictureRearrangeMinigame :
         }
 
         resultMessage =
-            $"{requiredStartItem.itemName} digunakan. " +
-            "Susun gambar segera dimulai.";
+            $"Used {requiredStartItem.itemName}. " +
+            "The picture puzzle is starting.";
         return true;
     }
 
@@ -558,7 +558,7 @@ public class PictureRearrangeMinigame :
         ShuffleGrid();
         SetHintVisible(false);
         SetFeedback(
-            "Klik dua kotak untuk menukar posisinya.",
+            "Click two tiles to swap them.",
             Color.white
         );
 
@@ -684,7 +684,7 @@ public class PictureRearrangeMinigame :
         if (IsSolvedOrder())
         {
             SetFeedback(
-                "SUSUNAN BENAR!",
+                "PICTURE COMPLETE!",
                 new Color(0.45f, 1f, 0.55f)
             );
             puzzleSolvedThisAttempt = true;
@@ -805,7 +805,7 @@ public class PictureRearrangeMinigame :
         string resultMessage =
             rewardGranted && rewardItem != null
                 ? completionMessage +
-                    $" Hadiah: {rewardItem.itemName} " +
+                    $" Reward: {rewardItem.itemName} " +
                     $"x{rewardAmount}."
                 : completionMessage;
 
@@ -844,7 +844,7 @@ public class PictureRearrangeMinigame :
     {
         if (movesText != null)
         {
-            movesText.text = $"LANGKAH  {moveCount}";
+            movesText.text = $"MOVES  {moveCount}";
         }
     }
 

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillId: grotesquemonster_attack
   skillName: Grotesque Monster Attack
-  description: Serangan dasar untuk balance proyek; bukan salinan statistik atau
-    seluruh jurus Octopath.
+  description: A basic attack balanced for this game, not a copy of any original
+    stats or moves.
   icon: {fileID: 0}
   targetType: 2
   effectType: 0

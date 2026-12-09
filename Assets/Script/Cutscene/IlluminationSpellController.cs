@@ -37,7 +37,7 @@ public class IlluminationSpellController : MonoBehaviour
     [Header("Pesan")]
     [SerializeField]
     private string unlockedMessage =
-        "Sihir penerangan terbuka. Tekan L untuk menyalakan atau mematikannya.";
+        "Light spell unlocked. Press L to turn it on or off.";
 
     private bool isUnlocked;
     private bool lightIsOn;

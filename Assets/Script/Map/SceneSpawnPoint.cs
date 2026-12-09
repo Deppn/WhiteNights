@@ -29,7 +29,7 @@ public class SceneSpawnPoint : MonoBehaviour
         }
     }
 
-    private void OnDrawGizmos()
+    private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(
             transform.position,

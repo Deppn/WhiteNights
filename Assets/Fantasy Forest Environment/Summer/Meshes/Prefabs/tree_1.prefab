@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 33026215516813020}
   - component: {fileID: 23975752085834462}
   - component: {fileID: 64950940321469164}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_1_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 33595715886928978}
   - component: {fileID: 23830401795769148}
   - component: {fileID: 64573341217185680}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_1_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -202,7 +202,7 @@ GameObject:
   - component: {fileID: 33842413775885716}
   - component: {fileID: 23269488451044122}
   - component: {fileID: 64804675332048144}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_1_LOD2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +295,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4356335512606346}
   - component: {fileID: 205970161643250052}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: tree_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -362,7 +362,7 @@ GameObject:
   - component: {fileID: 4672548752194046986}
   - component: {fileID: 3336744835528560931}
   - component: {fileID: 4811834094958775571}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tree_1_Billboard(Clone)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

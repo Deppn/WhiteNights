@@ -136,6 +136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: watersplash 1
       objectReference: {fileID: 0}
+    - target: {fileID: 123596, guid: 132a25d4eb93c1b4ea811eef1e9b0aca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 430328, guid: 132a25d4eb93c1b4ea811eef1e9b0aca, type: 3}
       propertyPath: m_RootOrder
       value: 140
@@ -342,6 +346,10 @@ PrefabInstance:
     - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_Name
       value: fence01 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4332866249509966, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_RootOrder
@@ -1329,6 +1337,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: fence01 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4332866249509966, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_RootOrder
       value: 138
@@ -1399,6 +1411,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 168142, guid: 050bf261ab7fc4a42824c7d886f39651, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 453638, guid: 050bf261ab7fc4a42824c7d886f39651, type: 3}
       propertyPath: m_RootOrder
       value: 26
@@ -1985,6 +2001,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 87
@@ -2121,6 +2141,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock5
       objectReference: {fileID: 0}
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442818, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_RootOrder
       value: 14
@@ -2203,7 +2227,7 @@ GameObject:
   - component: {fileID: 69280115}
   - component: {fileID: 69280114}
   - component: {fileID: 69280113}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2415,6 +2439,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 129084, guid: 3755de367d07c6c46a204efc9dcf7420, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 407190, guid: 3755de367d07c6c46a204efc9dcf7420, type: 3}
       propertyPath: m_RootOrder
       value: 5
@@ -3300,6 +3328,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mushroom05_c 1
       objectReference: {fileID: 0}
+    - target: {fileID: 149450, guid: f3d9157b391d0404983a142163220b12, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 491778, guid: f3d9157b391d0404983a142163220b12, type: 3}
       propertyPath: m_RootOrder
       value: 18
@@ -3587,6 +3619,10 @@ PrefabInstance:
     - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_Name
       value: rock12
+      objectReference: {fileID: 0}
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 442818, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_RootOrder
@@ -3900,6 +3936,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock3
       objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 16
@@ -4162,6 +4202,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 415154, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_RootOrder
       value: 44
@@ -4571,6 +4615,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mushroom02_c 1
       objectReference: {fileID: 0}
+    - target: {fileID: 192260, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 416890, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
       propertyPath: m_RootOrder
       value: 79
@@ -4647,6 +4695,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock7 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -4860,6 +4912,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock6
       objectReference: {fileID: 0}
+    - target: {fileID: 140186, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459726, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
       propertyPath: m_RootOrder
       value: 35
@@ -5003,6 +5059,10 @@ PrefabInstance:
     - target: {fileID: 111746, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
       propertyPath: m_Name
       value: mushroom02_b 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 111746, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 426542, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
       propertyPath: m_RootOrder
@@ -5273,6 +5333,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 162734, guid: 21824184ac42a4c408b31da73cd6a82c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 496184, guid: 21824184ac42a4c408b31da73cd6a82c, type: 3}
       propertyPath: m_RootOrder
       value: 46
@@ -5592,6 +5656,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mushroom02_a 1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 151648, guid: e42104b990841c14d84a87fc6538768f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 434732, guid: e42104b990841c14d84a87fc6538768f, type: 3}
       propertyPath: m_RootOrder
       value: 129
@@ -5733,7 +5801,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 191254725}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SmallProps
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6154,7 +6222,7 @@ GameObject:
   - component: {fileID: 200944945}
   - component: {fileID: 200944944}
   - component: {fileID: 200944943}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6896,6 +6964,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442818, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_RootOrder
       value: 17
@@ -7182,6 +7254,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Water Template Anime
       objectReference: {fileID: 0}
+    - target: {fileID: 5597818320297062176, guid: 1941e5b7325e4fa4cb9eda555f1c70ee, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7331,6 +7407,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 130
@@ -7417,6 +7497,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4294967295
@@ -7584,6 +7668,10 @@ PrefabInstance:
     - target: {fileID: 149998, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
       propertyPath: m_Name
       value: waterplants 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 149998, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 459142, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
       propertyPath: m_RootOrder
@@ -8942,7 +9030,7 @@ GameObject:
   - component: {fileID: 721124677}
   - component: {fileID: 294455838}
   - component: {fileID: 294455837}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: campfire_lit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9089,6 +9177,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 151648, guid: e42104b990841c14d84a87fc6538768f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 434732, guid: e42104b990841c14d84a87fc6538768f, type: 3}
       propertyPath: m_RootOrder
       value: 80
@@ -9340,6 +9432,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
     - target: {fileID: 100000, guid: de1b25681a176124dab584840221085a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: de1b25681a176124dab584840221085a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4294967295
       objectReference: {fileID: 0}
@@ -9411,6 +9507,10 @@ PrefabInstance:
     - target: {fileID: 123708, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
       propertyPath: m_Name
       value: mushroom04_b 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 123708, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 461018, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
       propertyPath: m_RootOrder
@@ -11447,6 +11547,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 158884, guid: 0e41cef48ca9b6f4686e59aec19b3f15, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 403970, guid: 0e41cef48ca9b6f4686e59aec19b3f15, type: 3}
       propertyPath: m_RootOrder
       value: 52
@@ -11792,6 +11896,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock9
       objectReference: {fileID: 0}
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442818, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_RootOrder
       value: 47
@@ -11944,6 +12052,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 111746, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 426542, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
       propertyPath: m_RootOrder
       value: 81
@@ -12090,6 +12202,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 192260, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 416890, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
       propertyPath: m_RootOrder
       value: 82
@@ -12168,6 +12284,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 112684, guid: 8584526ad2dc01546a00f23d3b3b2549, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 490858, guid: 8584526ad2dc01546a00f23d3b3b2549, type: 3}
       propertyPath: m_RootOrder
       value: 12
@@ -12448,6 +12568,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 145656, guid: 9abee5894f59fb84eb65b43b5aa2d455, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 419826, guid: 9abee5894f59fb84eb65b43b5aa2d455, type: 3}
       propertyPath: m_RootOrder
       value: 112
@@ -12636,7 +12760,7 @@ GameObject:
   - component: {fileID: 381272916}
   - component: {fileID: 381272915}
   - component: {fileID: 381272914}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12747,6 +12871,10 @@ PrefabInstance:
     - target: {fileID: 117594, guid: 0d98268af4312114e95209901568004b, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_26
+      objectReference: {fileID: 0}
+    - target: {fileID: 117594, guid: 0d98268af4312114e95209901568004b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 457982, guid: 0d98268af4312114e95209901568004b, type: 3}
       propertyPath: m_RootOrder
@@ -12871,6 +12999,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 149460, guid: bbf57d35bd70dde449bd8c30c9462e76, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 491732, guid: bbf57d35bd70dde449bd8c30c9462e76, type: 3}
       propertyPath: m_RootOrder
       value: 58
@@ -13459,6 +13591,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_16
       objectReference: {fileID: 0}
+    - target: {fileID: 117594, guid: 0d98268af4312114e95209901568004b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 457982, guid: 0d98268af4312114e95209901568004b, type: 3}
       propertyPath: m_RootOrder
       value: 99
@@ -13815,6 +13951,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -14037,7 +14177,7 @@ GameObject:
   - component: {fileID: 428247332}
   - component: {fileID: 428247331}
   - component: {fileID: 428247330}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14634,6 +14774,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mushroom02_b 2
       objectReference: {fileID: 0}
+    - target: {fileID: 111746, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 426542, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
       propertyPath: m_RootOrder
       value: 75
@@ -14710,6 +14854,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock2
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -15055,6 +15203,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_11
       objectReference: {fileID: 0}
+    - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 431776, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_RootOrder
       value: 104
@@ -15108,6 +15260,10 @@ PrefabInstance:
     - target: {fileID: 154586, guid: c36633c911899224da75eeb0b687429a, type: 3}
       propertyPath: m_Name
       value: rock8
+      objectReference: {fileID: 0}
+    - target: {fileID: 154586, guid: c36633c911899224da75eeb0b687429a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 444890, guid: c36633c911899224da75eeb0b687429a, type: 3}
       propertyPath: m_RootOrder
@@ -15182,6 +15338,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 117594, guid: 0d98268af4312114e95209901568004b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 457982, guid: 0d98268af4312114e95209901568004b, type: 3}
       propertyPath: m_RootOrder
       value: 114
@@ -16276,6 +16436,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442818, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_RootOrder
       value: 30
@@ -16328,6 +16492,10 @@ PrefabInstance:
     - target: {fileID: 185142, guid: e3d5c72ba20ef7147bb7b6af4e89aba0, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_15
+      objectReference: {fileID: 0}
+    - target: {fileID: 185142, guid: e3d5c72ba20ef7147bb7b6af4e89aba0, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 474436, guid: e3d5c72ba20ef7147bb7b6af4e89aba0, type: 3}
       propertyPath: m_RootOrder
@@ -16382,6 +16550,10 @@ PrefabInstance:
     - target: {fileID: 117594, guid: 0d98268af4312114e95209901568004b, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_9
+      objectReference: {fileID: 0}
+    - target: {fileID: 117594, guid: 0d98268af4312114e95209901568004b, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 457982, guid: 0d98268af4312114e95209901568004b, type: 3}
       propertyPath: m_RootOrder
@@ -16502,6 +16674,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 151648, guid: e42104b990841c14d84a87fc6538768f, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 434732, guid: e42104b990841c14d84a87fc6538768f, type: 3}
       propertyPath: m_RootOrder
       value: 10
@@ -17721,7 +17897,7 @@ Transform:
   m_GameObject: {fileID: 562243314}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 95.4, y: 175.4, z: 111.7}
+  m_LocalPosition: {x: 148.91, y: 181.79, z: 97.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17944,6 +18120,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock3
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -18327,6 +18507,10 @@ PrefabInstance:
     - target: {fileID: 187468, guid: 73f0670362993f04da4a2dde3abc00ca, type: 3}
       propertyPath: m_Name
       value: mushroom04_c 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 187468, guid: 73f0670362993f04da4a2dde3abc00ca, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 442636, guid: 73f0670362993f04da4a2dde3abc00ca, type: 3}
       propertyPath: m_RootOrder
@@ -19837,6 +20021,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mushroom03_group 1
       objectReference: {fileID: 0}
+    - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 415154, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_RootOrder
       value: 84
@@ -20493,6 +20681,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 431776, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_RootOrder
       value: 113
@@ -21068,6 +21260,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 182086, guid: 3e19d6987c99c6a4c8ce0ea33db6083e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 473434, guid: 3e19d6987c99c6a4c8ce0ea33db6083e, type: 3}
       propertyPath: m_RootOrder
       value: 23
@@ -22227,6 +22423,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 140186, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459726, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
       propertyPath: m_RootOrder
       value: 88
@@ -22314,6 +22514,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock6
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -22450,6 +22654,10 @@ PrefabInstance:
     - target: {fileID: 1943327102876604, guid: f032799c57fbd3f48910254823076619, type: 3}
       propertyPath: m_Name
       value: fence03 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1943327102876604, guid: f032799c57fbd3f48910254823076619, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4783287325513866, guid: f032799c57fbd3f48910254823076619, type: 3}
       propertyPath: m_RootOrder
@@ -22827,6 +23035,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 31
@@ -23036,7 +23248,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 318727750191185988, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
       propertyPath: offset.y
-      value: 1
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 318727750191185988, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: offset.z
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 318727750191185988, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
       propertyPath: startSide
@@ -23052,7 +23268,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 318727750191185988, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
       propertyPath: pullInWhenBlocked
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 318727750191185988, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
       propertyPath: collisionLayers.m_Bits
@@ -23078,6 +23294,18 @@ PrefabInstance:
       propertyPath: collisionSphereOffset.z
       value: -5.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1848932753316265818, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.6999999
+      objectReference: {fileID: 0}
+    - target: {fileID: 1848932753316265818, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.153
+      objectReference: {fileID: 0}
+    - target: {fileID: 1848932753316265818, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.08715579
+      objectReference: {fileID: 0}
     - target: {fileID: 3637767001728461502, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
       propertyPath: m_Name
       value: PersistentPlayerRig 1
@@ -23088,6 +23316,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6184557952235086126, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
       propertyPath: targetOffset.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8936352278271016394, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9990483
+      objectReference: {fileID: 0}
+    - target: {fileID: 8936352278271016394, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.043619405
+      objectReference: {fileID: 0}
+    - target: {fileID: 8936352278271016394, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8936352278271016394, guid: ab4627396b7315f4285f44e3febd3d64, type: 3}
+      propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -23106,6 +23350,10 @@ PrefabInstance:
     - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_28
+      objectReference: {fileID: 0}
+    - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 431776, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_RootOrder
@@ -24566,6 +24814,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 195898, guid: d186633c5d882a64b88eabb398d49011, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 484000, guid: d186633c5d882a64b88eabb398d49011, type: 3}
       propertyPath: m_RootOrder
       value: 22
@@ -24817,7 +25069,7 @@ GameObject:
   - component: {fileID: 804942519}
   - component: {fileID: 804942518}
   - component: {fileID: 804942517}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25509,6 +25761,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 1943327102876604, guid: f032799c57fbd3f48910254823076619, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4783287325513866, guid: f032799c57fbd3f48910254823076619, type: 3}
       propertyPath: m_RootOrder
       value: 133
@@ -25633,6 +25889,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 112684, guid: 8584526ad2dc01546a00f23d3b3b2549, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 490858, guid: 8584526ad2dc01546a00f23d3b3b2549, type: 3}
       propertyPath: m_RootOrder
       value: 27
@@ -26369,9 +26629,9 @@ MonoBehaviour:
   requireTravelParty: 0
   requireExpeditionGoal: 0
   returnHomeOnUse: 0
-  lockedMessage: Selesaikan tujuan di dungeon dulu sebelum pulang.
+  lockedMessage: Finish the dungeon objective before heading home.
   minimumStoryStage: 0
-  storyLockedMessage: Kita harus kembali dulu. Lanjutkan pencarian besok.
+  storyLockedMessage: We have to head back. We'll continue the search tomorrow.
   playerTag: Player
   fadeToBlackDuration: 0.65
   fadeFromBlackDuration: 0.65
@@ -26452,6 +26712,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_22
       objectReference: {fileID: 0}
+    - target: {fileID: 117594, guid: 0d98268af4312114e95209901568004b, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 457982, guid: 0d98268af4312114e95209901568004b, type: 3}
       propertyPath: m_RootOrder
       value: 93
@@ -26504,6 +26768,10 @@ PrefabInstance:
     - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_Name
       value: mushroom03_group 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 415154, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_RootOrder
@@ -27444,6 +27712,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock7
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -29630,6 +29902,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 140186, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459726, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
       propertyPath: m_RootOrder
       value: 38
@@ -29860,6 +30136,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 152962, guid: cf4ad9ed9eff4f5418fc177d99ef2ebb, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 456104, guid: cf4ad9ed9eff4f5418fc177d99ef2ebb, type: 3}
       propertyPath: m_RootOrder
       value: 53
@@ -30367,6 +30647,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 123708, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 461018, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
       propertyPath: m_RootOrder
       value: 67
@@ -30553,6 +30837,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 479782, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_RootOrder
       value: 111
@@ -30882,7 +31170,7 @@ GameObject:
   - component: {fileID: 1008883742}
   - component: {fileID: 1008883741}
   - component: {fileID: 1008883740}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32678,6 +32966,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_14
       objectReference: {fileID: 0}
+    - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 431776, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_RootOrder
       value: 101
@@ -32856,6 +33148,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 149998, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459142, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
       propertyPath: m_RootOrder
       value: 139
@@ -33257,6 +33553,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 192260, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 416890, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
       propertyPath: m_RootOrder
       value: 11
@@ -33402,6 +33702,10 @@ PrefabInstance:
     - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 424612, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_RootOrder
@@ -33958,7 +34262,7 @@ Transform:
   m_GameObject: {fileID: 1102461861}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 95.4, y: 175.4, z: 111.7}
+  m_LocalPosition: {x: 148.91, y: 181.79, z: 97.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -34061,6 +34365,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 37
@@ -34363,15 +34671,15 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 56460460}
-  - {fileID: 1102461863}
   - {fileID: 763889628}
-  - {fileID: 562243316}
   - {fileID: 100011969}
-  - {fileID: 1853092708}
   - {fileID: 1238743872}
-  - {fileID: 1367454075}
-  - {fileID: 1217373540}
   - {fileID: 1750895971}
+  - {fileID: 1217373540}
+  - {fileID: 1367454075}
+  - {fileID: 1853092708}
+  - {fileID: 562243316}
+  - {fileID: 1102461863}
   - {fileID: 1190859000}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -34552,6 +34860,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 152962, guid: cf4ad9ed9eff4f5418fc177d99ef2ebb, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 456104, guid: cf4ad9ed9eff4f5418fc177d99ef2ebb, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -34848,6 +35160,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_23
       objectReference: {fileID: 0}
+    - target: {fileID: 185142, guid: e3d5c72ba20ef7147bb7b6af4e89aba0, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 474436, guid: e3d5c72ba20ef7147bb7b6af4e89aba0, type: 3}
       propertyPath: m_RootOrder
       value: 92
@@ -35036,6 +35352,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4332866249509966, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_RootOrder
       value: 136
@@ -35109,6 +35429,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock10
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -35401,6 +35725,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 149450, guid: f3d9157b391d0404983a142163220b12, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 491778, guid: f3d9157b391d0404983a142163220b12, type: 3}
       propertyPath: m_RootOrder
       value: 19
@@ -35733,8 +36061,8 @@ MonoBehaviour:
   villageScene: Village Day
   villageSpawnId: Village_FromForest
   requireExpeditionGoal: 1
-  returnPrompt: '[F] Pulang ke village'
-  lockedMessage: Selesaikan tujuan di dungeon dulu sebelum pulang.
+  returnPrompt: '[F] Return to the village'
+  lockedMessage: Finish the dungeon objective before heading home.
 --- !u!4 &1174013876
 Transform:
   m_ObjectHideFlags: 0
@@ -36199,7 +36527,7 @@ Transform:
   m_GameObject: {fileID: 1190858998}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 95.42, y: 175.39, z: 111.65}
+  m_LocalPosition: {x: 148.93, y: 181.78, z: 97.490005}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36469,7 +36797,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1203036168}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: BlockingVolumes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36786,6 +37114,10 @@ PrefabInstance:
     - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_24
+      objectReference: {fileID: 0}
+    - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 479782, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_RootOrder
@@ -37330,7 +37662,7 @@ Transform:
   m_GameObject: {fileID: 1217373538}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 95.4, y: 175.4, z: 111.7}
+  m_LocalPosition: {x: 148.91, y: 181.79, z: 97.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -37487,6 +37819,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_13
       objectReference: {fileID: 0}
+    - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 424612, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_RootOrder
       value: 102
@@ -37535,6 +37871,10 @@ PrefabInstance:
     - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_8
+      objectReference: {fileID: 0}
+    - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 479782, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_RootOrder
@@ -37709,6 +38049,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock11
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -38229,6 +38573,10 @@ PrefabInstance:
       value: waterfall_small 1
       objectReference: {fileID: 0}
     - target: {fileID: 100000, guid: 8eb26f1dd49464f47b3bfc6865ecaaeb, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 100000, guid: 8eb26f1dd49464f47b3bfc6865ecaaeb, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4294967295
       objectReference: {fileID: 0}
@@ -38704,6 +39052,10 @@ PrefabInstance:
     - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_18
+      objectReference: {fileID: 0}
+    - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 479782, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_RootOrder
@@ -39186,6 +39538,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock7
       objectReference: {fileID: 0}
+    - target: {fileID: 140186, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459726, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
       propertyPath: m_RootOrder
       value: 59
@@ -39258,6 +39614,10 @@ PrefabInstance:
     - target: {fileID: 192260, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
       propertyPath: m_Name
       value: mushroom02_c 1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 192260, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 416890, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
       propertyPath: m_RootOrder
@@ -39411,6 +39771,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 138662, guid: d0f2864e8e0af5047b3142618e98b62c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 421638, guid: d0f2864e8e0af5047b3142618e98b62c, type: 3}
       propertyPath: m_RootOrder
       value: 9
@@ -39910,6 +40274,10 @@ PrefabInstance:
     - target: {fileID: 151648, guid: e42104b990841c14d84a87fc6538768f, type: 3}
       propertyPath: m_Name
       value: mushroom02_a 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 151648, guid: e42104b990841c14d84a87fc6538768f, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 434732, guid: e42104b990841c14d84a87fc6538768f, type: 3}
       propertyPath: m_RootOrder
@@ -40665,6 +41033,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock5
       objectReference: {fileID: 0}
+    - target: {fileID: 140186, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459726, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
       propertyPath: m_RootOrder
       value: 60
@@ -40741,6 +41113,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock3
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -41665,7 +42041,7 @@ Transform:
   m_GameObject: {fileID: 1367454073}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 95.4, y: 175.4, z: 111.7}
+  m_LocalPosition: {x: 148.91, y: 181.79, z: 97.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -41743,6 +42119,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 127338, guid: 83330fc5493b0e344bc931f126b0242e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 421610, guid: 83330fc5493b0e344bc931f126b0242e, type: 3}
       propertyPath: m_RootOrder
       value: 21
@@ -41821,6 +42201,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 123596, guid: 132a25d4eb93c1b4ea811eef1e9b0aca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 123596, guid: 132a25d4eb93c1b4ea811eef1e9b0aca, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4294967295
@@ -42808,6 +43192,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 181544, guid: b8f183bdc6b1ab54eaf217dc9467bba5, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 401830, guid: b8f183bdc6b1ab54eaf217dc9467bba5, type: 3}
       propertyPath: m_RootOrder
       value: 61
@@ -42876,6 +43264,10 @@ PrefabInstance:
     - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_7
+      objectReference: {fileID: 0}
+    - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 431776, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_RootOrder
@@ -43000,6 +43392,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: fence01 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4332866249509966, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_RootOrder
       value: 132
@@ -43065,7 +43461,7 @@ GameObject:
   - component: {fileID: 1415378068}
   - component: {fileID: 1415378069}
   - component: {fileID: 1415378070}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Point light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43544,7 +43940,7 @@ GameObject:
   - component: {fileID: 1443935093}
   - component: {fileID: 1443935095}
   - component: {fileID: 1443935094}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: fire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48475,6 +48871,82 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 46cd7505b523d234fa00d2c791433c86, type: 3}
+--- !u!1001 &1445787432
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2251270394843804525, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_Name
+      value: Male
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 60.507
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 176.417
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 121.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8494477993587569019, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2251270394843804525, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6433273412557670912}
+  m_SourcePrefab: {fileID: 100100000, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
 --- !u!1 &1456474920
 GameObject:
   m_ObjectHideFlags: 0
@@ -48777,6 +49249,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_25
       objectReference: {fileID: 0}
+    - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 431776, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_RootOrder
       value: 90
@@ -48954,7 +49430,7 @@ GameObject:
   - component: {fileID: 1462944893}
   - component: {fileID: 1462944892}
   - component: {fileID: 1462944891}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49140,6 +49616,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 149998, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459142, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
       propertyPath: m_RootOrder
       value: 118
@@ -49559,6 +50039,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 415154, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_RootOrder
       value: 85
@@ -49881,7 +50365,7 @@ GameObject:
   - component: {fileID: 1503689421}
   - component: {fileID: 1503689420}
   - component: {fileID: 1503689422}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Directional Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50040,6 +50524,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock6
       objectReference: {fileID: 0}
+    - target: {fileID: 154586, guid: c36633c911899224da75eeb0b687429a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 444890, guid: c36633c911899224da75eeb0b687429a, type: 3}
       propertyPath: m_RootOrder
       value: 13
@@ -50102,6 +50590,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442818, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_RootOrder
       value: 63
@@ -50693,6 +51185,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock7 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 124
@@ -50866,6 +51362,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 64
@@ -51142,6 +51642,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 135126, guid: 9bdcdf94c8d5dd34dbbb34e45f2a29b3, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 477836, guid: 9bdcdf94c8d5dd34dbbb34e45f2a29b3, type: 3}
       propertyPath: m_RootOrder
       value: 73
@@ -51470,6 +51974,10 @@ PrefabInstance:
     - target: {fileID: 123708, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
       propertyPath: m_Name
       value: mushroom04_b 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 123708, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 461018, guid: 6f3af4986b6b4eb4196e70d10c17e428, type: 3}
       propertyPath: m_RootOrder
@@ -51829,6 +52337,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: lily_pad_group_27
       objectReference: {fileID: 0}
+    - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 424612, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_RootOrder
       value: 116
@@ -51882,6 +52394,10 @@ PrefabInstance:
     - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_12
+      objectReference: {fileID: 0}
+    - target: {fileID: 123962, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 479782, guid: d28e9c31fc4e2d94ca4b0641f0c46e69, type: 3}
       propertyPath: m_RootOrder
@@ -51993,6 +52509,10 @@ PrefabInstance:
     - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_20
+      objectReference: {fileID: 0}
+    - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 424612, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_RootOrder
@@ -52195,6 +52715,10 @@ PrefabInstance:
     - target: {fileID: 154586, guid: c36633c911899224da75eeb0b687429a, type: 3}
       propertyPath: m_Name
       value: rock9
+      objectReference: {fileID: 0}
+    - target: {fileID: 154586, guid: c36633c911899224da75eeb0b687429a, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 444890, guid: c36633c911899224da75eeb0b687429a, type: 3}
       propertyPath: m_RootOrder
@@ -52448,6 +52972,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock8
       objectReference: {fileID: 0}
+    - target: {fileID: 167538, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442818, guid: 3242f14afa5535b4d8cad2fd038a4ee2, type: 3}
       propertyPath: m_RootOrder
       value: 33
@@ -52529,6 +53057,10 @@ PrefabInstance:
     - target: {fileID: 151648, guid: e42104b990841c14d84a87fc6538768f, type: 3}
       propertyPath: m_Name
       value: mushroom02_a 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 151648, guid: e42104b990841c14d84a87fc6538768f, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 434732, guid: e42104b990841c14d84a87fc6538768f, type: 3}
       propertyPath: m_RootOrder
@@ -52756,7 +53288,7 @@ GameObject:
   - component: {fileID: 1608233307}
   - component: {fileID: 1608233306}
   - component: {fileID: 1608233305}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52864,6 +53396,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 168142, guid: 050bf261ab7fc4a42824c7d886f39651, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 453638, guid: 050bf261ab7fc4a42824c7d886f39651, type: 3}
       propertyPath: m_RootOrder
       value: 7
@@ -53102,6 +53638,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: waterplants 3
       objectReference: {fileID: 0}
+    - target: {fileID: 149998, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459142, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
       propertyPath: m_RootOrder
       value: 121
@@ -53174,6 +53714,10 @@ PrefabInstance:
     - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_Name
       value: mushroom03_group 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 415154, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_RootOrder
@@ -53378,6 +53922,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
     - target: {fileID: 150640, guid: dea143c643c6e9e438bae12778a82d09, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 150640, guid: dea143c643c6e9e438bae12778a82d09, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4294967295
       objectReference: {fileID: 0}
@@ -53531,6 +54079,10 @@ PrefabInstance:
     - target: {fileID: 135126, guid: 9bdcdf94c8d5dd34dbbb34e45f2a29b3, type: 3}
       propertyPath: m_Name
       value: mushroom04_group 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 135126, guid: 9bdcdf94c8d5dd34dbbb34e45f2a29b3, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 477836, guid: 9bdcdf94c8d5dd34dbbb34e45f2a29b3, type: 3}
       propertyPath: m_RootOrder
@@ -54056,6 +54608,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: watersplash 2
       objectReference: {fileID: 0}
+    - target: {fileID: 123596, guid: 132a25d4eb93c1b4ea811eef1e9b0aca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 430328, guid: 132a25d4eb93c1b4ea811eef1e9b0aca, type: 3}
       propertyPath: m_RootOrder
       value: 141
@@ -54208,6 +54764,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 129084, guid: 3755de367d07c6c46a204efc9dcf7420, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 407190, guid: 3755de367d07c6c46a204efc9dcf7420, type: 3}
       propertyPath: m_RootOrder
       value: 65
@@ -54365,7 +54925,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1675421861}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55312,6 +55872,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4737338572755320, guid: 2524b50540187694f8b9ebb2464ede84, type: 3}
   m_PrefabInstance: {fileID: 1709946187}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1715011863
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 62.578217
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 176.31
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 123.40745
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5162739266446436032, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5733081269355285703, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      propertyPath: m_Name
+      value: Female
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5733081269355285703, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5291063636279920128}
+  m_SourcePrefab: {fileID: 100100000, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
 --- !u!1001 &1716646425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55454,6 +56090,10 @@ PrefabInstance:
     - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_Name
       value: fence01 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4332866249509966, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_RootOrder
@@ -55715,6 +56355,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 123
@@ -55797,6 +56441,10 @@ PrefabInstance:
     - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_21
+      objectReference: {fileID: 0}
+    - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 424612, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_RootOrder
@@ -56840,6 +57488,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 185142, guid: e3d5c72ba20ef7147bb7b6af4e89aba0, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 474436, guid: e3d5c72ba20ef7147bb7b6af4e89aba0, type: 3}
       propertyPath: m_RootOrder
       value: 110
@@ -56894,6 +57546,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 137332, guid: b8ad5d5a6b21775479c3c1e8cefa9198, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 496160, guid: b8ad5d5a6b21775479c3c1e8cefa9198, type: 3}
       propertyPath: m_RootOrder
       value: 89
@@ -57668,6 +58324,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 140186, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459726, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
       propertyPath: m_RootOrder
       value: 29
@@ -57803,6 +58463,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 149950, guid: f5611de75a8c6cb4fb4d9e690d0bf1f6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 414216, guid: f5611de75a8c6cb4fb4d9e690d0bf1f6, type: 3}
       propertyPath: m_RootOrder
       value: 20
@@ -58423,6 +59087,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 101846, guid: 7da24e26dfa9a6d4fa3d9c2a7da5c766, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 469314, guid: 7da24e26dfa9a6d4fa3d9c2a7da5c766, type: 3}
       propertyPath: m_RootOrder
       value: 83
@@ -58786,7 +59454,7 @@ Transform:
   m_GameObject: {fileID: 1853092707}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 95.4, y: 175.4, z: 111.7}
+  m_LocalPosition: {x: 148.91, y: 181.79, z: 97.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -59056,6 +59724,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: waterplants 1
       objectReference: {fileID: 0}
+    - target: {fileID: 149998, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459142, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
       propertyPath: m_RootOrder
       value: 119
@@ -59209,6 +59881,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 154586, guid: c36633c911899224da75eeb0b687429a, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 444890, guid: c36633c911899224da75eeb0b687429a, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -59275,6 +59951,10 @@ PrefabInstance:
     - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_17
+      objectReference: {fileID: 0}
+    - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 424612, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_RootOrder
@@ -59393,6 +60073,10 @@ PrefabInstance:
     - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_Name
       value: lily_pad_group_19
+      objectReference: {fileID: 0}
+    - target: {fileID: 143110, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 431776, guid: 45569ce0b54aed542a3c4bb699dc89dc, type: 3}
       propertyPath: m_RootOrder
@@ -59595,6 +60279,10 @@ PrefabInstance:
     - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_Name
       value: fence01 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1147672157564268, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4332866249509966, guid: 5fe7548c07360e74396ccea9ff342804, type: 3}
       propertyPath: m_RootOrder
@@ -59937,6 +60625,10 @@ PrefabInstance:
     - target: {fileID: 192260, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
       propertyPath: m_Name
       value: mushroom02_c (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 192260, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 416890, guid: 407f9178e648612498d465fcf2d69c22, type: 3}
       propertyPath: m_RootOrder
@@ -60440,6 +61132,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mushroom02_b (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 111746, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 426542, guid: ced4ace96e62f754fb1e340bfb38e1bf, type: 3}
       propertyPath: m_RootOrder
       value: 127
@@ -60523,6 +61219,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 138662, guid: d0f2864e8e0af5047b3142618e98b62c, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 421638, guid: d0f2864e8e0af5047b3142618e98b62c, type: 3}
       propertyPath: m_RootOrder
       value: 24
@@ -60686,6 +61386,10 @@ PrefabInstance:
     - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_Name
       value: rock13
+      objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
@@ -60851,6 +61555,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 120506, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 424612, guid: 24e9dfb62fbafb94299ff67c961c9d65, type: 3}
       propertyPath: m_RootOrder
       value: 109
@@ -61345,6 +62053,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: waterplants 2
       objectReference: {fileID: 0}
+    - target: {fileID: 149998, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459142, guid: 08adf6dd88477d74c973a4f5f36305ba, type: 3}
       propertyPath: m_RootOrder
       value: 120
@@ -61674,6 +62386,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 415154, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_RootOrder
       value: 6
@@ -61752,6 +62468,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 187468, guid: 73f0670362993f04da4a2dde3abc00ca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442636, guid: 73f0670362993f04da4a2dde3abc00ca, type: 3}
       propertyPath: m_RootOrder
       value: 74
@@ -62259,6 +62979,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 195898, guid: d186633c5d882a64b88eabb398d49011, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 484000, guid: d186633c5d882a64b88eabb398d49011, type: 3}
       propertyPath: m_RootOrder
       value: 8
@@ -62345,7 +63069,7 @@ GameObject:
   - component: {fileID: 1977431429}
   - component: {fileID: 1977431428}
   - component: {fileID: 1977431427}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62993,6 +63717,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 127338, guid: 83330fc5493b0e344bc931f126b0242e, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 421610, guid: 83330fc5493b0e344bc931f126b0242e, type: 3}
       propertyPath: m_RootOrder
       value: 4
@@ -64535,6 +65263,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 140186, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 459726, guid: 20ba0f58892576744bc20f67911d3058, type: 3}
       propertyPath: m_RootOrder
       value: 68
@@ -64654,6 +65386,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 191254725}
     m_Modifications:
+    - target: {fileID: 180010, guid: e989a0018bd9b004b88b525769337586, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 415154, guid: e989a0018bd9b004b88b525769337586, type: 3}
       propertyPath: m_RootOrder
       value: 28
@@ -66448,6 +67184,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: mushroom04_c 2
       objectReference: {fileID: 0}
+    - target: {fileID: 187468, guid: 73f0670362993f04da4a2dde3abc00ca, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 442636, guid: 73f0670362993f04da4a2dde3abc00ca, type: 3}
       propertyPath: m_RootOrder
       value: 72
@@ -66828,6 +67568,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: rock4
       objectReference: {fileID: 0}
+    - target: {fileID: 113558, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 436820, guid: 40fa80823110ef94d8a2e11f2cfdad17, type: 3}
       propertyPath: m_RootOrder
       value: 15
@@ -66915,7 +67659,7 @@ GameObject:
   - component: {fileID: 2138556341}
   - component: {fileID: 2138556340}
   - component: {fileID: 2138556339}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube 6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67414,6 +68158,46 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4348143705251514, guid: 66a0d0bb3facbea45ac7c66f516f32b1, type: 3}
   m_PrefabInstance: {fileID: 2146724264}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1283806530493912320 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2251270394843804525, guid: 0727ebdeca1818241a36649341d87b2b, type: 3}
+  m_PrefabInstance: {fileID: 1445787432}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6433273412557670912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283806530493912320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d80f68def08749f2bc858797a5f3d8ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartyArrivalStandIn
+  slot: 3
+  arrivalSpawnId: Forest_FromVillage
+  waitForCutscene: 3
+--- !u!1 &6471080195446761984 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5733081269355285703, guid: 65d7b823b1207f443a548aac47e907a1, type: 3}
+  m_PrefabInstance: {fileID: 1715011863}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5291063636279920128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6471080195446761984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d80f68def08749f2bc858797a5f3d8ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartyArrivalStandIn
+  slot: 2
+  arrivalSpawnId: Forest_FromVillage
+  waitForCutscene: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -67425,3 +68209,5 @@ SceneRoots:
   - {fileID: 862799370}
   - {fileID: 1174013876}
   - {fileID: 1124683663}
+  - {fileID: 1715011863}
+  - {fileID: 1445787432}
